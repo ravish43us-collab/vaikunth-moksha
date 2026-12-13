@@ -182,8 +182,10 @@
     document.body.style.overflow = "hidden";
     var c = aiDrawerEl.querySelector(".ai-close");
     if (c) c.focus();
+    setTimeout(openTresteloPanel, reducedMotion ? 0 : 480);
   }
   function closeAiDrawer() {
+    hideTresteloPanel();
     aiDrawerEl.classList.remove("open");
     aiDrawerEl.setAttribute("aria-hidden", "true");
     aiFab.setAttribute("aria-expanded", "false");
@@ -197,14 +199,14 @@
 
   /* ---------- TRESTELO WIDGET (embed inside the chat drawer) ----------
      Config lives in config.js (trestelo). The widget script finds the
-     [data-chat-widget-id] host inside the drawer and renders the chat.
+     [data-chat-widget-id] host inside the drawer
+     and renders the chat; its panel is restyled below into our full-height drawer.
      The chat button opens the drawer; while disabled, the drawer offers WhatsApp. */
   var mount = document.getElementById("trestelo-widget-mount");
   var aiChatBody = aiDrawerEl.querySelector(".ai-chat-body");
-  if (mount && aiChatBody) { mount.removeAttribute("aria-hidden"); aiChatBody.appendChild(mount); }
+  if (mount && aiChatBody) { mount.removeAttribute("aria-hidden"); aiChatBody.insertBefore(mount, aiChatBody.firstChild); }
   var tresteloReady = false;
   if (C.trestelo && C.trestelo.enabled && C.trestelo.widgetScriptUrl) {
-    document.body.classList.add("trestelo-on");
     if (mount) {
       mount.classList.add("ai-widget-host");
       if (C.trestelo.widgetId) mount.dataset.chatWidgetId = C.trestelo.widgetId;
@@ -213,6 +215,19 @@
       if (C.trestelo.launcherPosition) mount.dataset.launcherPosition = C.trestelo.launcherPosition;
       if (C.trestelo.title) mount.dataset.title = C.trestelo.title;
       if (C.trestelo.greeting) mount.dataset.greeting = C.trestelo.greeting;
+      mount.style.setProperty("--tr-chat-primary", "#0a2d59");
+      mount.style.setProperty("--tr-chat-primary-hover", "#0b365e");
+      mount.style.setProperty("--tr-chat-primary-fg", "#e5c158");
+      mount.style.setProperty("--tr-chat-bg", "#ffffff");
+      mount.style.setProperty("--tr-chat-fg", "#171b22");
+      mount.style.setProperty("--tr-chat-muted-fg", "#5b6672");
+      mount.style.setProperty("--tr-chat-border", "#e7e3d9");
+      mount.style.setProperty("--tr-chat-surface", "#f0f6fc");
+      mount.style.setProperty("--tr-chat-inbound-bg", "#fdf3df");
+      mount.style.setProperty("--tr-chat-inbound-fg", "#171b22");
+      mount.style.setProperty("--tr-chat-assistant-bg", "#f0f6fc");
+      mount.style.setProperty("--tr-chat-assistant-fg", "#171b22");
+      mount.style.setProperty("--tr-chat-font", '"Inter", system-ui, sans-serif');
     }
     var s = document.createElement("script");
     s.src = C.trestelo.widgetScriptUrl;
@@ -220,6 +235,55 @@
     s.defer = true;
     s.onload = function () { tresteloReady = true; };
     document.body.appendChild(s);
+    (function watchTresteloPanel() {
+      var hostEl = document.getElementById("trestelo-widget-mount");
+      if (!hostEl || !hostEl.shadowRoot) { setTimeout(watchTresteloPanel, 400); return; }
+      var sr = hostEl.shadowRoot;
+      function applyPanelSize() {
+        var panel = sr.querySelector(".tr-chat-panel");
+        if (panel && !panel.style.width) styleTresteloPanel(panel);
+      }
+      applyPanelSize();
+      new MutationObserver(applyPanelSize).observe(sr, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    })();
+  }
+  function tresteloPanelEl() {
+    var host = document.getElementById("trestelo-widget-mount");
+    return host && host.shadowRoot && host.shadowRoot.querySelector(".tr-chat-panel");
+  }
+  function styleTresteloPanel(panel) {
+    panel.style.width = "min(480px, 100vw)";
+    panel.style.height = "100dvh";
+    panel.style.maxHeight = "100dvh";
+    panel.style.top = "0";
+    panel.style.right = "0";
+    panel.style.bottom = "0";
+    panel.style.left = "auto";
+    panel.style.borderRadius = "0";
+    panel.style.border = "none";
+  }
+  function openTresteloPanel() {
+    var tries = 0;
+    (function attempt() {
+      try {
+        var panel = tresteloPanelEl();
+        if (panel) styleTresteloPanel(panel);
+        if (panel && panel.classList.contains("tr-chat-panel--open")) {
+          panel.style.display = "";
+          return;
+        }
+        var host = document.getElementById("trestelo-widget-mount");
+        var launcher = host && host.shadowRoot && host.shadowRoot.querySelector(".tr-chat-launcher");
+        if (launcher) launcher.click();
+      } catch (err) { console.error("Opening Trestelo panel failed", err); }
+      if (++tries < 14) setTimeout(attempt, 350);
+    })();
+  }
+  function hideTresteloPanel() {
+    try {
+      var panel = tresteloPanelEl();
+      if (panel) panel.style.display = "none";
+    } catch (err) { console.error("Hiding Trestelo panel failed", err); }
   }
   function openAskAi() { openAiDrawer(); }
   document.querySelectorAll("[data-ask-ai]").forEach(function (el) {

@@ -275,5 +275,4 @@ h3{font-size:1.18rem}
 @media (prefers-reduced-motion:reduce){.ai-fab-dot{animation:none}}
 
 /* Trestelo widget active: its own launcher takes the bottom-right spot */
-body.trestelo-on .ai-fab{display:none}
 .ai-widget-host{width:100%}
