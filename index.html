@@ -1,279 +1,1005 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vaikunth Moksha — Funeral arrangements with published prices | Delhi NCR</title>
-<meta name="description" content="One call, everything arranged. Published fixed funeral packages from ₹25,000. Indicative pricing, confirmed in writing before anything starts. All faiths, 24x7 human coordinator, livestream for family abroad. Serving Delhi NCR.">
-<meta property="og:title" content="Vaikunth Moksha — One call. Everything arranged.">
-<meta property="og:description" content="A professional company with a seva heart. Published prices, all faiths, livestream for family abroad.">
-<meta property="og:type" content="website">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Vaikunth Moksha arranges cremation, priest, hearse, freezer, flowers, livestream and paperwork for Hindu, Sikh and Jain families across Delhi NCR — published, itemised pricing, a named coordinator, and seva in every farewell." />
+<link rel="icon" href="data:," />
+<title>Vaikunth Moksha — One call. Everything arranged.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="assets/css/styles.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"LocalBusiness","name":"Vaikunth Moksha","description":"Professional funeral arrangement with a seva heart. Published prices, all faiths, 24x7 coordinator.","telephone":"+91-XXXXXXXXXX","email":"care@vaikunthmoksha.example","areaServed":"Delhi NCR","openingHours":"Mo-Su 00:00-24:00","priceRange":"₹25,000-₹2,00,000 onwards"},
-{"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What will it cost? Will the price change at night?","acceptedAnswer":{"@type":"Answer","text":"Published fixed prices: Basic Shanti ₹25,000, Standard Smriti ₹40,000, Premium Vaikunth ₹70,000, Param ₹2,00,000 onwards. Indicative pricing, confirmed in writing before anything starts. Delhi MCD CNG/electric cremation is free; other municipal fees at actuals with receipt. No surge pricing, day or night."}},
-{"@type":"Question","name":"Can family abroad watch the funeral?","acceptedAnswer":{"@type":"Answer","text":"Yes. Premium includes a private livestream and recording with the family's consent, plus an itemised bill with receipts."}},
-{"@type":"Question","name":"What is the Seva Fund?","acceptedAnswer":{"@type":"Answer","text":"₹500 from every Standard and Premium case funds a dignified farewell for a family who cannot afford one. It is stated openly on the invoice and kept separate."}}]}
-]}
-</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf6ec; --bg2:#f4ead8; --card:#fffdf7; --ink:#2e2019; --muted:#6f5b4c;
+  --maroon:#5c1a22; --maroon2:#7a2430; --gold:#a87b24; --gold-soft:#e8d5a8;
+  --line:#e3d3b8; --wa:#1f7a4d; --wa-bg:#e7f4ec; --chip:#f7eeda;
+  --shadow:0 18px 44px rgba(92,26,34,.13);
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Public Sans",system-ui,-apple-system,sans-serif;
+  --hindi:"Tiro Devanagari Hindi",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#1d1114; --bg2:#26171b; --card:#2b1b1f; --ink:#f3e7d3; --muted:#c9ae94;
+    --maroon:#e8b7a0; --maroon2:#d99a86; --gold:#d9ae55; --gold-soft:#5a4520;
+    --line:#4a3038; --wa:#5fc98d; --wa-bg:#173527; --chip:#33202a;
+    --shadow:0 18px 44px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%;display:block}
+a{color:var(--maroon2)}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;margin:0;font-weight:600}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.hindi{font-family:var(--hindi)}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;min-height:64px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);margin-right:auto;padding:8px 0}
+.brand .mark{width:38px;height:38px;flex:none;border:1.5px solid var(--gold);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+  display:grid;place-items:center;color:var(--gold);font-family:var(--hindi);font-size:19px;background:var(--card)}
+.brand b{font-family:var(--serif);font-size:23px;font-weight:700;letter-spacing:.01em;display:block;line-height:1.05}
+.brand small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.nav nav{display:flex;gap:4px}
+.nav nav a{color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:500;padding:10px 11px;border-radius:8px}
+.nav nav a:hover{background:var(--chip)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;
+  padding:13px 24px;font-size:15.5px;font-weight:600;text-decoration:none;border:1.5px solid transparent;
+  min-height:48px;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn-maroon{background:var(--maroon);color:#fdf3e3}
+@media (prefers-color-scheme:dark){.btn-maroon{background:#7a2430}}
+.btn-maroon:hover{background:var(--maroon2)}
+.btn-wa{background:var(--wa);color:#fff}
+@media (prefers-color-scheme:dark){.btn-wa{color:#0d2417}}
+.btn-ghost{background:transparent;border-color:var(--gold);color:var(--ink)}
+.btn-ghost:hover{background:var(--chip)}
+.btn-sm{padding:9px 18px;min-height:42px;font-size:14.5px}
+@media(max-width:900px){.nav nav{display:none}}
+
+/* hero */
+.hero{padding:52px 0 64px;background:
+  radial-gradient(720px 420px at 88% -6%,color-mix(in srgb,var(--gold-soft) 55%,transparent),transparent 70%),
+  linear-gradient(var(--bg),var(--bg2))}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font-weight:700;font-size:13px;
+  letter-spacing:.16em;text-transform:uppercase;margin:0 0 18px}
+.eyebrow::before{content:"";width:34px;height:1.5px;background:var(--gold)}
+.hero h1{font-size:clamp(42px,5.6vw,68px);font-weight:600}
+.hero h1 em{font-style:italic;color:var(--maroon2)}
+.hero .sub{font-size:18.5px;color:var(--muted);max-width:34em;margin:22px 0 30px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line);
+  font-size:15px;font-weight:500}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust svg{color:var(--gold);flex:none}
+.hero-img{border-radius:999px 999px 22px 22px;overflow:hidden;border:1px solid var(--gold-soft);
+  box-shadow:var(--shadow);aspect-ratio:4/4.7}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-cap{text-align:center;color:var(--muted);font-size:14px;margin-top:14px;font-family:var(--hindi);font-style:italic}
+@media(max-width:860px){
+  .hero{padding:34px 0 48px}
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero-img{aspect-ratio:4/3.4;max-width:520px;margin:0 auto;width:100%}
+  .hero-ctas .btn{flex:1 1 100%}
+}
+
+/* sections */
+section{padding:72px 0}
+.sec-head{max-width:44em;margin-bottom:40px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head.center .eyebrow{justify-content:center}
+.sec-head.center .eyebrow::after{content:"";width:34px;height:1.5px;background:var(--gold)}
+.sec-head h2{font-size:clamp(32px,4vw,46px)}
+.sec-head p{color:var(--muted);font-size:17px;margin:14px 0 0}
+.alt{background:var(--bg2)}
+
+/* paths */
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.path{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 28px;text-align:left;
+  color:var(--ink);width:100%;transition:border-color .15s,transform .15s;box-shadow:0 4px 18px rgba(92,26,34,.05)}
+.path:hover{border-color:var(--gold);transform:translateY(-3px)}
+.path .ico{width:52px;height:52px;border-radius:50%;background:var(--chip);display:grid;place-items:center;
+  color:var(--maroon2);margin-bottom:18px}
+.path h3{font-size:26px;margin-bottom:8px}
+.path p{color:var(--muted);margin:0 0 18px;font-size:15.5px}
+.path .go{font-weight:700;color:var(--maroon2);font-size:15px;display:flex;align-items:center;gap:7px}
+@media(max-width:860px){.paths{grid-template-columns:1fr}}
+
+/* packages */
+.pkgs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
+.pkg{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 24px;
+  display:flex;flex-direction:column}
+.pkg.featured{border:2px solid var(--gold);box-shadow:var(--shadow);position:relative}
+.pkg .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff8ea;
+  font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.pkg h3{font-size:27px}
+.pkg .for{color:var(--muted);font-size:14.5px;margin:6px 0 18px;min-height:3.2em}
+.pkg .price{font-family:var(--serif);font-size:40px;font-weight:700;line-height:1;color:var(--maroon2)}
+.pkg .price small{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--muted)}
+.pkg ul{list-style:none;margin:20px 0 24px;padding:18px 0 0;border-top:1px solid var(--line);
+  display:grid;gap:11px;font-size:15px;flex:1}
+.pkg li{display:flex;gap:9px}
+.pkg li svg{flex:none;color:var(--gold);margin-top:3px}
+.pkg li.plus{font-weight:600;color:var(--maroon2)}
+.pkg .btn{width:100%}
+@media(max-width:1020px){.pkgs{grid-template-columns:repeat(2,1fr)}.pkg .for{min-height:0}}
+@media(max-width:580px){.pkgs{grid-template-columns:1fr}}
+.price-notes{margin-top:34px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+.note-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 28px}
+.note-card h3{font-size:24px;margin-bottom:10px}
+.note-card p,.note-card li{color:var(--muted);font-size:15.5px}
+.note-card ul{margin:0;padding-left:20px;display:grid;gap:7px}
+.bill{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:6px}
+.bill td{padding:9px 0;border-bottom:1px dashed var(--line)}
+.bill td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:14px}
+.bill tr.total td{border-bottom:none;font-size:17px;color:var(--maroon2);font-weight:700}
+.indicative{margin-top:20px;font-size:14px;color:var(--muted);text-align:center;max-width:56em;margin-inline:auto}
+@media(max-width:860px){.price-notes{grid-template-columns:1fr}}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:step}
+.step{padding:6px 26px 6px 0;position:relative}
+.step::before{counter-increment:step;content:counter(step);font-family:var(--serif);font-size:21px;font-weight:700;
+  width:46px;height:46px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;
+  color:var(--maroon2);background:var(--card);margin-bottom:18px;position:relative;z-index:1}
+.step::after{content:"";position:absolute;top:23px;left:58px;right:8px;border-top:1.5px dashed var(--gold-soft)}
+.step:last-child::after{display:none}
+.step .when{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.step h3{font-size:25px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:15.5px;margin:0}
+@media(max-width:900px){
+  .steps{grid-template-columns:1fr;gap:34px}
+  .step{padding:0 0 0 66px}
+  .step::before{position:absolute;left:0;top:0;margin:0}
+  .step::after{left:23px;top:56px;right:auto;bottom:-26px;border-top:none;border-left:1.5px dashed var(--gold-soft)}
+}
+
+/* faiths */
+.faiths{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.faith{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.faith h3{font-size:24px;margin-bottom:6px}
+.faith p{color:var(--muted);font-size:15px;margin:0}
+.faith.note{grid-column:span 2;background:var(--chip);border-color:var(--gold-soft)}
+@media(max-width:900px){.faiths{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.faiths{grid-template-columns:1fr}.faith.note{grid-column:auto}}
+
+/* nri + seva */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.split h2{font-size:clamp(32px,4vw,44px);margin-bottom:16px}
+.split .lead{color:var(--muted);font-size:17px;margin:0 0 26px}
+.checks{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:16px}
+.checks li{display:flex;gap:13px}
+.checks svg{flex:none;color:var(--gold);margin-top:3px}
+.checks b{display:block;font-size:16px}
+.checks span{color:var(--muted);font-size:15px}
+.nri-card{background:var(--maroon);color:#f7e8d2;border-radius:24px;padding:38px 36px;box-shadow:var(--shadow)}
+@media(prefers-color-scheme:dark){.nri-card{background:#3d141b}}
+.nri-card .hindi{font-size:21px;color:var(--gold-soft);margin:0 0 14px}
+.nri-card h3{font-size:31px;color:#fdf3e3;margin-bottom:14px}
+.nri-card p{color:#ecd9bd;margin:0 0 22px;font-size:16px}
+.nri-card .zones{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px}
+.nri-card .zones span{border:1px solid rgba(232,213,168,.45);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:34px}}
+.nri-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.flight-finder{margin-top:52px;background:var(--card);border:1.5px solid var(--gold-soft);
+  border-radius:24px;padding:36px;box-shadow:0 4px 18px rgba(92,26,34,.05)}
+.flight-finder h3{font-size:clamp(27px,3vw,34px);margin-bottom:10px}
+.flight-finder .ff-lead{color:var(--muted);font-size:16px;margin:0 0 26px;max-width:52em}
+.ff-form{display:grid;grid-template-columns:2fr 1.5fr 1.1fr .8fr auto;gap:14px;align-items:end}
+.ff-field label{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.ff-field input,.ff-field select{width:100%;border:1.5px solid var(--line);border-radius:14px;
+  padding:13px 15px;font-size:16px;font-family:inherit;background:var(--bg);color:var(--ink);min-height:52px}
+.ff-field input:focus,.ff-field select:focus{border-color:var(--gold);outline:none}
+.ff-results{margin-top:26px;border-top:1px dashed var(--line);padding-top:24px}
+.ff-results[hidden]{display:none}
+.ff-summary{font-weight:600;margin:0 0 16px}
+.ff-links{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ff-links .btn{width:100%;text-align:center}
+.ff-links .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.ff-note{color:var(--muted);font-size:14px;margin:18px 0 0;max-width:62em}
+@media(max-width:1020px){.ff-form{grid-template-columns:1fr 1fr}.ff-form .btn{grid-column:span 2}}
+@media(max-width:640px){
+  .flight-finder{padding:26px 22px}
+  .ff-form{grid-template-columns:1fr}.ff-form .btn{grid-column:auto}
+  .ff-links{grid-template-columns:1fr 1fr}
+  .nri-ctas .btn{flex:1 1 100%}
+}
+.seva{background:var(--maroon);color:#f7e8d2;text-align:center}
+@media(prefers-color-scheme:dark){.seva{background:#3d141b}}
+.seva .flame{color:var(--gold-soft);margin:0 auto 20px}
+.seva h2{font-size:clamp(34px,4.4vw,50px);color:#fdf3e3;max-width:18em;margin:0 auto 18px}
+.seva p{color:#ecd9bd;font-size:17.5px;max-width:44em;margin:0 auto 14px}
+.seva .hindi{font-size:20px;color:var(--gold-soft)}
+
+/* faq */
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:44px}
+.guide{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px;text-align:left;
+  color:var(--ink);width:100%}
+.guide:hover{border-color:var(--gold)}
+.guide h3{font-size:23px;margin-bottom:7px}
+.guide p{color:var(--muted);font-size:15px;margin:0}
+@media(max-width:860px){.guides{grid-template-columns:1fr}}
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 24px}
+.faq summary{cursor:pointer;font-weight:600;font-size:16.5px;padding:16px 0;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--serif);font-size:26px;color:var(--gold);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted);margin:0 0 18px;font-size:15.5px}
+
+/* footer */
+footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+.foot h3{font-size:25px;margin-bottom:12px}
+.foot p,.foot a{color:var(--muted);font-size:15.5px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.foot ul a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;padding:7px 0;min-height:36px}
+.foot ul a:hover{color:var(--maroon2)}
+.foot-bottom{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;color:var(--muted);font-size:14px}
+@media(max-width:860px){.foot{grid-template-columns:1fr}}
+
+/* floating + chat */
+.fab{position:fixed;right:18px;z-index:60;display:flex;align-items:center;gap:10px;
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--wa);color:#fff;border:none;border-radius:999px;padding:14px 22px;
+  font-size:15.5px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.28);min-height:54px}
+@media(prefers-color-scheme:dark){.fab{color:#0d2417}}
+.chat{position:fixed;right:18px;z-index:70;width:min(400px,calc(100vw - 24px));
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 28px 70px rgba(0,0,0,.35);
+  display:none;flex-direction:column;overflow:hidden;max-height:min(640px,calc(100dvh - 40px))}
+.chat.open{display:flex}
+.chat-head{background:var(--maroon);color:#fdf3e3;padding:16px 18px;display:flex;align-items:center;gap:12px}
+@media(prefers-color-scheme:dark){.chat-head{background:#3d141b}}
+.chat-head .avatar{width:42px;height:42px;flex:none;border:1.5px solid var(--gold-soft);border-radius:50%;
+  display:grid;place-items:center;font-family:var(--hindi);font-size:20px;color:var(--gold-soft)}
+.chat-head b{display:block;font-family:var(--serif);font-size:19px;line-height:1.15}
+.chat-head small{color:#e8d5a8;font-size:12.5px}
+.chat-head .sp{flex:1}
+.lang-btn{background:transparent;border:1px solid rgba(232,213,168,.55);color:#fdf3e3;border-radius:999px;
+  padding:7px 13px;font-size:13px;font-weight:700;min-height:36px}
+.chat-close{background:transparent;border:none;color:#fdf3e3;font-size:24px;line-height:1;
+  width:40px;height:40px;border-radius:50%}
+.chat-body{padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:var(--bg);flex:1}
+.msg{max-width:86%;padding:12px 15px;border-radius:18px;font-size:15px;line-height:1.55;white-space:pre-line}
+.msg.bot{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.me{background:var(--wa-bg);border-bottom-right-radius:6px;align-self:flex-end}
+.msg b{color:var(--maroon2)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start;max-width:100%}
+.quick button{background:var(--card);border:1.5px solid var(--gold);color:var(--ink);border-radius:999px;
+  padding:10px 16px;font-size:14.5px;font-weight:600;min-height:42px}
+.quick button:hover{background:var(--chip)}
+.quick button.person{border-color:var(--maroon2);color:var(--maroon2)}
+.chat-foot{border-top:1px solid var(--line);padding:12px;background:var(--card)}
+.chat-foot form{display:flex;gap:9px}
+.chat-foot input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:12px 18px;
+  font-size:16px;font-family:inherit;background:var(--bg);color:var(--ink);min-height:48px;min-width:0}
+.chat-foot .send{background:var(--wa);color:#fff;border:none;border-radius:50%;width:48px;height:48px;
+  flex:none;display:grid;place-items:center}
+@media(prefers-color-scheme:dark){.chat-foot .send{color:#0d2417}}
+.chat-hint{font-size:12.5px;color:var(--muted);text-align:center;margin:9px 0 0}
+@media(max-width:640px){
+  .brand b{font-size:19px;white-space:nowrap}
+  .brand small{font-size:9.5px;white-space:normal;letter-spacing:.1em;line-height:1.35}
+  .brand .mark{width:33px;height:33px;font-size:16px}
+  .nav{gap:10px}
+  .nav .btn{white-space:nowrap;padding:9px 15px}
+}
+@media(max-width:480px){
+  .chat{right:12px}
+  .fab{right:12px;padding:0;width:56px;height:56px;border-radius:50%;justify-content:center}
+  .fab .fab-label{display:none}
+}
+</style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to main content</a>
-<div data-site-header></div>
-<main id="main">
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Vaikunth Moksha home">
+      <span class="mark" aria-hidden="true">॥</span>
+      <span><b>Vaikunth Moksha</b><small>Delhi NCR · Hindu · Sikh · Jain</small></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#packages">Packages</a>
+      <a href="#how">How it works</a>
+      <a href="#faiths">Faiths we serve</a>
+      <a href="#nri">For NRI families</a>
+      <a href="#seva">Seva</a>
+      <a href="#faqs">Guides &amp; FAQs</a>
+    </nav>
+    <button class="btn btn-wa btn-sm" data-chat="open" type="button">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
+      WhatsApp us
+    </button>
+  </div>
+</header>
 
-  <!-- HERO BANNER (full-width image banner under the header; replace the SVG scene with your own photo) -->
-  <section class="hero-banner" data-carousel-root aria-label="Introduction">
-    <div class="hero-bg" data-carousel aria-hidden="true"><div class="carousel-slide is-active"><svg viewBox="0 0 1600 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sunrise over a river ghat with a lit diya lamp and marigold flowers">
-<defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9e7c3"/><stop offset=".55" stop-color="#f3d9a4"/><stop offset="1" stop-color="#e9c98b"/></linearGradient></defs>
-<rect width="1600" height="720" fill="url(#dawn)"/>
-<circle cx="1240" cy="205" r="95" fill="#e9a13b" opacity=".9"/>
-<path d="M0 480 Q800 420 1600 480 L1600 575 L0 575 Z" fill="#c9a45c"/>
-<path d="M0 575 L1600 575 L1600 720 L0 720 Z" fill="#5a3a22" opacity=".88"/>
-<path d="M0 575 L420 575 L360 640 L0 640 Z" fill="#6d4527" opacity=".9"/>
-<path d="M0 640 L360 640 L320 700 L0 700 Z" fill="#7a4a2b" opacity=".9"/>
-<path d="M1220 330c27 37 43 59 43 86a43 43 0 1 1-86 0c0-27 16-49 43-86z" fill="#e07b1f"/>
-<path d="M1220 368c12 17 19 27 19 39a19 19 0 1 1-38 0c0-12 7-22 19-39z" fill="#ffd98a"/>
-<path d="M1030 492h380c-19 92-102 146-190 146s-171-54-190-146z" fill="#5C1A1B"/>
-<g><circle cx="1055" cy="650" r="17" fill="#f28c13"/><circle cx="1100" cy="665" r="14" fill="#ffffff"/><circle cx="1395" cy="652" r="17" fill="#f28c13"/><circle cx="1350" cy="668" r="14" fill="#ffffff"/></g>
-<path d="M250 150 q14-12 28 0 q14-12 28 0" stroke="#641e1e" stroke-width="4" fill="none" stroke-linecap="round"/>
-<path d="M340 120 q11-10 22 0 q11-10 22 0" stroke="#641e1e" stroke-width="3" fill="none" stroke-linecap="round"/>
-<text x="1545" y="688" text-anchor="end" font-family="Playfair Display,Georgia,serif" font-size="47" font-weight="700" fill="#ffffff" opacity=".95">Vaikunth Moksha</text>
-</svg></div>
-      <div class="carousel-slide"><svg viewBox="0 0 1600 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A lit diya lamp at dusk with marigold flowers">
-<defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12324f"/><stop offset=".6" stop-color="#7a4a2b"/><stop offset="1" stop-color="#f3d9a4"/></linearGradient></defs>
-<rect width="1600" height="720" fill="url(#dusk)"/>
-<circle cx="1150" cy="462" r="72" fill="#e9a13b" opacity=".85"/>
-<path d="M0 560 Q800 518 1600 560 L1600 720 L0 720 Z" fill="#2e1c10"/>
-<path d="M820 378c34 47 54 75 54 108a54 54 0 1 1-108 0c0-33 20-61 54-108z" fill="#e07b1f"/>
-<path d="M820 422c15 21 24 34 24 49a24 24 0 1 1-48 0c0-15 9-28 24-49z" fill="#ffd98a"/>
-<path d="M640 538h360c-16 84-92 132-180 132s-164-48-180-132z" fill="#5C1A1B"/>
-<g><circle cx="700" cy="665" r="20" fill="#f28c13"/><circle cx="762" cy="680" r="16" fill="#ffffff"/><circle cx="962" cy="668" r="20" fill="#f28c13"/><circle cx="905" cy="682" r="16" fill="#ffffff"/></g>
-<text x="1545" y="688" text-anchor="end" font-family="Playfair Display,Georgia,serif" font-size="47" font-weight="700" fill="#ffffff" opacity=".95">Vaikunth Moksha</text>
-</svg></div>
-      <div class="carousel-slide"><svg viewBox="0 0 1600 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sunrise over a wide river with simple boats carrying lamps">
-<defs><linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9e7c3"/><stop offset=".58" stop-color="#f7b733"/><stop offset=".6" stop-color="#c9a45c"/><stop offset="1" stop-color="#a87b2a"/></linearGradient></defs>
-<rect width="1600" height="720" fill="url(#river)"/>
-<circle cx="800" cy="425" r="86" fill="#e9a13b"/>
-<g stroke="#ffffff" stroke-width="5" opacity=".55" stroke-linecap="round"><path d="M700 480h200M660 520h280M710 565h180M680 610h240"/></g>
-<path d="M420 545h230l-32 44H452z" fill="#3a2418"/><path d="M535 545V470" stroke="#3a2418" stroke-width="7"/><circle cx="535" cy="458" r="13" fill="#ffd98a"/>
-<path d="M1030 585h180l-26 36h-128z" fill="#3a2418"/><circle cx="1120" cy="568" r="10" fill="#ffd98a"/>
-<path d="M250 150 q14-12 28 0 q14-12 28 0" stroke="#641e1e" stroke-width="4" fill="none" stroke-linecap="round"/>
-<text x="1545" y="688" text-anchor="end" font-family="Playfair Display,Georgia,serif" font-size="47" font-weight="700" fill="#ffffff" opacity=".95">Vaikunth Moksha</text>
-</svg></div>
-    </div>
-    <div class="hero-overlay" aria-hidden="true"></div>
-    <div class="hero-content"><div class="wrap">
-      <span class="hero-eyebrow"><i class="fa-solid fa-dove" aria-hidden="true"></i> Jeevan Utsav — a celebration of life</span>
-      <h1>One call. Everything arranged. <span class="gold">You just be with your family.</span></h1>
-      <p class="lede">We help you celebrate a life lived — with the correct ritual, done with reverence, at a price published on this page.</p>
-      <p style="color:#e9eef5;max-width:36rem">Vaikunth Moksha is a professional company with a <strong>seva</strong> (selfless service) heart. Those who can pay, pay fairly. Those who cannot, are still sent with dignity.</p>
-      <div class="hero-ctas">
-        <button class="btn btn-gold" type="button" data-ask-ai aria-label="Chat with us — book online"><i class="fa-solid fa-comments" aria-hidden="true"></i> Chat now — book online</button>
-        <a class="btn btn-wa" data-wa="default" target="_blank" rel="noopener" href="#"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp us</a>
-      </div>
-      <p class="hero-chat-note"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Fastest: chat with us and book your coordinator online in 30 seconds — no phone queue.</p>
-      <ul class="trust-strip">
-        <li>24x7 human coordinator</li><li>Published prices</li><li>All faiths</li><li>Livestream for family abroad</li>
-      </ul>
-      <p class="hero-trustline">No hidden charges. No running around. A named coordinator stays with your family till the last ritual.</p>
-      <p class="hero-caption">Banner image slot (2200x1000): sunrise over a river ghat, diya lamp and marigolds — replace with your own photo. Artwork carries our Vaikunth Moksha name.</p>
-    </div></div>
-    <div class="hero-controls" aria-label="Banner slideshow controls">
-      <button class="carousel-btn" type="button" data-carousel-prev aria-label="Previous banner image"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-      <span class="carousel-dots" data-carousel-dots></span>
-      <button class="carousel-btn" type="button" data-carousel-next aria-label="Next banner image"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
-    </div>
-  </section>
-
-  <!-- FIRST HOUR -->
-  <section class="section" aria-labelledby="first-hour"><div class="wrap center">
-    <p><span class="eyebrow"><i class="fa-solid fa-dove" aria-hidden="true"></i> About Vaikunth Moksha</span></p>
-    <h2 id="first-hour">In the first hour, we carry the arrangements</h2>
-    <p class="lede">You make one call. We carry the arrangements so your family can stay together.</p>
-    <div class="grid grid-4">
-      <div class="card"><span class="icon-circle" aria-hidden="true"><i class="fa-solid fa-phone-volume"></i></span><h3>Call us</h3><p>Day or night, a human answers. No forms, no waiting in a queue of menus.</p></div>
-      <div class="card"><span class="icon-circle" aria-hidden="true"><i class="fa-solid fa-user-check"></i></span><h3>Coordinator assigned</h3><p>One named coordinator stays with you. You never repeat your story to strangers.</p></div>
-      <div class="card"><span class="icon-circle" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></span><h3>Slot, officiant, hearse</h3><p>We arrange the cremation or burial slot, the officiant, and the hearse — and confirm each personally.</p></div>
-      <div class="card"><span class="icon-circle" aria-hidden="true"><i class="fa-solid fa-people-group"></i></span><h3>You stay together</h3><p>Prayers, family time, and goodbyes happen without logistics on your shoulders.</p></div>
-    </div>
-  </div></section>
-  <!-- THREE PATHS -->
-  <section class="section section-alt" aria-labelledby="paths-h"><div class="wrap center">
-    <p><span class="eyebrow"><i class="fa-solid fa-compass" aria-hidden="true"></i> Start here</span></p>
-    <h2 id="paths-h">What do you need right now?</h2>
-    <div class="grid grid-3" style="text-align:left">
-      <div class="card"><span class="icon-circle" aria-hidden="true"><i class="fa-solid fa-phone-volume"></i></span><h3>Someone has just passed</h3><p>One tap and a named coordinator takes over the arrangements. You just be with your family.</p><p><button class="btn btn-gold btn-sm" type="button" data-ask-ai><i class="fa-solid fa-comments" aria-hidden="true"></i> Chat now — book online</button></p></div>
-      <div class="card"><span class="icon-circle" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span><h3>Planning ahead for parents</h3><p>Record wishes, documents and contacts now, with a small refundable deposit. No large prepayment.</p><p><a class="btn btn-ai btn-sm" href="preplan.html">Pre-register gently</a></p></div>
-      <div class="card"><span class="icon-circle" aria-hidden="true"><i class="fa-solid fa-plane"></i></span><h3>I live abroad (NRI)</h3><p>Freezer hold while you travel, a private livestream, and a coordinator on your time zone, Toronto hours included.</p><p><a class="btn btn-ai btn-sm" href="nri.html">Help from abroad</a></p></div>
-    </div>
-  </div></section>
-
-    <!-- PACKAGES (prices rendered from config.js — the single price source) -->
-  <section class="section section-alt" id="packages" aria-labelledby="packages-h"><div class="wrap">
-    <p><span class="eyebrow"><i class="fa-solid fa-tag" aria-hidden="true"></i> Transparent pricing</span></p>
-    <h2 id="packages-h">Packages with published prices</h2>
-    <p class="lede">The price is on this page before you call. No “fill the form to see price”. No surge pricing, day or night.</p>
-    <div class="grid grid-4" id="packages-grid">
-      <p class="card">Loading package details… Basic Shanti ₹25,000 fixed · Standard Smriti ₹40,000 fixed · Premium Vaikunth ₹70,000 fixed. (Enable JavaScript, or WhatsApp us and we will share the full list.)</p>
-    </div>
-    <p class="at-actuals" data-at-actuals>Municipal, crematorium or burial-ground fees are charged at actuals, shown separately with receipt. No surge pricing — day or night.</p>
-    <p class="small">Bookable with us today: Urgent Coordinator Callback · Pre-plan Consultation · Aftercare Ritual Booking · Asthi / Pind Daan Planning · Repatriation Consultation. Cremation and burial slots are confirmed personally by your coordinator — never promised by a website.</p>
-  </div></section>
-
-  <!-- SAMPLE ITEMISED BILL -->
-  <section class="section" aria-labelledby="bill-h"><div class="wrap">
-    <p><span class="eyebrow"><i class="fa-solid fa-receipt" aria-hidden="true"></i> Transparency proof</span></p>
-    <h2 id="bill-h">A sample itemised bill — Standard, ₹40,000 fixed</h2>
-    <p class="lede">This is how every bill reads. Nothing appears without being named, and municipal fees are never folded in quietly.</p>
-    <table>
-      <tr><th>Item</th><th>On the bill</th></tr>
-      <tr><td>Named coordinator</td><td>Included in the fixed price</td></tr>
-      <tr><td>Hearse within the Delhi NCR service area</td><td>Included in the fixed price</td></tr>
-      <tr><td>Samagri kit</td><td>Included in the fixed price</td></tr>
-      <tr><td>Pandit / priest of your family's faith and community</td><td>Included in the fixed price</td></tr>
-      <tr><td>Cremation or burial-ground coordination</td><td>Included in the fixed price</td></tr>
-      <tr><td>Freezer box up to 24 hours</td><td>Included in the fixed price</td></tr>
-      <tr><td>Flowers, tent and chairs at home</td><td>Included in the fixed price</td></tr>
-      <tr><td>Asthi kalash and day-3/4 ritual coordination</td><td>Included in the fixed price</td></tr>
-      <tr><td>Documentation checklist support</td><td>Included in the fixed price</td></tr>
-      <tr><td>Seva Fund contribution</td><td>₹500 — stated openly, as on your invoice</td></tr>
-      <tr><td>Municipal / crematorium fees</td><td>Shown separately at actuals with receipt. Delhi MCD CNG/electric cremation is free.</td></tr>
-    </table>
-    <p class="at-actuals" data-at-actuals></p>
-  </div></section>
-
-    <!-- CELEBRATE LIFE -->
-  <section class="section" aria-labelledby="celebrate-h"><div class="wrap grid grid-2">
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap hero-grid">
     <div>
-      <h2 id="celebrate-h">A funeral is also gratitude for a life</h2>
-      <p>Grief is real, and we honour it. But a farewell can also hold thanks — <strong>Smriti</strong> (remembrance) for the years lived, and <strong>Shanti</strong> (peace) for the one who has gone.</p>
-      <ul class="ticks">
-        <li>Memorial meetings with family and friends</li>
-        <li>Photo and memory displays — favourite pictures, letters, objects</li>
-        <li>Favourite bhajans, hymns or music, led as your faith allows</li>
-        <li>A life-story tribute page you can share with family abroad</li>
-        <li>A tree planted in their name, charity given in their name</li>
-      </ul>
-      <p><a href="learn.html">Read our guides on celebrating a life well →</a></p>
+      <p class="eyebrow">Namaste · <span class="hindi" style="letter-spacing:0;text-transform:none;font-size:16px">हम आपके साथ हैं</span></p>
+      <h1>One call. Everything arranged. <em>You just be with your family.</em></h1>
+      <p class="sub">Vaikunth Moksha arranges the cremation, priest, hearse, freezer box, flowers, livestream and paperwork across Delhi NCR — with published, itemised pricing. Municipal fees are shown separately, at actuals. Never bundled, never hidden.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-maroon" data-chat="person" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 1.9Z"/></svg>
+          Call now
+        </button>
+        <button class="btn btn-wa" data-chat="open" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
+          WhatsApp us
+        </button>
+        <button class="btn btn-ghost" data-chat="open" type="button">Ask our assistant</button>
+      </div>
+      <div class="trust">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No hidden charges</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No running around</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>A named coordinator till the last ritual</span>
+      </div>
     </div>
-    <figure class="img-slot mini-carousel" data-carousel-root>
-      <div class="carousel-stage" data-carousel>
-        <div class="carousel-slide is-active"><svg class="art" viewBox="0 0 600 400" role="img" aria-label="Hands gently holding white and marigold flowers in warm morning light" style="background:#f7ecd2">
-<rect width="600" height="400" fill="#f7ecd2"/>
-<ellipse cx="300" cy="250" rx="190" ry="90" fill="#ffffff" opacity=".7"/>
-<g><circle cx="250" cy="230" r="26" fill="#f28c13"/><circle cx="300" cy="215" r="30" fill="#ffffff"/><circle cx="350" cy="230" r="26" fill="#f28c13"/><circle cx="275" cy="258" r="22" fill="#ffffff"/><circle cx="325" cy="258" r="22" fill="#f2b950"/></g>
-<path d="M210 300 Q300 340 390 300 L380 330 Q300 365 220 330 Z" fill="#cdb894"/>
-<text x="568" y="378" text-anchor="end" font-family="Playfair Display,Georgia,serif" font-size="29" font-weight="700" fill="#641e1e" opacity=".85">Vaikunth Moksha</text>
-</svg></div>
-        <div class="carousel-slide"><svg class="art" viewBox="0 0 600 400" role="img" aria-label="A lit diya lamp at dawn with marigold flowers" style="background:#f9e7c3">
-<rect width="600" height="400" fill="#f9e7c3"/>
-<circle cx="455" cy="95" r="42" fill="#e9a13b" opacity=".9"/>
-<path d="M0 270 Q300 240 600 270 L600 400 L0 400 Z" fill="#c9a45c"/>
-<path d="M300 150c14 19 22 30 22 43a22 22 0 1 1-44 0c0-13 8-24 22-43z" fill="#e07b1f"/>
-<path d="M300 172c6 9 10 14 10 20a10 10 0 1 1-20 0c0-6 4-11 10-20z" fill="#ffd98a"/>
-<path d="M218 228h164c-8 38-42 60-82 60s-74-22-82-60z" fill="#5C1A1B"/>
-<g><circle cx="235" cy="305" r="12" fill="#f28c13"/><circle cx="365" cy="308" r="12" fill="#f28c13"/><circle cx="300" cy="315" r="10" fill="#ffffff"/></g>
-<text x="568" y="378" text-anchor="end" font-family="Playfair Display,Georgia,serif" font-size="29" font-weight="700" fill="#641e1e" opacity=".85">Vaikunth Moksha</text>
-</svg></div>
-        <div class="carousel-slide"><svg class="art" viewBox="0 0 600 400" role="img" aria-label="Sunrise over a river with a small boat carrying a lamp" style="background:#f9e7c3">
-<rect width="600" height="400" fill="#f9e7c3"/>
-<circle cx="300" cy="225" r="48" fill="#e9a13b"/>
-<path d="M0 225 L600 225 L600 400 L0 400 Z" fill="#c9a45c"/>
-<g stroke="#ffffff" stroke-width="4" opacity=".55" stroke-linecap="round"><path d="M255 265h90M240 300h120M265 335h70"/></g>
-<path d="M215 275h105l-15 20h-75z" fill="#3a2418"/><circle cx="267" cy="262" r="7" fill="#ffd98a"/>
-<text x="568" y="378" text-anchor="end" font-family="Playfair Display,Georgia,serif" font-size="29" font-weight="700" fill="#641e1e" opacity=".85">Vaikunth Moksha</text>
-</svg></div>
+    <figure style="margin:0">
+      <div class="hero-img">
+        <img src="assets/hero-diya.webp" alt="Painting of a lit brass diya with marigold flowers beneath an arched doorway opening onto a calm river at dawn" width="1408" height="1760">
       </div>
-      <div class="mini-controls">
-        <button class="carousel-btn" type="button" data-carousel-prev aria-label="Previous image"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-        <span class="carousel-dots" data-carousel-dots></span>
-        <button class="carousel-btn" type="button" data-carousel-next aria-label="Next image"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <figcaption>Image slots (1200x800 each): hands holding flowers · diya at dawn · sunrise over the river. The pictures fade between themselves — replace with your own photos.</figcaption>
+      <figcaption class="hero-cap">अन्तिम विदाई, गरिमा के साथ — a final farewell, with dignity</figcaption>
     </figure>
-  </div></section>
+  </div>
+</div>
 
-  <!-- COMMUNITIES -->
-  <section class="section" aria-labelledby="comm-h" style="background:#fdf3df"><div class="wrap">
-    <h2 id="comm-h">Every community, its own custom</h2>
-    <p>Your family's custom comes first. We ask, we never assume.</p>
-    <ul class="community-grid" id="communities-list"><li>Gujarati</li><li>Marwadi / Baniya</li><li>Jain</li><li>Bengali</li><li>Punjabi</li><li>Sindhi</li><li>Nepali</li><li>Tamil</li><li>Telugu</li><li>Malayali</li><li>Muslim</li><li>Christian</li></ul>
-    <p><a class="btn btn-gold btn-sm" href="faiths.html">See how we arrange each faith →</a></p>
-  </div></section>
-  <!-- HOW IT WORKS -->
-  <section class="section" id="how-it-works" aria-labelledby="how-h"><div class="wrap">
-    <h2 id="how-h">How it works, step by step</h2>
-    <ol class="timeline">
-      <li><h3>First 1 hour</h3><p>One call. A coordinator is assigned, the family's faith and custom are noted, and we begin bookings.</p></li>
-      <li><h3>The cremation or burial day</h3><p>Slot, officiant and hearse are confirmed personally by your coordinator, who calls you back with times. Your family prays and says goodbye; we handle the rest.</p></li>
-      <li><h3>Days 1–13 and after</h3><p>Asthi (ashes) collection, chautha (4th day), terahvi (13th day), bhog, chehlum, uthamna or a 30th-day memorial — as your faith and family custom require. We plan and stream them.</p></li>
-      <li><h3>Documents</h3><p>We guide you step by step on the death certificate and related papers, and follow up with you.</p></li>
-      <li><h3>Annual remembrance</h3><p>On the first anniversary, we help you gather again — a prayer meeting, a tree planted, a life remembered.</p></li>
-    </ol>
-  </div></section>
+<!-- 3 PATHS -->
+<section aria-labelledby="paths-h">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow">Begin here</p>
+      <h2 id="paths-h">Where are you, right now?</h2>
+      <p>Three doors, one team. Choose what fits — a coordinator takes it from there, and you never repeat your story.</p>
+    </div>
+    <div class="paths">
+      <button class="path" data-chat="urgent" type="button">
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <h3>Someone has just passed</h3>
+        <p>Urgent help in minutes. Hearse, freezer box, priest and crematorium coordination — we move first, paperwork follows.</p>
+        <span class="go">Get help now <span aria-hidden="true">→</span></span>
+      </button>
+      <button class="path" data-chat="planning" type="button">
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9C1 8.5 3 5 6.5 5c2 0 3.5 1.1 5.5 3.4C14 6.1 15.5 5 17.5 5 21 5 23 8.5 21.5 12c-2 4.4-9.5 9-9.5 9Z"/></svg></span>
+        <h3>Planning ahead for parents</h3>
+        <p>Pre-register their wishes, rituals and emergency contacts calmly, today — so that day, whenever it comes, is only about family.</p>
+        <span class="go">Pre-register wishes <span aria-hidden="true">→</span></span>
+      </button>
+      <button class="path" data-chat="nri" type="button">
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></span>
+        <h3>I live abroad</h3>
+        <p>For NRI families: freezer hold while you travel, private livestream, and a coordinator awake on your time zone.</p>
+        <span class="go">NRI coordination <span aria-hidden="true">→</span></span>
+      </button>
+    </div>
+  </div>
+</section>
 
-  <!-- OTHER SERVICES -->
-  <section class="section" aria-labelledby="services-h" style="background:#fffdf8"><div class="wrap">
-    <h2 id="services-h">Other services, one call away</h2>
-    <div class="services-carousel" data-services-carousel role="region" aria-label="Other services carousel">
-      <div class="services-viewport">
-      <div class="services-track">
-      <div class="card"><h3><i class="fa-solid fa-hands-praying ic" aria-hidden="true"></i>At-need funerals</h3><p>Antim Sanskar (final rite) and burial arrangements, any hour.</p></div>
-      <div class="card"><h3><i class="fa-solid fa-book-open ic" aria-hidden="true"></i>Pre-planning</h3><p>Record wishes and documents now, so the family is never guessing later. <a href="preplan.html">Plan ahead →</a></p></div>
-      <div class="card"><h3><i class="fa-solid fa-snowflake ic" aria-hidden="true"></i>Morgue &amp; freezer</h3><p>Safe keeping while family travels from abroad.</p></div>
-      <div class="card"><h3><i class="fa-solid fa-fire ic" aria-hidden="true"></i>Ritual materials &amp; officiants</h3><p>Samagri, kafan or coffin coordination, priests and clergy for all rites.</p></div>
-      <div class="card"><h3><i class="fa-solid fa-water ic" aria-hidden="true"></i>Asthi visarjan</h3><p>Asthi (ashes) immersion arranged at the place your family chooses, with rites.</p></div>
-      <div class="card"><h3><i class="fa-solid fa-file-lines ic" aria-hidden="true"></i>Documents &amp; death certificate</h3><p>Step-by-step guidance, plus legal and will referral partners.</p></div>
-      <div class="card"><h3><i class="fa-solid fa-users ic" aria-hidden="true"></i>Condolence meeting &amp; tribute film</h3><p>Venue, seating, flowers, photos and music — a life celebrated well.</p></div>
-      <div class="card"><h3><i class="fa-solid fa-newspaper ic" aria-hidden="true"></i>Obituaries &amp; memorials</h3><p>Newspaper obituary placement and a shareable tribute page.</p></div>
-      <div class="card"><h3><i class="fa-solid fa-heart ic" aria-hidden="true"></i>Organ donation guidance</h3><p>Respectful guidance for families who wish to donate.</p></div>
+<!-- PACKAGES -->
+<section class="alt" id="packages" aria-labelledby="pkg-h">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow">Packages &amp; pricing</p>
+      <h2 id="pkg-h">Fixed prices, published openly</h2>
+      <p>No “call for price”. No negotiation in a moment of grief. Every package is itemised below, and your final estimate is shared in writing before anything starts.</p>
+    </div>
+    <div class="pkgs">
+      <article class="pkg">
+        <h3>Basic</h3>
+        <p class="for">A dignified, complete antim sanskar, arranged end to end.</p>
+        <p class="price">₹25,000 <small>fixed</small></p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Named coordinator — one point of contact</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Hearse / mortuary van within Delhi NCR</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Samagri kit for antim sanskar</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Pandit / granthi for your tradition &amp; community</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cremation ground coordination &amp; slot help</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Death-registration guidance — what, where, by when</li>
+        </ul>
+        <button class="btn btn-ghost" data-chat="price" type="button">Ask about Basic</button>
+      </article>
+
+      <article class="pkg featured">
+        <span class="tag">Complete care</span>
+        <h3>Standard</h3>
+        <p class="for">Everything in Basic, with time for family to gather and rituals to unfold.</p>
+        <p class="price">₹40,000 <small>fixed</small></p>
+        <ul>
+          <li class="plus">Everything in Basic, plus:</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Freezer box for up to 24 hours</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Flowers for the final journey</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tent + chairs at home</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Asthi kalash + day 3/4 asthi sanchay coordination</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Documentation checklist support — certificates, bank &amp; insurance intimation list</li>
+        </ul>
+        <button class="btn btn-maroon" data-chat="price" type="button">Ask about Standard</button>
+      </article>
+
+      <article class="pkg">
+        <h3>Premium</h3>
+        <p class="for">Everything in Standard, carried through chautha, tehravin and asthi visarjan.</p>
+        <p class="price">₹70,000 <small>fixed</small></p>
+        <ul>
+          <li class="plus">Everything in Standard, plus:</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Private livestream + recording for family abroad</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Dedicated senior coordinator</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Chautha / uthala / tehravin arrangement support</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Haridwar asthi visarjan coordination</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bhajan / PA arrangement for the prayer meeting</li>
+        </ul>
+        <button class="btn btn-ghost" data-chat="price" type="button">Ask about Premium</button>
+      </article>
+
+      <article class="pkg">
+        <h3>Param</h3>
+        <p class="for">The fullest measure of care, shaped entirely around your family — and seva in their name.</p>
+        <p class="price">₹2,00,000 <small>onwards</small></p>
+        <ul>
+          <li class="plus">Fully customised, itemised in writing first:</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Everything in Premium, at the highest level of care</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Multi-day rituals &amp; larger gatherings</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Outstation, Haridwar &amp; multi-city arrangements</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>NRI family hosting support — airport, stay, local transport</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>A larger Seva contribution in your loved one’s name</li>
+        </ul>
+        <button class="btn btn-ghost" data-chat="price" type="button">Ask about Param</button>
+      </article>
+    </div>
+
+    <div class="price-notes">
+      <div class="note-card">
+        <h3>The government fee, shown honestly</h3>
+        <p>The municipal / crematorium fee is <b>always shown separately, at actuals, with the receipt</b> — never folded invisibly into our price. In Delhi, MCD CNG and electric cremation has been <b>free since June 2026</b>. If anyone quotes your family thousands for “cremation charges” in Delhi, ask them why.</p>
+        <p>Always at actuals, quoted in writing before you approve: venue hire, catering, extra freezer days, outstation transport, additional rituals beyond your package, and obituary notices.</p>
       </div>
-      </div>
-      <div class="services-controls">
-        <button class="services-btn" type="button" data-services-prev aria-label="Previous services"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-        <span class="services-dots" data-services-dots></span>
-        <button class="services-btn" type="button" data-services-next aria-label="Next services"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+      <div class="note-card">
+        <h3>How your bill will read</h3>
+        <table class="bill" aria-label="Example itemised bill">
+          <tr><td>Standard package (fixed)</td><td>₹40,000</td></tr>
+          <tr><td>Municipal crematorium fee, Delhi MCD CNG/electric</td><td>₹0</td></tr>
+          <tr><td>Venue / catering, only if you choose them</td><td>at actuals</td></tr>
+          <tr class="total"><td>Total, confirmed in writing first</td><td>₹40,000</td></tr>
+        </table>
       </div>
     </div>
-  </div></section>
+    <p class="indicative">Prices shown are indicative while we finalise vendor arrangements. Your coordinator will share a final itemised estimate in writing before anything starts — that written estimate is the price you pay, with no additions later.</p>
+  </div>
+</section>
 
-  <!-- TESTIMONIALS PLACEHOLDER + PARTNERS -->
-  <section class="section" aria-labelledby="stories-h"><div class="wrap">
-    <h2 id="stories-h">Stories from families</h2>
-    <div class="placeholder-note">
-      <p><strong>Sample section — replace before launch.</strong> Testimonials will appear here only from real families, with their permission. We will never present sample words as real reviews.</p>
-      <blockquote class="pull">“They carried every arrangement, and we could simply be a family together.” <span class="small">— Sample wording shown to illustrate layout. TODO(owner): replace with a real, consented family story.</span></blockquote>
+<!-- HOW IT WORKS -->
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-h">From the first hour to the thirteenth day</h2>
+      <p>One named coordinator stays with your family through every step — on the phone, on WhatsApp, and in person where it matters.</p>
     </div>
-    <p class="small" style="margin-top:1rem">Partner placeholders: hospitals · hospices · senior-living communities. <span class="muted">TODO(owner): add partner names and logos only with their permission.</span></p>
-  </div></section>
-  <!-- SEVA PREVIEW -->
-  <section class="section" aria-labelledby="seva-h" style="background:#fdf3df"><div class="wrap">
-    <h2 id="seva-h">Seva (service), stated openly</h2>
-    <p class="lede">₹500 from every Standard and Premium case goes to the Vaikunth Moksha Seva Fund — written on your invoice, in plain words: <em>“Your case helps fund a dignified farewell for a family who cannot afford one.”</em></p>
-    <p>A family in dire need receives a free basic farewell, with the same coordinator and the same dignity. Charity is never mixed invisibly; it is open, stated, and separate.</p>
-    <p><a class="btn btn-gold btn-sm" href="seva.html">How the Seva Fund works →</a></p>
-  </div></section>
+    <div class="steps">
+      <div class="step">
+        <p class="when">The first hour</p>
+        <h3>One call, and we move</h3>
+        <p>Tell us the city, your faith and tradition, and whether your loved one is at home or in hospital. We dispatch the hearse and freezer box, book the priest, and guide you on the death certificate — calmly, one step at a time.</p>
+      </div>
+      <div class="step">
+        <p class="when">Cremation day</p>
+        <h3>Everything in place</h3>
+        <p>Samagri, flowers, tent and chairs, the ground slot, the priest who knows your community’s rite. Family abroad joins on a private livestream. You are free to simply be present.</p>
+      </div>
+      <div class="step">
+        <p class="when">Days 1–13</p>
+        <h3>The rituals continue</h3>
+        <p>Asthi sanchay on day three or four, chautha / uthala, tehravin and bhog — each arranged with the right priest, venue and gathering, in your tradition.</p>
+      </div>
+      <div class="step">
+        <p class="when">Afterwards</p>
+        <h3>Paperwork, handled gently</h3>
+        <p>Death registration, certificates, and a clear checklist for bank, insurance and pension intimation — with photos and receipts shared on WhatsApp at every step.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <!-- FAQ -->
-  <section class="section" aria-labelledby="faq-h"><div class="wrap">
+<!-- FAITHS WE SERVE -->
+<section class="alt" id="faiths" aria-labelledby="faith-h">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow">Faiths we currently serve</p>
+      <h2 id="faith-h">Your tradition, done your way</h2>
+      <p>We currently serve Hindu, Sikh and Jain families — and offer guidance for interfaith families and those who want no religious rite. Our priest panel is built community by community, two-deep for every tradition we serve, with fixed dakshina and a clear samagri list, agreed before the day.</p>
+    </div>
+    <div class="faiths">
+      <div class="faith"><h3>Hindu</h3><p>Baniya, Punjabi and regional variants, and Arya Samaj rites — antim sanskar, asthi sanchay, chautha, tehravin and Haridwar visarjan, as your family follows them.</p></div>
+      <div class="faith"><h3>Sikh</h3><p>Antim ardas and bhog with granthi ji, kirtan and langar coordination, and respectful cremation arrangements.</p></div>
+      <div class="faith"><h3>Jain</h3><p>Quiet, simple rites in keeping with Jain practice, with samagri and arrangements that honour ahimsa.</p></div>
+      <div class="faith"><h3>Interfaith &amp; personal</h3><p>Guidance for mixed-faith families, or no religious rite at all — a farewell shaped around the person, in the words your family chooses.</p></div>
+      <div class="faith note"><h3>Christian and Muslim families</h3><p>For Christian and Muslim families: we are currently learning these traditions&rsquo; processes diligently with community guidance before offering this service, so we can do it correctly. We will announce when we are ready. Until then, we are happy to guide you to community resources — please message us and a coordinator will help point you in the right direction.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- NRI -->
+<section id="nri" aria-labelledby="nri-h">
+  <div class="wrap">
+    <div class="split">
+    <div>
+      <p class="eyebrow">For NRI families</p>
+      <h2 id="nri-h">Far from home should not mean helpless</h2>
+      <p class="lead">When a parent passes in Delhi NCR and you are in North America, Europe, the Middle East, Asia, Australia &amp; Oceania, Africa or South America, the distance is the hardest part. You may be a continent away — <b>we will move continents to make things happen for your family</b>, practically, and with proof at every step.</p>
+      <ul class="checks">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Freezer hold for 24–48 hours</b><span>Your loved one is cared for with dignity while you travel home.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Private livestream + recording</b><span>Family across time zones witnesses the final rites, privately and respectfully.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>A coordinator on your time zone</b><span>Updates, photos and bills on WhatsApp — when you are awake, not only when Delhi is.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Pre-registration, without large prepayment</b><span>Record your parents’ wishes and documents now; a small refundable deposit only, if you wish.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>International payment</b><span>Pay from abroad by card or transfer, against an itemised written estimate.</span></div></li>
+      </ul>
+      <div class="nri-ctas">
+        <button class="btn btn-maroon" data-chat="nri" type="button">Talk to us from abroad</button>
+        <button class="btn btn-ghost" data-chat="flight" type="button">Ask our assistant</button>
+      </div>
+    </div>
+    <div class="nri-card">
+      <p class="hindi">दूर होकर भी, साथ हैं।</p>
+      <h3>“Even from far away, you are with them.”</h3>
+      <p>Pre-register your parents today — their wishes, their rituals, their documents, and who we call first. If that day comes while you are abroad, one message to us sets everything in motion, exactly as they wanted.</p>
+      <div class="zones" aria-label="Continents we coordinate across">
+        <span>North America</span><span>Europe</span><span>Middle East</span><span>Asia</span><span>Australia &amp; Oceania</span><span>Africa</span><span>South America</span>
+      </div>
+      <button class="btn btn-wa" data-chat="planning" type="button">Pre-register my parents</button>
+    </div>
+    </div>
+
+    <div class="flight-finder" id="flight-finder">
+      <p class="eyebrow">Short-notice flights home</p>
+      <h3>Need to fly home at short notice?</h3>
+      <p class="ff-lead">Tell us where you are flying from and the earliest you can leave. We&rsquo;ll build ready-made searches across the major flight sites — Google Flights, Skyscanner, Kayak and Momondo — so you can compare the cheapest short-notice tickets to Delhi in one place, instead of hunting site by site while you grieve.</p>
+      <form class="ff-form" id="ff-form">
+        <div class="ff-field">
+          <label for="ff-from">Flying from</label>
+          <input id="ff-from" type="text" list="ff-airports" placeholder="e.g. Toronto (YYZ)" autocomplete="off" required>
+          <datalist id="ff-airports">
+            <option value="Toronto (YYZ)"></option><option value="Vancouver (YVR)"></option>
+            <option value="Calgary (YYC)"></option><option value="Montreal (YUL)"></option>
+            <option value="New York (JFK)"></option><option value="Newark (EWR)"></option>
+            <option value="Chicago (ORD)"></option><option value="San Francisco (SFO)"></option>
+            <option value="Los Angeles (LAX)"></option><option value="Seattle (SEA)"></option>
+            <option value="Dallas (DFW)"></option><option value="Houston (IAH)"></option>
+            <option value="Atlanta (ATL)"></option><option value="Washington DC (IAD)"></option>
+            <option value="London (LHR)"></option><option value="Birmingham (BHX)"></option>
+            <option value="Manchester (MAN)"></option><option value="Frankfurt (FRA)"></option>
+            <option value="Amsterdam (AMS)"></option><option value="Paris (CDG)"></option>
+            <option value="Zurich (ZRH)"></option><option value="Dubai (DXB)"></option>
+            <option value="Abu Dhabi (AUH)"></option><option value="Doha (DOH)"></option>
+            <option value="Riyadh (RUH)"></option><option value="Kuwait City (KWI)"></option>
+            <option value="Muscat (MCT)"></option><option value="Singapore (SIN)"></option>
+            <option value="Kuala Lumpur (KUL)"></option><option value="Bangkok (BKK)"></option>
+            <option value="Hong Kong (HKG)"></option><option value="Sydney (SYD)"></option>
+            <option value="Melbourne (MEL)"></option><option value="Brisbane (BNE)"></option>
+            <option value="Perth (PER)"></option><option value="Auckland (AKL)"></option>
+            <option value="Nairobi (NBO)"></option><option value="Johannesburg (JNB)"></option>
+            <option value="São Paulo (GRU)"></option>
+          </datalist>
+        </div>
+        <div class="ff-field">
+          <label for="ff-to">Destination</label>
+          <input id="ff-to" type="text" value="Delhi (DEL)" autocomplete="off" required>
+        </div>
+        <div class="ff-field">
+          <label for="ff-date">Earliest departure</label>
+          <input id="ff-date" type="date" required>
+        </div>
+        <div class="ff-field">
+          <label for="ff-pax">Passengers</label>
+          <select id="ff-pax">
+            <option value="1" selected>1</option><option value="2">2</option>
+            <option value="3">3</option><option value="4">4</option>
+            <option value="5">5</option><option value="6">6</option>
+          </select>
+        </div>
+        <button class="btn btn-maroon" type="submit">Search cheapest flights</button>
+      </form>
+      <div class="ff-results" id="ff-results" hidden>
+        <p class="ff-summary" id="ff-summary"></p>
+        <div class="ff-links">
+          <a class="btn btn-ghost" id="ff-google" href="#" target="_blank" rel="noopener">Google Flights ↗</a>
+          <a class="btn btn-ghost" id="ff-skyscanner" href="#" target="_blank" rel="noopener">Skyscanner ↗</a>
+          <a class="btn btn-ghost" id="ff-kayak" href="#" target="_blank" rel="noopener">Kayak ↗</a>
+          <a class="btn btn-ghost" id="ff-momondo" href="#" target="_blank" rel="noopener">Momondo ↗</a>
+        </div>
+        <p class="ff-note" id="ff-code-note" hidden>Tip: pick your airport from the suggestions — e.g. “Toronto (YYZ)” — so Skyscanner, Kayak and Momondo can search too. Google Flights works with just the city name.</p>
+      </div>
+      <p class="ff-note">An honest word: these searches cover the major flight sites, but no one can guarantee the single cheapest ticket on the entire internet — fares change by the minute, and the lowest price sometimes means a long layover or no checked baggage. Please check baggage, layover time and arrival hour before booking. And tell your coordinator which flight you choose: we will time the freezer hold and the cremation around your arrival, so you are there for the final rites. Not sure which flight to take? <a href="#" data-chat="flight">Ask our assistant</a> — type FLIGHT anytime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SEVA -->
+<section class="seva" id="seva" aria-labelledby="seva-h">
+  <div class="wrap">
+    <svg class="flame" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.8 2.4 3 4.4 3 6.5a3 3 0 1 1-6 0C9 7.4 10.2 5.4 12 3Z"/><path d="M4 17c2.7 1.6 5.3 2.4 8 2.4S17.3 18.6 20 17c-.7 2.3-3.9 4-8 4s-7.3-1.7-8-4Z"/></svg>
+    <h2 id="seva-h">Every farewell helps another family say goodbye</h2>
+    <p>A portion of every paid case funds a free, dignified farewell for a family in dire need — the same priest, the same care, the same respect. When you choose Param, a larger Seva contribution is made in your loved one’s name.</p>
+    <p class="hindi">सेवा ही सच्ची श्रद्धांजलि है।</p>
+  </div>
+</section>
+
+<!-- GUIDES & FAQs -->
+<section id="faqs" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow">Guides &amp; FAQs</p>
+      <h2 id="faq-h">Clear answers, before you need them</h2>
+      <p>Ask our assistant for any guide on WhatsApp — type <b>GUIDE</b>, <b>PRICE</b>, <b>NRI</b> or <b>PANDIT</b> — or read the answers families ask us most.</p>
+    </div>
+    <div class="guides">
+      <button class="guide" data-chat="guide" type="button">
+        <h3>The first two hours</h3>
+        <p>What to do, who to call, and what can wait — a calm checklist for the hardest morning.</p>
+      </button>
+      <button class="guide" data-chat="guide" type="button">
+        <h3>Paperwork, step by step</h3>
+        <p>Death certificate, registration timelines, and the bank &amp; insurance intimation list.</p>
+      </button>
+      <button class="guide" data-chat="price" type="button">
+        <h3>The crematorium fee truth</h3>
+        <p>What Delhi NCR grounds actually charge — including Delhi’s free CNG/electric cremation.</p>
+      </button>
+    </div>
     <div class="faq">
-      <h2 id="faq-h">Questions families ask us</h2>
-      <div id="faq-list"><p>Loading answers… prices: Basic ₹25,000 fixed · Standard ₹40,000 fixed · Premium ₹70,000 fixed, no surge pricing. (Enable JavaScript, or call us — a human will answer.)</p></div>
+      <details>
+        <summary>Someone has just passed. What happens first?</summary>
+        <p>Message or call us — a coordinator responds within minutes. We arrange the hearse and freezer box, confirm the priest for your tradition, and help with the crematorium slot. If the passing was in hospital, we guide you on the documents the hospital issues; at home, on the medical certificate needed. You do not need to arrange anything before calling.</p>
+      </details>
+      <details>
+        <summary>Are your prices really fixed?</summary>
+        <p>Basic ₹25,000, Standard ₹40,000 and Premium ₹70,000 are fixed for the inclusions listed, within Delhi NCR. Param, at ₹2,00,000 onwards, is customised and quoted item by item. The municipal crematorium fee is shown separately at actuals with its receipt, and anything at actuals — venue, catering, extra freezer days, outstation transport — is quoted in writing before you approve it. Your final itemised estimate is shared before anything starts.</p>
+      </details>
+      <details>
+        <summary>Is cremation in Delhi really free?</summary>
+        <p>Delhi MCD CNG and electric cremation has been free since June 2026. Wood cremation, where families prefer it, is charged by the quintal at the ground’s rate. We show whichever applies on your bill, at actuals, with the receipt — that transparency is the heart of Vaikunth Moksha.</p>
+      </details>
+      <details>
+        <summary>Can family abroad watch the final rites?</summary>
+        <p>Yes. Premium and Param include a private livestream with recording, shared only with the family members you name. Standard families can add it at actuals, quoted in writing first. We also hold your loved one in a freezer box for 24–48 hours so close family can travel home.</p>
+      </details>
+      <details>
+        <summary>Do you serve our community’s rituals?</summary>
+        <p>We currently arrange Hindu rites across Baniya, Punjabi, regional and Arya Samaj traditions, and Sikh and Jain farewells, with guidance for interfaith families and those who want no religious rite. Tell us your community and the customs your family follows — the priest, samagri and sequence are matched to them, with dakshina agreed in advance.</p>
+      </details>
+      <details>
+        <summary>Do you arrange Christian or Muslim funerals?</summary>
+        <p>Not yet — and we would rather be honest than do it halfway. We are currently learning these traditions&rsquo; processes diligently with community guidance before offering this service, so we can do it correctly. We will announce when we are ready. Until then, we are happy to guide you to community resources; message us and a coordinator will help point you in the right direction.</p>
+      </details>
+      <details>
+        <summary>What is pre-registration? Do I pay in advance?</summary>
+        <p>Pre-registration records your parents’ wishes, rituals, emergency contacts and key documents while everyone is calm and well. There is no large prepayment — at most a small refundable deposit, if you choose. When the day comes, one message sets the plan in motion exactly as recorded.</p>
+      </details>
+      <details>
+        <summary>What if our plans change?</summary>
+        <p>Tell your coordinator — grief does not follow a schedule, and neither do we. Terms are shared in writing before any payment, and at-actuals items that were not used are not charged. A human being, not a policy document, will sort it out with you.</p>
+      </details>
     </div>
-  </div></section>
+  </div>
+</section>
 </main>
-<div data-site-footer></div>
-<div id="trestelo-widget-mount" aria-hidden="true"></div>
-<script src="config.js"></script>
-<script src="assets/js/app.js"></script>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h3>Vaikunth Moksha</h3>
+        <p>One call. Everything arranged. You just be with your family.<br>
+        Serving Hindu, Sikh and Jain families in Delhi, Gurugram, Noida, Ghaziabad and Faridabad.</p>
+        <p class="hindi">ॐ शान्तिः शान्तिः शान्तिः</p>
+      </div>
+      <div>
+        <h3>Reach us</h3>
+        <ul>
+          <li><a href="#" data-chat="person">Call a coordinator</a></li>
+          <li><a href="#" data-chat="open">WhatsApp assistant — type PRICE</a></li>
+          <li><a href="#packages">Packages &amp; pricing</a></li>
+          <li><a href="#nri">For NRI families</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Follow &amp; learn</h3>
+        <ul>
+          <li><a href="https://www.instagram.com/vmoksha" target="_blank" rel="noopener">Instagram · @vmoksha</a></li>
+          <li><a href="https://www.youtube.com/@vaikunthmoksha" target="_blank" rel="noopener">YouTube · @vaikunthmoksha</a></li>
+          <li><a href="#faqs">Guides &amp; FAQs</a></li>
+          <li><a href="#seva">Our Seva promise</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Vaikunth Moksha · Delhi NCR</span>
+      <span>Prices indicative — final itemised estimate shared in writing before anything starts.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="fab" data-chat="open" type="button" aria-label="Open WhatsApp assistant">
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
+  <span class="fab-label">WhatsApp us</span>
+</button>
+
+<!-- ASSISTANT -->
+<div class="chat" id="chat" role="dialog" aria-modal="false" aria-label="Vaikunth Moksha assistant">
+  <div class="chat-head">
+    <span class="avatar" aria-hidden="true">॥</span>
+    <span><b>Vaikunth Moksha</b><small id="chat-sub">Assistant preview · human anytime</small></span>
+    <span class="sp"></span>
+    <button class="lang-btn" id="lang-btn" type="button" aria-label="Switch language">हिंदी</button>
+    <button class="chat-close" id="chat-close" type="button" aria-label="Close assistant">×</button>
+  </div>
+  <div class="chat-body" id="chat-body" aria-live="polite"></div>
+  <div class="chat-foot">
+    <form id="chat-form">
+      <input id="chat-input" type="text" autocomplete="off" placeholder="Type PRICE, NRI, GUIDE…" aria-label="Message the assistant">
+      <button class="send" type="submit" aria-label="Send message">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87Z"/></svg>
+      </button>
+    </form>
+    <p class="chat-hint" id="chat-hint">Try typing PRICE · a coordinator can join anytime</p>
+  </div>
+</div>
+<script>
+(function(){
+  var chat=document.getElementById('chat'), body=document.getElementById('chat-body'),
+      form=document.getElementById('chat-form'), input=document.getElementById('chat-input'),
+      langBtn=document.getElementById('lang-btn'), started=false, lang='en';
+
+  var T={
+    en:{
+      greet:"Namaste, I'm the Vaikunth Moksha assistant. I'm sorry you're here — I'll help you get clear answers quickly, and a human coordinator can join anytime.\n\nHow can we help?",
+      price:"Namaste. Our pricing is fixed and open — no hidden charges:\n\n• Basic — ₹25,000 fixed (coordinator, hearse, samagri, pandit, cremation coordination)\n• Standard — ₹40,000 fixed (Basic + freezer box 24 hrs, flowers, tent-chairs, asthi ritual, documentation help)\n• Premium — ₹70,000 fixed (Standard + livestream & recording, senior coordinator, chautha/tehravin support)\n• Param — ₹2,00,000 onwards (fully customised around your family, with a larger Seva contribution in your loved one's name)\n\nThe municipal crematorium fee is shown separately at actuals — in Delhi, MCD CNG/electric cremation is free since June 2026.\n\nPrices are indicative; your final itemised estimate is shared in writing before anything starts. Shall I have a coordinator call you in 5 minutes?",
+      urgent:"I'm very sorry for your loss. We will take care of the arrangements — you be with your family.\n\nWhich city is your loved one in?",
+      urgent2:"Thank you. And which faith or community's rites should we follow?",
+      urgent3:"Noted. A named coordinator will call you within 5 minutes to confirm the hearse, freezer box and priest — and share the itemised estimate in writing before anything starts.\n\nYou don't need to arrange anything else. Is there anything worrying you right now that I can answer?",
+      planning:"That's a loving thing to do. Pre-registration records your parents' wishes, rituals, emergency contacts and key documents — calmly, while everyone is well. No large prepayment; at most a small refundable deposit, only if you wish.\n\nWould you like the documents checklist first, or a coordinator to walk you through it?",
+      nri:"We understand — being far away is the hardest part, whether you are in North America, Europe, the Middle East, Asia, Australia & Oceania, Africa or South America. You may be a continent away; we will move continents to make things happen for your family.\n\nFor NRI families we arrange a freezer hold for 24–48 hours while you travel, a private livestream with recording, and a coordinator who updates you on your time zone, with photos and bills on WhatsApp. You can pay internationally against a written itemised estimate. Need to fly home at short notice? Type FLIGHT and I'll help you compare the cheapest tickets across the major flight sites.\n\nWhich city are your parents in?",
+      nri2:"Thank you. We can also pre-register their wishes now, so if that day comes while you're abroad, one message sets everything in motion exactly as they wanted.\n\nShall I arrange a video call at a time that suits your time zone?",
+      flight:"Of course — wherever in the world you are, we'll help you get home. You may be a continent away; we will move continents to make things happen for your family.\n\nOn this page, under “Need to fly home at short notice?”, enter your departure city, earliest date and passengers, and we'll build ready-made searches across Google Flights, Skyscanner, Kayak and Momondo so you can compare the cheapest short-notice tickets to Delhi (DEL) side by side.\n\nAn honest word: no one can guarantee the single cheapest ticket on the entire internet — fares change by the minute. Check baggage, layover time and arrival hour, not just price.\n\nAnd once you book, tell your coordinator your flight: we will time the freezer hold (24–48 hours) and the cremation around your arrival, so you are there for the final rites.",
+      person:"Of course. A human coordinator will call you within 5 minutes — please keep your phone nearby.\n\nWhile you wait, is there anything I can answer? Type PRICE for packages, or GUIDE for the first-two-hours checklist.",
+      guide:"Here is the first-two-hours checklist, gently:\n\n1. Call one family member to be with you — you should not be alone.\n2. Message us: city, faith/community, home or hospital. We dispatch hearse + freezer and book the priest.\n3. Keep ready: your loved one's Aadhaar/ID, and the hospital papers or medical certificate.\n4. Everything else — samagri, flowers, ground slot, paperwork — your coordinator handles.\n\nWould you like a coordinator to call you now?",
+      pandit:"Our priest panel covers Hindu (Baniya, Punjabi, regional, Arya Samaj), Sikh and Jain rites, with guidance for interfaith families — matched to your family's customs, with dakshina fixed and agreed in advance.\n\nWhich tradition should we arrange?",
+      notYet:"Thank you for asking, and I'm sorry for your loss. To be honest with you: we don't yet arrange Christian or Muslim funerals. We are currently learning these traditions' processes diligently with community guidance before offering this service, so we can do it correctly — and we will announce when we are ready.\n\nUntil then, we are happy to guide you to community resources. Would you like a coordinator to call you and help point you in the right direction?",
+      fallback:"I want to make sure you get the right help. You can tap an option below, type PRICE, NRI, PANDIT or GUIDE — or talk to a person, anytime.",
+      yesCall:"Yes, please call me", moreInfo:"First, more information",
+      urgentBtn:"Someone has just passed", planningBtn:"Planning ahead", nriBtn:"I live abroad (NRI)", personBtn:"Talk to a person",
+      checklist:"Send the checklist", walkthrough:"Walk me through it", videoCall:"Arrange a video call", priceBtn:"Show packages (PRICE)",
+      flightBtn:"Find flights home (FLIGHT)", flightFinderBtn:"Open the flight finder"
+    },
+    hi:{
+      greet:"Namaste, main Vaikunth Moksha ka assistant hoon. Mujhe afsos hai ki aapko yahan aana pada — main aapko saaf jaankari dunga, aur ek coordinator kabhi bhi jud sakta hai.\n\nHum aapki kya madad kar sakte hain?",
+      price:"Namaste, main Vaikunth Moksha ka assistant hoon. Hamari pricing fixed aur saaf hai — koi hidden charge nahi:\n\n• Basic — ₹25,000 (coordinator, hearse, samagri, pandit, cremation coordination)\n• Standard — ₹40,000 (Basic + freezer box 24 hrs, phool, tent-kursi, asthi ritual, documentation help)\n• Premium — ₹70,000 (Standard + livestream recording, senior coordinator, chautha/tehravin support)\n• Param — ₹2,00,000 onwards (poori tarah customised, aapke parivaar ki zaroorat ke hisaab se)\n\nSarkari crematorium fee alag se, actuals par dikhayi jaati hai. Delhi mein MCD CNG/electric cremation June 2026 se free hai.\n\nKya main aapke liye ek coordinator se 5 minute mein call karwaun?",
+      urgent:"Aapke dukh mein hum saath hain. Saari vyavastha hum sambhalenge — aap parivaar ke saath rahiye.\n\nAapke priyajan kis sheher mein hain?",
+      urgent2:"Dhanyavaad. Aur kis dharm / samudaay ki riti ke anusaar vyavastha karein?",
+      urgent3:"Samajh gaya. Ek named coordinator 5 minute mein aapko call karke hearse, freezer box aur pandit confirm karega — aur kuch bhi shuru hone se pehle itemised estimate likhit mein bhejega.\n\nAapko aur kuch arrange karne ki zaroorat nahi hai.",
+      planning:"Yeh bahut hi pyaar bhara kadam hai. Pre-registration mein mata-pita ki ichhaayein, riti-riwaaz, emergency contacts aur documents pehle se darj ho jaate hain. Koi badi advance payment nahi — sirf chhota sa refundable deposit, woh bhi aap chahein toh.\n\nPehle documents checklist bhejun, ya coordinator se baat karwaun?",
+      nri:"Hum samajhte hain — door hona sabse mushkil hai. NRI parivaaron ke liye hum 24–48 ghante freezer hold, private livestream + recording, aur aapke time zone par updates dene wala coordinator arrange karte hain. Payment aap videsh se bhi kar sakte hain.\n\nAapke mata-pita kis sheher mein hain?",
+      nri2:"Dhanyavaad. Hum unki ichhaayein abhi pre-register bhi kar sakte hain, taaki woh din aaye toh ek message se sab unki marzi ke anusaar ho.\n\nKya main aapke time zone ke hisaab se video call arrange karun?",
+      flight:"Bilkul — aap duniya mein kahin bhi hon, hum aapko ghar laane mein madad karenge.\n\nIsi page par “Need to fly home at short notice?” ke neeche apna sheher, sabse jaldi ki date aur passengers daaliye — hum Google Flights, Skyscanner, Kayak aur Momondo par Delhi (DEL) ke liye ready-made searches bana denge, taaki aap sabse saste short-notice tickets compare kar saken.\n\nEk imaandaar baat: poori internet par sabse sasta ticket koi guarantee nahi kar sakta — fares har minute badalte hain. Sirf price nahi, baggage, layover aur pahunchne ka samay bhi dekhiye.\n\nFlight book ho jaaye toh coordinator ko bata dijiye: freezer hold (24–48 ghante) aur cremation hum aapke pahunchne ke hisaab se rakhenge, taaki aap antim sanskar mein shamil ho saken.",
+      person:"Bilkul. Ek coordinator 5 minute mein aapko call karega — kripya phone paas rakhiye.\n\nTab tak, kya main kuch aur bata sakta hoon? Packages ke liye PRICE likhiye.",
+      guide:"Pehle do ghante ki checklist, aaram se:\n\n1. Kisi parivaar wale ko paas bulaiye — akele mat rahiye.\n2. Humein message kijiye: sheher, dharm/samudaay, ghar ya hospital. Hearse, freezer aur pandit hum bhejte hain.\n3. Paas rakhiye: priyajan ka ID, aur hospital ke papers ya medical certificate.\n4. Baaki sab — samagri, phool, ground slot, kagzaat — coordinator sambhalega.\n\nKya coordinator abhi call kare?",
+      pandit:"Hamare pandit/priest panel mein Hindu (Baniya, Punjabi, regional, Arya Samaj), Sikh aur Jain paramparayein shamil hain, aur interfaith parivaaron ke liye guidance bhi — dakshina pehle se fixed.\n\nKis parampara ke anusaar vyavastha karein?",
+      notYet:"Poochhne ke liye dhanyavaad, aur aapke dukh mein hum saath hain. Sach ye hai ki hum abhi Christian ya Muslim antim sanskar ki vyavastha nahi karte. Hum in paramparaon ki prakriya ko samudaay ke margdarshan ke saath dhyaan se seekh rahe hain, taaki jab ye seva shuru karein toh sahi tareeke se karein — aur jab taiyaar honge, toh ghoshna karenge.\n\nTab tak, hum aapko samudaay ke sansadhanon tak margdarshan dene mein khush honge. Kya ek coordinator aapko call karke sahi disha mein madad kare?",
+      fallback:"Main chahta hoon aapko sahi madad mile. Neeche option chunein, ya PRICE, NRI, PANDIT, GUIDE likhein — ya seedha kisi insaan se baat karein.",
+      yesCall:"Haan, call karwayein", moreInfo:"Pehle aur jaankari chahiye",
+      urgentBtn:"Kisi ka nidhan ho gaya hai", planningBtn:"Aage ki planning", nriBtn:"Main videsh mein hoon (NRI)", personBtn:"Kisi insaan se baat karein",
+      checklist:"Checklist bhejein", walkthrough:"Samjhaaiye", videoCall:"Video call arrange karein", priceBtn:"Packages dikhaiye (PRICE)",
+      flightBtn:"Ghar ki flight dhoondhein (FLIGHT)", flightFinderBtn:"Flight finder kholein"
+    }
+  };
+
+  function scroll(){ body.scrollTop=body.scrollHeight; }
+  function msg(text,who){
+    var d=document.createElement('div'); d.className='msg '+(who||'bot'); d.textContent=text;
+    body.appendChild(d); scroll(); return d;
+  }
+  function quick(items){
+    var q=document.createElement('div'); q.className='quick';
+    items.forEach(function(it){
+      var b=document.createElement('button'); b.type='button'; b.textContent=it.label;
+      if(it.person) b.className='person';
+      b.addEventListener('click',function(){ q.remove(); msg(it.label,'me'); setTimeout(function(){ flow(it.action); },350); });
+      q.appendChild(b);
+    });
+    body.appendChild(q); scroll();
+  }
+  function mainMenu(){
+    var t=T[lang];
+    quick([
+      {label:t.urgentBtn,action:'urgent'},
+      {label:t.planningBtn,action:'planning'},
+      {label:t.nriBtn,action:'nri'},
+      {label:t.flightBtn,action:'flight'},
+      {label:t.priceBtn,action:'price'},
+      {label:t.personBtn,action:'person',person:true}
+    ]);
+  }
+  function callOffer(){
+    var t=T[lang];
+    quick([
+      {label:t.yesCall,action:'person'},
+      {label:t.moreInfo,action:'menu'},
+      {label:t.personBtn,action:'person',person:true}
+    ]);
+  }
+  function flow(action){
+    var t=T[lang];
+    if(action==='menu'){ msg(t.greet); mainMenu(); }
+    else if(action==='price'){ msg(t.price); callOffer(); }
+    else if(action==='urgent'){
+      msg(t.urgent);
+      quick(['Delhi','Gurugram','Noida','Ghaziabad / Faridabad'].map(function(c){
+        return {label:c,action:'urgent2'};
+      }).concat([{label:t.personBtn,action:'person',person:true}]));
+    }
+    else if(action==='urgent2'){
+      msg(t.urgent2);
+      quick(['Hindu','Sikh','Jain','Interfaith'].map(function(c){
+        return {label:c,action:'urgent3'};
+      }).concat([{label:t.personBtn,action:'person',person:true}]));
+    }
+    else if(action==='urgent3'){ msg(t.urgent3); callOffer(); }
+    else if(action==='planning'){
+      msg(t.planning);
+      quick([{label:t.checklist,action:'guide'},{label:t.walkthrough,action:'person'},
+             {label:t.priceBtn,action:'price'},{label:t.personBtn,action:'person',person:true}]);
+    }
+    else if(action==='nri'){
+      msg(t.nri);
+      quick(['Delhi','Gurugram','Noida','Ghaziabad / Faridabad'].map(function(c){
+        return {label:c,action:'nri2'};
+      }).concat([{label:t.personBtn,action:'person',person:true}]));
+    }
+    else if(action==='nri2'){
+      msg(t.nri2);
+      quick([{label:t.videoCall,action:'person'},{label:t.priceBtn,action:'price'},
+             {label:t.personBtn,action:'person',person:true}]);
+    }
+    else if(action==='flight'){
+      msg(t.flight);
+      quick([{label:t.flightFinderBtn,action:'flightfinder'},{label:t.nriBtn,action:'nri'},
+             {label:t.personBtn,action:'person',person:true}]);
+    }
+    else if(action==='flightfinder'){
+      chat.classList.remove('open');
+      var ff=document.getElementById('flight-finder');
+      if(ff){ ff.scrollIntoView({behavior:'smooth',block:'start'});
+        setTimeout(function(){ document.getElementById('ff-from').focus({preventScroll:true}); },600); }
+    }
+    else if(action==='notyet'){ msg(t.notYet); callOffer(); }
+    else if(action==='guide'){ msg(t.guide); callOffer(); }
+    else if(action==='pandit'){
+      msg(t.pandit);
+      quick(['Hindu','Sikh','Jain','Interfaith'].map(function(c){
+        return {label:c,action:'urgent3'};
+      }).concat([{label:t.personBtn,action:'person',person:true}]));
+    }
+    else if(action==='person'){ msg(t.person); mainMenu(); }
+    else { msg(t.fallback); mainMenu(); }
+  }
+  function openChat(action){
+    chat.classList.add('open');
+    if(!started){ started=true; msg(T[lang].greet); mainMenu(); }
+    if(action && action!=='open'){ setTimeout(function(){ flow(action); },250); }
+    setTimeout(function(){ if(window.innerWidth>640) input.focus(); },80);
+  }
+  document.querySelectorAll('[data-chat]').forEach(function(el){
+    el.addEventListener('click',function(e){ e.preventDefault(); openChat(el.getAttribute('data-chat')); });
+  });
+  document.getElementById('chat-close').addEventListener('click',function(){ chat.classList.remove('open'); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') chat.classList.remove('open');
+  });
+  langBtn.addEventListener('click',function(){
+    lang = lang==='en' ? 'hi' : 'en';
+    langBtn.textContent = lang==='en' ? 'हिंदी' : 'English';
+    document.getElementById('chat-hint').textContent =
+      lang==='en' ? 'Try typing PRICE · a coordinator can join anytime'
+                  : 'PRICE likh kar dekhein · coordinator kabhi bhi jud sakta hai';
+    if(!chat.classList.contains('open')) openChat('open');
+    msg(T[lang].greet); mainMenu();
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=input.value.trim(); if(!v) return;
+    msg(v,'me'); input.value='';
+    var s=v.toLowerCase(), action='fallback';
+    if(/muslim|islam|janaza|ghusl|kafan|qabrastan|kabristan|christian|church|pastor|imam|burial|dafan|masihi|isai/.test(s)) action='notyet';
+    else if(/flight|ticket|fly home|airfare|jahaz|hawai/.test(s)) action='flight';
+    else if(/price|pricing|cost|charge|kitna|daam|package|fees?\b/.test(s)) action='price';
+    else if(/nri|abroad|videsh|toronto|london|dubai|foreign/.test(s)) action='nri';
+    else if(/pandit|priest|granhti|granthi/.test(s)) action='pandit';
+    else if(/guide|checklist|paperwork|document|certificate/.test(s)) action='guide';
+    else if(/person|human|call|baat|insaan|coordinator/.test(s)) action='person';
+    else if(/passed|died|death|nidhan|urgent|hospital/.test(s)) action='urgent';
+    else if(/plan|parent|mother|father|mata|pita|register/.test(s)) action='planning';
+    else if(/namaste|hello|hi\b/.test(s)) action='menu';
+    setTimeout(function(){ flow(action); },400);
+  });
+
+  /* short-notice flight finder */
+  var ffForm=document.getElementById('ff-form');
+  if(ffForm){
+    var ffFrom=document.getElementById('ff-from'), ffTo=document.getElementById('ff-to'),
+        ffDate=document.getElementById('ff-date'), ffPax=document.getElementById('ff-pax'),
+        ffResults=document.getElementById('ff-results'), ffSummary=document.getElementById('ff-summary'),
+        ffCodeNote=document.getElementById('ff-code-note');
+    var today=new Date(), iso=today.getFullYear()+'-'+
+      String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+    ffDate.min=iso; if(!ffDate.value) ffDate.value=iso;
+    function airportCode(v){
+      var m=v.match(/\(([A-Za-z]{3})\)/); if(m) return m[1].toUpperCase();
+      v=v.trim(); return /^[A-Za-z]{3}$/.test(v) ? v.toUpperCase() : '';
+    }
+    function buildFlightLinks(){
+      var from=ffFrom.value.trim(), to=ffTo.value.trim()||'Delhi (DEL)',
+          date=ffDate.value||iso, pax=ffPax.value||'1';
+      if(!from) return false;
+      var fromCode=airportCode(from), toCode=airportCode(to)||'DEL',
+          yymmdd=date.slice(2).replace(/-/g,'');
+      var q='One-way flights from '+from+' to '+to+' on '+date+
+            ' for '+pax+(pax==='1'?' passenger':' passengers');
+      document.getElementById('ff-google').href=
+        'https://www.google.com/travel/flights?q='+encodeURIComponent(q);
+      var coded=!!fromCode;
+      var links={
+        'ff-skyscanner': coded ?
+          'https://www.skyscanner.com/transport/flights/'+fromCode.toLowerCase()+'/'+
+          toCode.toLowerCase()+'/'+yymmdd+'/?adults='+pax+'&adultsv2='+pax+
+          '&cabinclass=economy&rtn=0' : '#',
+        'ff-kayak': coded ?
+          'https://www.kayak.com/flights/'+fromCode+'-'+toCode+'/'+date+
+          (pax==='1'?'':'/'+pax+'adults')+'?sort=price_a' : '#',
+        'ff-momondo': coded ?
+          'https://www.momondo.com/flight-search/'+fromCode+'-'+toCode+'/'+date+
+          '?sort=price_a&adults='+pax : '#'
+      };
+      Object.keys(links).forEach(function(id){
+        var a=document.getElementById(id);
+        a.href=links[id];
+        if(coded) a.removeAttribute('aria-disabled');
+        else a.setAttribute('aria-disabled','true');
+      });
+      ffCodeNote.hidden=coded;
+      var nice=new Date(date+'T00:00:00').toLocaleDateString(undefined,
+        {weekday:'short',day:'numeric',month:'short',year:'numeric'});
+      ffSummary.textContent='Cheapest one-way searches: '+from+' → '+to+' · departing '+
+        nice+' · '+pax+(pax==='1'?' passenger':' passengers')+
+        '. Compare all four — the same seat is often priced differently on each site.';
+      ffResults.hidden=false;
+      return true;
+    }
+    ffForm.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(buildFlightLinks()) ffResults.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+    [ffFrom,ffTo,ffDate,ffPax].forEach(function(el){
+      el.addEventListener('change',function(){ if(!ffResults.hidden) buildFlightLinks(); });
+    });
+  }
+})();
+</script>
 </body>
 </html>
