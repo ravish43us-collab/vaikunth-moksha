@@ -29,7 +29,7 @@
     return '<li><a href="' + BASE + n[2] + '"' + active + ">" + n[1] + "</a></li>";
   }).join("");
 
-  var diyaSvg = '<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c3 4 5 6.5 5 9.5a5 5 0 1 1-10 0C15 9.5 17 7 20 3z" fill="#d4af37"/><path d="M6 22h28c-1.5 6-6 10-14 10S7.5 28 6 22z" fill="#0a2d59"/><circle cx="20" cy="17" r="2" fill="#fff3d6"/></svg>';
+  var diyaSvg = '<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c3 4 5 6.5 5 9.5a5 5 0 1 1-10 0C15 9.5 17 7 20 3z" fill="#d4af37"/><path d="M6 22h28c-1.5 6-6 10-14 10S7.5 28 6 22z" fill="#5C1A1B"/><circle cx="20" cy="17" r="2" fill="#fff3d6"/></svg>';
 
   document.querySelectorAll("[data-site-header]").forEach(function (el) {
     el.innerHTML =
@@ -85,7 +85,7 @@
       return '<article class="card">' +
         (p.mostChosen ? '<span class="badge">Most families choose this</span>' : "") +
         "<h3>" + p.tier + " · " + p.sanskrit + "</h3>" +
-        '<p class="price">' + inr(p.priceMinInr) + " – " + inr(p.priceMaxInr) + "</p>" +
+        '<p class="price">' + (p.onwards ? inr(p.priceMinInr) + " onwards" : (p.priceMinInr === p.priceMaxInr ? inr(p.priceMinInr) + " fixed" : inr(p.priceMinInr) + " – " + inr(p.priceMaxInr))) + "</p>" +
         "<p><strong>Who it is for:</strong> " + p.whoFor + "</p>" +
         '<ul class="ticks">' + p.included.map(function (i) { return "<li>" + i + "</li>"; }).join("") + "</ul>" +
         '<p class="small"><strong>Not included:</strong> ' + p.notIncluded.join("; ") + ".</p>" +
@@ -151,7 +151,7 @@
     '<button class="ai-close" type="button" data-ai-close aria-label="Close chat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>' +
     "</div>" +
     '<div class="ai-chat-body">' +
-    '<div class="ai-msg ai-msg-bot"><p><strong>Skip the phone queue.</strong> Book everything here in under a minute — your coordinator callback, package prices, faith arrangements and help from abroad, all online.</p><p>Tap a topic below and we take it from there. Online now, day and night.</p></div>' +
+    '<div class="ai-msg ai-msg-bot"><p>Namaste, I’m the Vaikunth Moksha assistant. I’m sorry you’re here — I’ll help you get clear answers quickly, and a human coordinator can join anytime.</p><p><strong>Skip the phone queue:</strong> book here in under a minute — callback, prices, faith arrangements and help from abroad, all online.</p></div>' +
     '<div class="ai-chips">' +
     '<a class="ai-chip ai-chip-primary" href="' + waLink("callback") + '"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Book a callback now</a>' +
     aiChip(waLink("packages"), "fa-tag", "See package prices") +
@@ -161,7 +161,7 @@
     aiChip(waLink("preplan"), "fa-book-open", "Pre-register my parents") +
     "</div></div>" +
     '<div class="ai-foot">' +
-    '<p class="ai-foot-note">Fastest and easiest: book online below. Your coordinator confirms the slot personally and calls you back.</p>' +
+    '<p class="ai-foot-note">Preview assistant for now — our WhatsApp API number launches soon, and a human coordinator replies there today. Slots are confirmed personally, never promised here.</p>' +
     '<div class="ai-foot-btns">' +
     '<a class="btn btn-gold btn-sm" href="' + waLink("callback") + '"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Book online — 30 seconds</a>' +
     '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' + waLink("default") + '"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp us</a>' +
@@ -215,8 +215,8 @@
       if (C.trestelo.launcherPosition) mount.dataset.launcherPosition = C.trestelo.launcherPosition;
       if (C.trestelo.title) mount.dataset.title = C.trestelo.title;
       if (C.trestelo.greeting) mount.dataset.greeting = C.trestelo.greeting;
-      mount.style.setProperty("--tr-chat-primary", "#0a2d59");
-      mount.style.setProperty("--tr-chat-primary-hover", "#0b365e");
+      mount.style.setProperty("--tr-chat-primary", "#5C1A1B");
+      mount.style.setProperty("--tr-chat-primary-hover", "#6B2226");
       mount.style.setProperty("--tr-chat-primary-fg", "#e5c158");
       mount.style.setProperty("--tr-chat-bg", "#ffffff");
       mount.style.setProperty("--tr-chat-fg", "#171b22");

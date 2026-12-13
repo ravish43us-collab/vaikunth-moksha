@@ -2,12 +2,12 @@
 
 Helpline: open 24x7, day and night · WhatsApp: 91XXXXXXXXXX · Email: care@vaikunthmoksha.example · Serving: Delhi NCR
 
-Municipal, crematorium or burial-ground fees are charged at actuals, shown separately with receipt. No surge pricing — day or night.
+Indicative pricing. Your final itemised estimate is confirmed in writing before anything starts. Municipal / crematorium / burial-ground fees are separate, at actuals, with receipt — Delhi MCD CNG/electric cremation is free. No surge pricing, day or night.
 
 ## Frequently asked questions
 ### What will it cost? Will the price change at night?
 
-Our packages are published: Basic Shanti ₹15,000–20,000, Standard Smriti ₹27,000–35,000, Premium Vaikunth ₹45,000–65,000. Municipal or crematorium fees are at actuals, shown separately with receipt. There is no surge pricing, day or night.
+Published fixed prices: Basic Shanti ₹25,000, Standard Smriti ₹40,000, Premium Vaikunth ₹70,000, and Param from ₹2,00,000. Indicative pricing — your final itemised estimate is confirmed in writing before anything starts. Delhi MCD CNG/electric cremation is free; other municipal fees are at actuals with receipt. No surge pricing, day or night.
 
 ### How soon can the cremation or burial happen?
 
@@ -19,7 +19,7 @@ Such cases need police and post-mortem clearance before the final rite. We stay 
 
 ### Can family abroad watch the funeral?
 
-Yes. Standard and Premium include a private livestream link (with the family's consent). We also share photos of the arrangements and an itemised bill with receipts.
+Yes. Premium includes a private livestream and recording (with the family's consent). We also share photos of the arrangements and an itemised bill with receipts.
 
 ### Can I pay from abroad?
 
@@ -27,7 +27,7 @@ Yes. We accept payment from abroad and share an itemised bill. Your coordinator 
 
 ### What is pre-registration? Do we pay in full?
 
-You record your parents' wishes, ritual choices, documents and contacts with us. There is no big prepayment — only a small planning fee. The funeral is paid for only when it is needed.
+You record your parents' wishes, ritual choices, documents and contacts with us. There is no big prepayment — only a small refundable deposit. The funeral is paid for only when it is needed.
 
 ### What is the Seva Fund? Is my money mixed with charity?
 

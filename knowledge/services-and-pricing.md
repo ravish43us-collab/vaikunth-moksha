@@ -2,7 +2,7 @@
 
 Helpline: open 24x7, day and night · WhatsApp: 91XXXXXXXXXX · Email: care@vaikunthmoksha.example · Serving: Delhi NCR
 
-Municipal, crematorium or burial-ground fees are charged at actuals, shown separately with receipt. No surge pricing — day or night.
+Indicative pricing. Your final itemised estimate is confirmed in writing before anything starts. Municipal / crematorium / burial-ground fees are separate, at actuals, with receipt — Delhi MCD CNG/electric cremation is free. No surge pricing, day or night.
 
 ## Bookable services
 - Urgent Coordinator Callback
@@ -14,51 +14,63 @@ Municipal, crematorium or burial-ground fees are charged at actuals, shown separ
 Cremation/burial slots, officiants, hearse times and document timelines are NEVER guaranteed online; a human coordinator confirms personally and calls the family back.
 
 ## Packages (published)
-### Basic / Shanti (peace) — ₹15,000 – ₹20,000
+### Basic / Shanti (peace) — ₹25,000 fixed
 
-Who it is for: A simple, dignified farewell. For families who want the essentials handled correctly, without a large gathering.
+Who it is for: The essentials, done correctly — for a simple, dignified farewell without a large gathering.
 
 Included:
-- Personal coordinator, on call from the first call to the final rite
-- Crematorium or burial-ground slot booking — coordinator confirms personally
-- Hearse within the city, with attendant
-- Officiant arranged as per your faith and family custom
-- Samagri, kafan or coffin coordination, as your faith requires
-- Flowers and seating for close family
-- Tea and light refreshment for family
-- Guidance on documents and death certificate steps
+- Named personal coordinator, from the first call to the last ritual
+- Hearse within the Delhi NCR service area
+- Samagri kit for the rites
+- Pandit or priest for the antim sanskar, as per your family's faith and community
+- Cremation or burial-ground coordination — slot confirmed personally by your coordinator
+- Death-registration guidance, step by step
 
-Not included: Livestream (add on request); Food for a large gathering; Asthi collection and visarjan rites; Newspaper obituary.
+Not included: Freezer box, tent and chairs, and livestream (Standard and Premium); Aftercare rites beyond registration guidance — planned with you if needed.
 
-### Standard / Smriti (remembrance) — ₹27,000 – ₹35,000 (Most families choose this)
+### Standard / Smriti (remembrance) — ₹40,000 fixed (Most families choose this)
 
-Who it is for: Most families choose this. A complete farewell, with room for relatives, a condolence meeting, and every step guided.
+Who it is for: Most families choose this — the complete farewell, with time for relatives to gather.
 
 Included:
 - Everything in Basic / Shanti
-- Private livestream link for family abroad (with consent)
-- Condolence meeting arrangements and seating for guests
-- Food and tea for family and guests at the gathering
-- Asthi collection after cremation
-- Memorial photo display and a simple tribute page
-- Document guidance, including death certificate follow-up
+- Freezer box for up to 24 hours, while family travels
+- Flowers for the farewell
+- Tent and chairs at home for the gathering
+- Asthi kalash and day-3/4 ritual coordination
+- Documentation checklist support
+- ₹500 Seva Fund contribution, stated openly on your invoice
 
-Not included: Asthi visarjan travel and rites (arranged on request); Tribute film production; Newspaper obituary.
+Not included: Livestream and recording (Premium); Haridwar asthi visarjan travel and bhajan/PA (Premium); Catering for a large gathering — quoted in writing first.
 
-### Premium / Vaikunth (the divine abode) — ₹45,000 – ₹65,000
+### Premium / Vaikunth (the divine abode) — ₹70,000 fixed
 
-Who it is for: For larger gatherings and families who want us to carry every detail — venue, food, rituals for 13 days, and remembrance.
+Who it is for: For larger gatherings, and families who live far away — we carry every detail, including the days after.
 
 Included:
 - Everything in Standard / Smriti
-- Larger venue and full guest seating and catering coordination
-- Tribute film with family photos and music
-- Aftercare rituals planned: chautha, terahvi / bhog / chehlum as your faith requires
-- Asthi visarjan arranged at a place your family chooses
-- Newspaper obituary placed for the family
-- A dedicated senior coordinator for the full 13 days
+- Private livestream with recording, for family abroad (with consent)
+- Dedicated senior coordinator
+- Chautha and terahvi arrangement support
+- Haridwar asthi visarjan coordination
+- Bhajan / PA arrangements
+- ₹500 Seva Fund contribution, stated openly on your invoice
 
-Not included: Travel outside the city; Repatriation flights (quoted separately).
+Not included: Venue hire and catering, extra freezer days, outstation transport, extra priests or rituals, and obituary ads — at actuals, quoted in writing first.
+
+### Param / Param (the highest honour) — ₹2,00,000 onwards
+
+Who it is for: For multi-day rituals, larger gatherings and arrangements across cities — shaped entirely around your family.
+
+Included:
+- Fully customised plan, quoted item-by-item in writing before anything starts
+- Multi-day rituals and larger gatherings
+- Outstation and multi-city arrangements
+- Hosting support for NRI family travelling in
+- A dedicated senior coordinator throughout
+- A larger Seva contribution in your loved one's name, stated openly
+
+Not included: Venue, catering, extra freezer days, outstation transport and obituary ads — at actuals, quoted in writing first.
 
 ## Other services
 At-need funerals, pre-planning, morgue/freezer, ritual materials and officiants, asthi visarjan, documentation and death-certificate help, condolence meetings, tribute films, newspaper obituaries, organ-donation guidance, legal/will referral partners.

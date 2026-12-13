@@ -2,7 +2,7 @@
 
 Helpline: open 24x7, day and night · WhatsApp: 91XXXXXXXXXX · Email: care@vaikunthmoksha.example · Serving: Delhi NCR
 
-Municipal, crematorium or burial-ground fees are charged at actuals, shown separately with receipt. No surge pricing — day or night.
+Indicative pricing. Your final itemised estimate is confirmed in writing before anything starts. Municipal / crematorium / burial-ground fees are separate, at actuals, with receipt — Delhi MCD CNG/electric cremation is free. No surge pricing, day or night.
 
 ## Policies (see /privacy.html, /terms.html, /refund.html on the website)
 - Advance/refund: see refund.html (draft until owner confirms amounts).

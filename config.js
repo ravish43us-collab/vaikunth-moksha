@@ -19,12 +19,12 @@ window.VM_CONFIG = {
   hours: "Open 24 hours, every day",
   instagram: "https://instagram.com/vmoksha",   // TODO: confirm handle (@vmoksha)
   youtube: "https://youtube.com/@vaikunthmoksha", // TODO: confirm channel
-  siteUrl: "https://www.vaikunthmoksha.example",  // TODO: real domain (used in sitemap/OG)
+  siteUrl: "https://vaikunthmoksha.com",  // TODO: real domain (used in sitemap/OG)
 
   /* --- Seva Fund (stated openly on every Standard/Premium invoice) --- */
   sevaFund: {
     perCaseInr: 500,
-    sponsorFarewellInr: 15000,
+    sponsorFarewellInr: 25000,
     casesFundedPlaceholder: 0,   // TODO: update monthly with real counts
     amountSpentInrPlaceholder: 0 // TODO: update monthly with real total
   },
@@ -49,58 +49,75 @@ window.VM_CONFIG = {
   packages: [
     {
       id: "shanti", tier: "Basic", sanskrit: "Shanti (peace)",
-      priceMinInr: 15000, priceMaxInr: 20000, mostChosen: false,
-      whoFor: "A simple, dignified farewell. For families who want the essentials handled correctly, without a large gathering.",
+      priceMinInr: 25000, priceMaxInr: 25000, mostChosen: false,
+      whoFor: "The essentials, done correctly — for a simple, dignified farewell without a large gathering.",
       included: [
-        "Personal coordinator, on call from the first call to the final rite",
-        "Crematorium or burial-ground slot booking — coordinator confirms personally",
-        "Hearse within the city, with attendant",
-        "Officiant arranged as per your faith and family custom",
-        "Samagri, kafan or coffin coordination, as your faith requires",
-        "Flowers and seating for close family",
-        "Tea and light refreshment for family",
-        "Guidance on documents and death certificate steps"
+        "Named personal coordinator, from the first call to the last ritual",
+        "Hearse within the Delhi NCR service area",
+        "Samagri kit for the rites",
+        "Pandit or priest for the antim sanskar, as per your family's faith and community",
+        "Cremation or burial-ground coordination — slot confirmed personally by your coordinator",
+        "Death-registration guidance, step by step"
       ],
       notIncluded: [
-        "Livestream (add on request)", "Food for a large gathering",
-        "Asthi collection and visarjan rites", "Newspaper obituary"
+        "Freezer box, tent and chairs, and livestream (Standard and Premium)",
+        "Aftercare rites beyond registration guidance — planned with you if needed"
       ]
     },
     {
       id: "smriti", tier: "Standard", sanskrit: "Smriti (remembrance)",
-      priceMinInr: 27000, priceMaxInr: 35000, mostChosen: true,
-      whoFor: "Most families choose this. A complete farewell, with room for relatives, a condolence meeting, and every step guided.",
+      priceMinInr: 40000, priceMaxInr: 40000, mostChosen: true,
+      whoFor: "Most families choose this — the complete farewell, with time for relatives to gather.",
       included: [
         "Everything in Basic / Shanti",
-        "Private livestream link for family abroad (with consent)",
-        "Condolence meeting arrangements and seating for guests",
-        "Food and tea for family and guests at the gathering",
-        "Asthi collection after cremation",
-        "Memorial photo display and a simple tribute page",
-        "Document guidance, including death certificate follow-up"
+        "Freezer box for up to 24 hours, while family travels",
+        "Flowers for the farewell",
+        "Tent and chairs at home for the gathering",
+        "Asthi kalash and day-3/4 ritual coordination",
+        "Documentation checklist support",
+        "₹500 Seva Fund contribution, stated openly on your invoice"
       ],
       notIncluded: [
-        "Asthi visarjan travel and rites (arranged on request)",
-        "Tribute film production", "Newspaper obituary"
+        "Livestream and recording (Premium)",
+        "Haridwar asthi visarjan travel and bhajan/PA (Premium)",
+        "Catering for a large gathering — quoted in writing first"
       ]
     },
     {
       id: "vaikunth", tier: "Premium", sanskrit: "Vaikunth (the divine abode)",
-      priceMinInr: 45000, priceMaxInr: 65000, mostChosen: false,
-      whoFor: "For larger gatherings and families who want us to carry every detail — venue, food, rituals for 13 days, and remembrance.",
+      priceMinInr: 70000, priceMaxInr: 70000, mostChosen: false,
+      whoFor: "For larger gatherings, and families who live far away — we carry every detail, including the days after.",
       included: [
         "Everything in Standard / Smriti",
-        "Larger venue and full guest seating and catering coordination",
-        "Tribute film with family photos and music",
-        "Aftercare rituals planned: chautha, terahvi / bhog / chehlum as your faith requires",
-        "Asthi visarjan arranged at a place your family chooses",
-        "Newspaper obituary placed for the family",
-        "A dedicated senior coordinator for the full 13 days"
+        "Private livestream with recording, for family abroad (with consent)",
+        "Dedicated senior coordinator",
+        "Chautha and terahvi arrangement support",
+        "Haridwar asthi visarjan coordination",
+        "Bhajan / PA arrangements",
+        "₹500 Seva Fund contribution, stated openly on your invoice"
       ],
-      notIncluded: ["Travel outside the city", "Repatriation flights (quoted separately)"]
+      notIncluded: [
+        "Venue hire and catering, extra freezer days, outstation transport, extra priests or rituals, and obituary ads — at actuals, quoted in writing first"
+      ]
+    },
+    {
+      id: "param", tier: "Param", sanskrit: "Param (the highest honour)",
+      priceMinInr: 200000, priceMaxInr: 200000, onwards: true, mostChosen: false,
+      whoFor: "For multi-day rituals, larger gatherings and arrangements across cities — shaped entirely around your family.",
+      included: [
+        "Fully customised plan, quoted item-by-item in writing before anything starts",
+        "Multi-day rituals and larger gatherings",
+        "Outstation and multi-city arrangements",
+        "Hosting support for NRI family travelling in",
+        "A dedicated senior coordinator throughout",
+        "A larger Seva contribution in your loved one's name, stated openly"
+      ],
+      notIncluded: [
+        "Venue, catering, extra freezer days, outstation transport and obituary ads — at actuals, quoted in writing first"
+      ]
     }
   ],
-  atActualsNote: "Municipal, crematorium or burial-ground fees are charged at actuals, shown separately with receipt. No surge pricing — day or night.",
+  atActualsNote: "Indicative pricing. Your final itemised estimate is confirmed in writing before anything starts. Municipal / crematorium / burial-ground fees are separate, at actuals, with receipt — Delhi MCD CNG/electric cremation is free. No surge pricing, day or night.",
   /* --- Faiths. Each faith uses its OWN vocabulary. Never impose one faith's words on another. --- */
   faiths: [
     { id: "hindu", name: "Hindu", variants: "Punjabi · Baniya / Marwari · Bengali · Arya Samaj · Gujarati · Tamil · Telugu · Malayali · Sindhi · Nepali",
@@ -151,17 +168,17 @@ window.VM_CONFIG = {
 
   faqs: [
     { q: "What will it cost? Will the price change at night?",
-      a: "Our packages are published: Basic Shanti ₹15,000–20,000, Standard Smriti ₹27,000–35,000, Premium Vaikunth ₹45,000–65,000. Municipal or crematorium fees are at actuals, shown separately with receipt. There is no surge pricing, day or night." },
+      a: "Published fixed prices: Basic Shanti ₹25,000, Standard Smriti ₹40,000, Premium Vaikunth ₹70,000, and Param from ₹2,00,000. Indicative pricing — your final itemised estimate is confirmed in writing before anything starts. Delhi MCD CNG/electric cremation is free; other municipal fees are at actuals with receipt. No surge pricing, day or night." },
     { q: "How soon can the cremation or burial happen?",
       a: "We never present a slot as guaranteed online. Your coordinator confirms the crematorium or burial slot, the officiant, and the hearse personally, then calls you back with confirmed times." },
     { q: "What if the death is medico-legal (accident or unnatural)?",
       a: "Such cases need police and post-mortem clearance before the final rite. We stay with the family through that process and arrange everything as soon as clearance is received." },
     { q: "Can family abroad watch the funeral?",
-      a: "Yes. Standard and Premium include a private livestream link (with the family's consent). We also share photos of the arrangements and an itemised bill with receipts." },
+      a: "Yes. Premium includes a private livestream and recording (with the family's consent). We also share photos of the arrangements and an itemised bill with receipts." },
     { q: "Can I pay from abroad?",
       a: "Yes. We accept payment from abroad and share an itemised bill. Your coordinator works in your time zone — Toronto, Gulf, UK or US friendly hours." },
     { q: "What is pre-registration? Do we pay in full?",
-      a: "You record your parents' wishes, ritual choices, documents and contacts with us. There is no big prepayment — only a small planning fee. The funeral is paid for only when it is needed." },
+      a: "You record your parents' wishes, ritual choices, documents and contacts with us. There is no big prepayment — only a small refundable deposit. The funeral is paid for only when it is needed." },
     { q: "What is the Seva Fund? Is my money mixed with charity?",
       a: "₹500 from every Standard and Premium case goes to the Vaikunth Moksha Seva Fund, stated openly on your invoice. The fund gives a free basic farewell to a family in dire need. Charity money is never mixed invisibly; it is open, stated, and separate." },
     { q: "Do you serve all faiths?",
