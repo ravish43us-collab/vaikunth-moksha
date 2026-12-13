@@ -31,10 +31,14 @@ window.VM_CONFIG = {
 
   /* --- Trestelo AI receptionist (plug-in; no chatbot code lives here) --- */
   trestelo: {
-    enabled: false,                          // TODO: set true when widget is ready
-    widgetScriptUrl: "",                     // TODO: Trestelo widget script URL
-    tenantId: "",                            // TODO: Trestelo tenant ID
-    fallbackMessage: "Hello, I need help arranging a funeral. Please guide me."
+    enabled: true,
+    widgetId: "lb_widget_4c8f02606c7170b9c28993c8d693d0ca62bb",
+    baseUrl: "https://app.dev.trestelo.com",
+    theme: "light",
+    launcherPosition: "bottom-right",
+    title: "vaikunth-moksha",
+    greeting: "Hi! How can we help you today?",
+    widgetScriptUrl: "https://app.dev.trestelo.com/widget/chat-widget-embed.js"
   },
 
   /* --- Forms: point at Trestelo/CRM endpoint later.

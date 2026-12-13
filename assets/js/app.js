@@ -195,20 +195,31 @@
     if (ev.key === "Escape" && aiDrawerEl.classList.contains("open")) closeAiDrawer();
   });
 
-  /* ---------- TRESTELO WIDGET MOUNT (plug-in point) ----------
-     To enable: set trestelo.enabled=true, widgetScriptUrl and tenantId in config.js.
+  /* ---------- TRESTELO WIDGET (embed inside the chat drawer) ----------
+     Config lives in config.js (trestelo). The widget script finds the
+     [data-chat-widget-id] host inside the drawer and renders the chat.
      The chat button opens the drawer; while disabled, the drawer offers WhatsApp. */
   var mount = document.getElementById("trestelo-widget-mount");
   var aiChatBody = aiDrawerEl.querySelector(".ai-chat-body");
   if (mount && aiChatBody) { mount.removeAttribute("aria-hidden"); aiChatBody.appendChild(mount); }
   var tresteloReady = false;
   if (C.trestelo && C.trestelo.enabled && C.trestelo.widgetScriptUrl) {
+    document.body.classList.add("trestelo-on");
+    if (mount) {
+      mount.classList.add("ai-widget-host");
+      if (C.trestelo.widgetId) mount.dataset.chatWidgetId = C.trestelo.widgetId;
+      if (C.trestelo.baseUrl) mount.dataset.baseUrl = C.trestelo.baseUrl;
+      if (C.trestelo.theme) mount.dataset.theme = C.trestelo.theme;
+      if (C.trestelo.launcherPosition) mount.dataset.launcherPosition = C.trestelo.launcherPosition;
+      if (C.trestelo.title) mount.dataset.title = C.trestelo.title;
+      if (C.trestelo.greeting) mount.dataset.greeting = C.trestelo.greeting;
+    }
     var s = document.createElement("script");
     s.src = C.trestelo.widgetScriptUrl;
     s.async = true;
-    s.dataset.tenantId = C.trestelo.tenantId || "";
+    s.defer = true;
     s.onload = function () { tresteloReady = true; };
-    (mount || document.body).appendChild(s);
+    document.body.appendChild(s);
   }
   function openAskAi() { openAiDrawer(); }
   document.querySelectorAll("[data-ask-ai]").forEach(function (el) {

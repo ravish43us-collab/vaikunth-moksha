@@ -273,3 +273,7 @@ h3{font-size:1.18rem}
 .ai-chip-primary i{color:var(--dark)}
 .hero-chat-note{color:var(--gold-light);font-weight:700;font-size:.98rem;margin:.15rem 0 .5rem}
 @media (prefers-reduced-motion:reduce){.ai-fab-dot{animation:none}}
+
+/* Trestelo widget active: its own launcher takes the bottom-right spot */
+body.trestelo-on .ai-fab{display:none}
+.ai-widget-host{width:100%}

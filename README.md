@@ -40,15 +40,20 @@ In `config.js`:
 ```js
 trestelo: {
   enabled: true,
-  widgetScriptUrl: "https://…your Trestelo widget script…",
-  tenantId: "your-tenant-id"
+  widgetId: "lb_widget_…",
+  baseUrl: "https://app.dev.trestelo.com",
+  theme: "light",
+  launcherPosition: "bottom-right",
+  title: "vaikunth-moksha",
+  greeting: "Hi! How can we help you today?",
+  widgetScriptUrl: "https://app.dev.trestelo.com/widget/chat-widget-embed.js"
 }
 ```
 
-Every **Ask AI** button (header, hero, mobile bottom bar, contact page) then
-opens the Trestelo widget. While disabled, Ask AI opens WhatsApp with a
-prefilled message instead — the site always works. The mount point in the
-markup is `<div id="trestelo-widget-mount">` at the bottom of every page.
+The floating chat button opens our chat drawer, and the Trestelo widget
+loads inside it. While disabled, the drawer offers WhatsApp instead —
+the site always works. The mount point is the widget host inside the drawer
+(`#trestelo-widget-mount`) on every page, styled in our navy and gold.
 
 The `/knowledge` folder holds clean Markdown (`services-and-pricing.md`,
 `packages.md`, `faiths-and-rituals.md`, `nri-families.md`, `how-it-works.md`,
