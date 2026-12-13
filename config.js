@@ -15,7 +15,7 @@ window.VM_CONFIG = {
   whatsappNumber: "91XXXXXXXXXX",          // TODO: digits only, country code + number
   email: "care@vaikunthmoksha.example",    // TODO: real inbox
   cityServed: "Delhi NCR",                 // TODO: confirm launch city
-  address: "TODO: office address, city, PIN",
+  address: "2nd Floor, Basant Lok Community Centre, Vasant Vihar, New Delhi – 110057", // TODO(owner): invented demo address — replace with the real office address before launch
   hours: "Open 24 hours, every day",
   instagram: "https://instagram.com/vmoksha",   // TODO: confirm handle (@vmoksha)
   youtube: "https://youtube.com/@vaikunthmoksha", // TODO: confirm channel

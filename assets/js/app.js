@@ -74,6 +74,7 @@
   /* ---------- Fill config-driven spots in page copy ---------- */
   document.querySelectorAll("[data-phone]").forEach(function (el) { el.setAttribute("href", C.phoneHref); if (el.hasAttribute("data-phone-text")) el.textContent = "24x7"; });
   document.querySelectorAll("[data-city]").forEach(function (el) { el.textContent = C.cityServed; });
+  document.querySelectorAll("[data-address]").forEach(function (el) { el.textContent = C.address; });
   document.querySelectorAll("[data-wa]").forEach(function (el) { el.setAttribute("href", waLink(el.getAttribute("data-wa") || "default")); });
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
