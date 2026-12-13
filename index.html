@@ -96,6 +96,7 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 9
 
 /* sections */
 section{padding:72px 0}
+section[id]{scroll-margin-top:84px}
 .sec-head{max-width:44em;margin-bottom:40px}
 .sec-head.center{margin-inline:auto;text-align:center}
 .sec-head.center .eyebrow{justify-content:center}
@@ -115,6 +116,46 @@ section{padding:72px 0}
 .path p{color:var(--muted);margin:0 0 18px;font-size:15.5px}
 .path .go{font-weight:700;color:var(--maroon2);font-size:15px;display:flex;align-items:center;gap:7px}
 @media(max-width:860px){.paths{grid-template-columns:1fr}}
+
+/* first two hours */
+.first2-sec{padding:8px 0 72px}
+.first2{background:var(--card);border:1.5px solid var(--gold-soft);border-radius:28px;
+  padding:44px;box-shadow:var(--shadow)}
+.first2 .sec-head{margin-bottom:34px}
+.first2 .hindi-line{font-family:var(--hindi);font-size:20px;color:var(--maroon2);margin:12px 0 0}
+.first2-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:start}
+.first2 h3.col-h{font-size:28px;margin-bottom:6px}
+.first2 .col-sub{color:var(--muted);font-size:15px;margin:0 0 22px}
+.you-list{list-style:none;margin:0;padding:0;display:grid;gap:18px;counter-reset:you}
+.you-list li{display:flex;gap:15px}
+.you-list li::before{counter-increment:you;content:counter(you);flex:none;width:38px;height:38px;
+  border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;
+  font-family:var(--serif);font-size:18px;font-weight:700;color:var(--maroon2);background:var(--chip)}
+.you-list b{display:block;font-size:16.5px;line-height:1.4}
+.you-list span{color:var(--muted);font-size:15px}
+.we-band{display:grid;grid-template-columns:104px 1fr;gap:18px;padding:20px 0;border-top:1px dashed var(--line)}
+.we-band:first-of-type{border-top:none;padding-top:2px}
+.we-band .mins{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--maroon2);
+  background:var(--chip);border:1px solid var(--gold-soft);border-radius:999px;
+  padding:6px 10px;text-align:center;height:fit-content;white-space:nowrap}
+.we-band ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15.5px}
+.we-band li{display:flex;gap:10px}
+.we-band li svg{flex:none;color:var(--gold);margin-top:3px}
+.we-band li span{color:var(--muted)}
+.first2-foot{margin-top:34px;padding-top:28px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.first2-foot p{margin:0;color:var(--muted);font-size:16px;max-width:34em}
+.first2-foot p b{color:var(--ink)}
+.first2-ctas{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){
+  .first2{padding:32px 24px}
+  .first2-grid{grid-template-columns:1fr;gap:36px}
+  .first2-ctas .btn{flex:1 1 100%}
+}
+@media(max-width:480px){
+  .we-band{grid-template-columns:1fr;gap:12px}
+  .we-band .mins{justify-self:start}
+}
 
 /* packages */
 .pkgs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
@@ -226,7 +267,8 @@ section{padding:72px 0}
 /* faq */
 .guides{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:44px}
 .guide{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px;text-align:left;
-  color:var(--ink);width:100%}
+  color:var(--ink);width:100%;text-decoration:none;display:block}
+.guide .go{font-weight:700;color:var(--maroon2);font-size:15px;display:block;margin-top:12px}
 .guide:hover{border-color:var(--gold)}
 .guide h3{font-size:23px;margin-bottom:7px}
 .guide p{color:var(--muted);font-size:15px;margin:0}
@@ -314,12 +356,13 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
       <span><b>Vaikunth Moksha</b><small>Delhi NCR · Hindu · Sikh · Jain</small></span>
     </a>
     <nav aria-label="Sections">
+      <a href="#first-two-hours">First 2 hours</a>
       <a href="#packages">Packages</a>
       <a href="#how">How it works</a>
-      <a href="#faiths">Faiths we serve</a>
-      <a href="#nri">For NRI families</a>
+      <a href="#faiths">Faiths</a>
+      <a href="#nri">NRI families</a>
       <a href="#seva">Seva</a>
-      <a href="#faqs">Guides &amp; FAQs</a>
+      <a href="#faqs">FAQs</a>
     </nav>
     <button class="btn btn-wa btn-sm" data-chat="open" type="button">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
@@ -389,6 +432,67 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
         <p>For NRI families: freezer hold while you travel, private livestream, and a coordinator awake on your time zone.</p>
         <span class="go">NRI coordination <span aria-hidden="true">→</span></span>
       </button>
+    </div>
+  </div>
+</section>
+
+<!-- FIRST TWO HOURS -->
+<section class="first2-sec" id="first-two-hours" aria-labelledby="first2-h">
+  <div class="wrap">
+    <div class="first2">
+      <div class="sec-head">
+        <p class="eyebrow">If someone has just passed</p>
+        <h2 id="first2-h">The first 2 hours after you call us</h2>
+        <p>You have only four things to do. Everything else — hearse, priest, samagri, ground, paperwork — is ours, and here is exactly when it happens.</p>
+        <p class="hindi-line">पहले दो घंटे — आप परिवार के साथ रहिए, बाक़ी हम संभालेंगे।</p>
+      </div>
+      <div class="first2-grid">
+        <div>
+          <h3 class="col-h">What you do</h3>
+          <p class="col-sub">Only this. Nothing else is yours to arrange.</p>
+          <ol class="you-list">
+            <li><div><b>Call one family member to be with you</b><span>You should not be alone in these hours. Let someone sit beside you.</span></div></li>
+            <li><div><b>Tell us three things</b><span>Your city, your faith and community, and whether your loved one is at home or in hospital. That is all we need to begin.</span></div></li>
+            <li><div><b>Keep two papers ready</b><span>Your loved one&rsquo;s ID (Aadhaar), and the hospital papers or medical certificate. If anything is missing, tell us — we will guide you, not send you running.</span></div></li>
+            <li><div><b>Rest, pray, be with your family</b><span>Sit with your loved one. Receive the people who come. The arrangements are no longer on your shoulders.</span></div></li>
+          </ol>
+        </div>
+        <div>
+          <h3 class="col-h">What we do</h3>
+          <p class="col-sub">Your named coordinator, step by step, with proof at every stage.</p>
+          <div class="we-band">
+            <span class="mins">0–15 min</span>
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>A coordinator is assigned and calls you back within 5 minutes</b> <span>— one named person, whose number you keep till the last ritual.</span></div></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Your itemised estimate arrives on WhatsApp</b> <span>— package, inclusions and the municipal fee shown separately, before anything starts.</span></div></li>
+            </ul>
+          </div>
+          <div class="we-band">
+            <span class="mins">15–60 min</span>
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Hearse and freezer box dispatched</b> <span>to your home or hospital, with the driver&rsquo;s details shared with you.</span></div></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Pandit, granthi or Jain officiant booked</b> <span>for your tradition and community, dakshina agreed in advance.</span></div></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Samagri and flowers arranged</b> <span>— the complete kit for the rite, nothing for you to buy or carry.</span></div></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Paperwork guidance begins</b> <span>— MCCD / medical certificate and death registration: what is needed, where, and by when.</span></div></li>
+            </ul>
+          </div>
+          <div class="we-band">
+            <span class="mins">60–120 min</span>
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Cremation ground timing coordinated</b> <span>with the ground directly. We confirm your slot as soon as the ground confirms it — we never promise a slot before they do.</span></div></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Livestream link shared, if you chose it</b> <span>— sent only to the family members you name, wherever in the world they are.</span></div></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Updates with photos and receipts</b> <span>on WhatsApp as each step completes, and the plan for the hours ahead, in writing.</span></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="first2-foot">
+        <p><b>By the end of two hours,</b> you will know who is handling everything, what it costs, and what happens next. Your only job is to be with your family.</p>
+        <div class="first2-ctas">
+          <button class="btn btn-maroon" data-chat="urgent" type="button">Someone has just passed</button>
+          <button class="btn btn-ghost" data-chat="guide" type="button">Ask our assistant</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -649,10 +753,11 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
       <p>Ask our assistant for any guide on WhatsApp — type <b>GUIDE</b>, <b>PRICE</b>, <b>NRI</b> or <b>PANDIT</b> — or read the answers families ask us most.</p>
     </div>
     <div class="guides">
-      <button class="guide" data-chat="guide" type="button">
+      <a class="guide" href="#first-two-hours">
         <h3>The first two hours</h3>
-        <p>What to do, who to call, and what can wait — a calm checklist for the hardest morning.</p>
-      </button>
+        <p>What to do, who to call, and what can wait — a calm checklist for the hardest morning, side by side with everything we handle.</p>
+        <span class="go">See the checklist <span aria-hidden="true">↑</span></span>
+      </a>
       <button class="guide" data-chat="guide" type="button">
         <h3>Paperwork, step by step</h3>
         <p>Death certificate, registration timelines, and the bank &amp; insurance intimation list.</p>
@@ -779,14 +884,15 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
       nri2:"Thank you. We can also pre-register their wishes now, so if that day comes while you're abroad, one message sets everything in motion exactly as they wanted.\n\nShall I arrange a video call at a time that suits your time zone?",
       flight:"Of course — wherever in the world you are, we'll help you get home. You may be a continent away; we will move continents to make things happen for your family.\n\nOn this page, under “Need to fly home at short notice?”, enter your departure city, earliest date and passengers, and we'll build ready-made searches across Google Flights, Skyscanner, Kayak and Momondo so you can compare the cheapest short-notice tickets to Delhi (DEL) side by side.\n\nAn honest word: no one can guarantee the single cheapest ticket on the entire internet — fares change by the minute. Check baggage, layover time and arrival hour, not just price.\n\nAnd once you book, tell your coordinator your flight: we will time the freezer hold (24–48 hours) and the cremation around your arrival, so you are there for the final rites.",
       person:"Of course. A human coordinator will call you within 5 minutes — please keep your phone nearby.\n\nWhile you wait, is there anything I can answer? Type PRICE for packages, or GUIDE for the first-two-hours checklist.",
-      guide:"Here is the first-two-hours checklist, gently:\n\n1. Call one family member to be with you — you should not be alone.\n2. Message us: city, faith/community, home or hospital. We dispatch hearse + freezer and book the priest.\n3. Keep ready: your loved one's Aadhaar/ID, and the hospital papers or medical certificate.\n4. Everything else — samagri, flowers, ground slot, paperwork — your coordinator handles.\n\nWould you like a coordinator to call you now?",
+      guide:"Here is the first-two-hours checklist, gently:\n\n1. Call one family member to be with you — you should not be alone.\n2. Message us: city, faith/community, home or hospital. We dispatch hearse + freezer and book the priest.\n3. Keep ready: your loved one's Aadhaar/ID, and the hospital papers or medical certificate.\n4. Everything else — samagri, flowers, ground timing, paperwork — your coordinator handles. We confirm the cremation slot with the ground and tell you as soon as they do; we never promise a slot before that.\n\nThe full side-by-side checklist — what you do, what we do in 0–15, 15–60 and 60–120 minutes — is on this page under “The first 2 hours after you call us”. Tap below and I'll take you there.\n\nWould you like a coordinator to call you now?",
       pandit:"Our priest panel covers Hindu (Baniya, Punjabi, regional, Arya Samaj), Sikh and Jain rites, with guidance for interfaith families — matched to your family's customs, with dakshina fixed and agreed in advance.\n\nWhich tradition should we arrange?",
       notYet:"Thank you for asking, and I'm sorry for your loss. To be honest with you: we don't yet arrange Christian or Muslim funerals. We are currently learning these traditions' processes diligently with community guidance before offering this service, so we can do it correctly — and we will announce when we are ready.\n\nUntil then, we are happy to guide you to community resources. Would you like a coordinator to call you and help point you in the right direction?",
       fallback:"I want to make sure you get the right help. You can tap an option below, type PRICE, NRI, PANDIT or GUIDE — or talk to a person, anytime.",
       yesCall:"Yes, please call me", moreInfo:"First, more information",
       urgentBtn:"Someone has just passed", planningBtn:"Planning ahead", nriBtn:"I live abroad (NRI)", personBtn:"Talk to a person",
       checklist:"Send the checklist", walkthrough:"Walk me through it", videoCall:"Arrange a video call", priceBtn:"Show packages (PRICE)",
-      flightBtn:"Find flights home (FLIGHT)", flightFinderBtn:"Open the flight finder"
+      flightBtn:"Find flights home (FLIGHT)", flightFinderBtn:"Open the flight finder",
+      guideSectionBtn:"Show me the first-2-hours checklist"
     },
     hi:{
       greet:"Namaste, main Vaikunth Moksha ka assistant hoon. Mujhe afsos hai ki aapko yahan aana pada — main aapko saaf jaankari dunga, aur ek coordinator kabhi bhi jud sakta hai.\n\nHum aapki kya madad kar sakte hain?",
@@ -799,14 +905,15 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
       nri2:"Dhanyavaad. Hum unki ichhaayein abhi pre-register bhi kar sakte hain, taaki woh din aaye toh ek message se sab unki marzi ke anusaar ho.\n\nKya main aapke time zone ke hisaab se video call arrange karun?",
       flight:"Bilkul — aap duniya mein kahin bhi hon, hum aapko ghar laane mein madad karenge.\n\nIsi page par “Need to fly home at short notice?” ke neeche apna sheher, sabse jaldi ki date aur passengers daaliye — hum Google Flights, Skyscanner, Kayak aur Momondo par Delhi (DEL) ke liye ready-made searches bana denge, taaki aap sabse saste short-notice tickets compare kar saken.\n\nEk imaandaar baat: poori internet par sabse sasta ticket koi guarantee nahi kar sakta — fares har minute badalte hain. Sirf price nahi, baggage, layover aur pahunchne ka samay bhi dekhiye.\n\nFlight book ho jaaye toh coordinator ko bata dijiye: freezer hold (24–48 ghante) aur cremation hum aapke pahunchne ke hisaab se rakhenge, taaki aap antim sanskar mein shamil ho saken.",
       person:"Bilkul. Ek coordinator 5 minute mein aapko call karega — kripya phone paas rakhiye.\n\nTab tak, kya main kuch aur bata sakta hoon? Packages ke liye PRICE likhiye.",
-      guide:"Pehle do ghante ki checklist, aaram se:\n\n1. Kisi parivaar wale ko paas bulaiye — akele mat rahiye.\n2. Humein message kijiye: sheher, dharm/samudaay, ghar ya hospital. Hearse, freezer aur pandit hum bhejte hain.\n3. Paas rakhiye: priyajan ka ID, aur hospital ke papers ya medical certificate.\n4. Baaki sab — samagri, phool, ground slot, kagzaat — coordinator sambhalega.\n\nKya coordinator abhi call kare?",
+      guide:"Pehle do ghante ki checklist, aaram se:\n\n1. Kisi parivaar wale ko paas bulaiye — akele mat rahiye.\n2. Humein message kijiye: sheher, dharm/samudaay, ghar ya hospital. Hearse, freezer aur pandit hum bhejte hain.\n3. Paas rakhiye: priyajan ka ID, aur hospital ke papers ya medical certificate.\n4. Baaki sab — samagri, phool, ground ki timing, kagzaat — coordinator sambhalega. Slot hum ground se confirm karke hi batate hain, pehle vaada nahi karte.\n\nPoori checklist — aap kya karein, hum 0–15, 15–60 aur 60–120 minute mein kya karte hain — isi page par “The first 2 hours after you call us” mein hai. Neeche tap kijiye, main wahan le chalta hoon.\n\nKya coordinator abhi call kare?",
       pandit:"Hamare pandit/priest panel mein Hindu (Baniya, Punjabi, regional, Arya Samaj), Sikh aur Jain paramparayein shamil hain, aur interfaith parivaaron ke liye guidance bhi — dakshina pehle se fixed.\n\nKis parampara ke anusaar vyavastha karein?",
       notYet:"Poochhne ke liye dhanyavaad, aur aapke dukh mein hum saath hain. Sach ye hai ki hum abhi Christian ya Muslim antim sanskar ki vyavastha nahi karte. Hum in paramparaon ki prakriya ko samudaay ke margdarshan ke saath dhyaan se seekh rahe hain, taaki jab ye seva shuru karein toh sahi tareeke se karein — aur jab taiyaar honge, toh ghoshna karenge.\n\nTab tak, hum aapko samudaay ke sansadhanon tak margdarshan dene mein khush honge. Kya ek coordinator aapko call karke sahi disha mein madad kare?",
       fallback:"Main chahta hoon aapko sahi madad mile. Neeche option chunein, ya PRICE, NRI, PANDIT, GUIDE likhein — ya seedha kisi insaan se baat karein.",
       yesCall:"Haan, call karwayein", moreInfo:"Pehle aur jaankari chahiye",
       urgentBtn:"Kisi ka nidhan ho gaya hai", planningBtn:"Aage ki planning", nriBtn:"Main videsh mein hoon (NRI)", personBtn:"Kisi insaan se baat karein",
       checklist:"Checklist bhejein", walkthrough:"Samjhaaiye", videoCall:"Video call arrange karein", priceBtn:"Packages dikhaiye (PRICE)",
-      flightBtn:"Ghar ki flight dhoondhein (FLIGHT)", flightFinderBtn:"Flight finder kholein"
+      flightBtn:"Ghar ki flight dhoondhein (FLIGHT)", flightFinderBtn:"Flight finder kholein",
+      guideSectionBtn:"Pehle 2 ghante ki checklist dikhaiye"
     }
   };
 
@@ -889,7 +996,14 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
         setTimeout(function(){ document.getElementById('ff-from').focus({preventScroll:true}); },600); }
     }
     else if(action==='notyet'){ msg(t.notYet); callOffer(); }
-    else if(action==='guide'){ msg(t.guide); callOffer(); }
+    else if(action==='guide'){ msg(t.guide);
+      quick([{label:t.guideSectionBtn,action:'guidesection'},{label:t.yesCall,action:'person'},
+             {label:t.moreInfo,action:'menu'},{label:t.personBtn,action:'person',person:true}]); }
+    else if(action==='guidesection'){
+      chat.classList.remove('open');
+      var f2=document.getElementById('first-two-hours');
+      if(f2) f2.scrollIntoView({behavior:'smooth',block:'start'});
+    }
     else if(action==='pandit'){
       msg(t.pandit);
       quick(['Hindu','Sikh','Jain','Interfaith'].map(function(c){
