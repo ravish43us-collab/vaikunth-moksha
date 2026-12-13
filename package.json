@@ -1,0 +1,11 @@
+{
+  "name": "vaikunth-moksha-website",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Vaikunth Moksha marketing website — static HTML/CSS/JS, prices in config.js, Trestelo-ready.",
+  "scripts": {
+    "start": "node server.js",
+    "knowledge": "node scripts/generate-knowledge.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
