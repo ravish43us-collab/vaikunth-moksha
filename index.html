@@ -481,7 +481,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
       <div class="first2-foot">
         <p><b>By the end of two hours,</b> you will know who is handling everything, what it costs, and what happens next. Your only job is to be with your family.</p>
         <div class="first2-ctas">
-          <button class="btn btn-maroon" data-chat="urgent" type="button">Someone has just passed</button>
+          <button class="btn btn-maroon" data-chat="urgent" data-chat-send="Someone has just passed. Please tell me what to do first." type="button">Someone has just passed</button>
           <button class="btn btn-ghost" data-chat="guide" type="button">Ask our assistant</button>
         </div>
       </div>
@@ -510,7 +510,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cremation ground coordination &amp; slot help</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Death-registration guidance — what, where, by when</li>
         </ul>
-        <button class="btn btn-ghost" data-chat="price" type="button">Ask about Basic</button>
+        <button class="btn btn-ghost" data-chat="price" data-chat-send="Please share the price and inclusions of the Basic package." type="button">Ask about Basic</button>
       </article>
 
       <article class="pkg featured">
@@ -526,7 +526,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Asthi kalash + day 3/4 asthi sanchay coordination</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Documentation checklist support — certificates, bank &amp; insurance intimation list</li>
         </ul>
-        <button class="btn btn-maroon" data-chat="price" type="button">Ask about Standard</button>
+        <button class="btn btn-maroon" data-chat="price" data-chat-send="Please share the price and inclusions of the Standard package." type="button">Ask about Standard</button>
       </article>
 
       <article class="pkg">
@@ -541,7 +541,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Haridwar asthi visarjan coordination</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bhajan / PA arrangement for the prayer meeting</li>
         </ul>
-        <button class="btn btn-ghost" data-chat="price" type="button">Ask about Premium</button>
+        <button class="btn btn-ghost" data-chat="price" data-chat-send="Please share the price and inclusions of the Premium package." type="button">Ask about Premium</button>
       </article>
 
       <article class="pkg">
@@ -556,7 +556,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>NRI family hosting support — airport, stay, local transport</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>A larger Seva contribution in your loved one’s name</li>
         </ul>
-        <button class="btn btn-ghost" data-chat="price" type="button">Ask about Param</button>
+        <button class="btn btn-ghost" data-chat="price" data-chat-send="Please share the price and inclusions of the Param package." type="button">Ask about Param</button>
       </article>
     </div>
 
@@ -1001,7 +1001,27 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
     else if(action==='person'){ msg(t.person); mainMenu(); }
     else { msg(t.fallback); mainMenu(); }
   }
-  function openChat(action){
+  function sendToTrestelo(text){
+    var tries=0;
+    (function attemptSend(){
+      var host=document.querySelector('[data-chat-widget-id]');
+      var sr=null;
+      try{ sr=host && host.shadowRoot; }catch(err){ sr=null; }
+      var panel=sr && sr.querySelector('.tr-chat-panel--open');
+      var box=sr && sr.querySelector('.tr-chat-composer__input');
+      var send=sr && sr.querySelector('.tr-chat-composer__send');
+      if(panel && box && send){
+        var proto=box.tagName==='TEXTAREA' ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+        var desc=Object.getOwnPropertyDescriptor(proto,'value');
+        if(desc && desc.set){ desc.set.call(box,text); } else { box.value=text; }
+        box.dispatchEvent(new Event('input',{bubbles:true}));
+        setTimeout(function(){ try{ if(!send.disabled) send.click(); }catch(err){} },350);
+        return;
+      }
+      if(++tries<20){ setTimeout(attemptSend,300); }
+    })();
+  }
+  function openChat(action, sendText){
     var tries=0;
     (function attemptTrestelo(){
       var host=document.querySelector('[data-chat-widget-id]');
@@ -1012,17 +1032,18 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
           launcher=host.shadowRoot.querySelector('.tr-chat-launcher');
         }
       }catch(err){ launcher=null; panelOpen=null; }
-      if(panelOpen){ return; }
-      if(launcher){ launcher.click(); return; }
+      if(panelOpen){ if(sendText) sendToTrestelo(sendText); return; }
+      if(launcher){ launcher.click(); if(sendText) sendToTrestelo(sendText); return; }
       if(++tries<12){ setTimeout(attemptTrestelo,350); return; }
       chat.classList.add('open');
       if(!started){ started=true; msg(T[lang].greet); mainMenu(); }
-      if(action && action!=='open'){ setTimeout(function(){ flow(action); },250); }
+      if(sendText){ msg(sendText,'me'); if(action && action!=='open'){ setTimeout(function(){ flow(action); },250); } }
+      else if(action && action!=='open'){ setTimeout(function(){ flow(action); },250); }
       setTimeout(function(){ if(window.innerWidth>640) input.focus(); },80);
     })();
   }
   document.querySelectorAll('[data-chat]').forEach(function(el){
-    el.addEventListener('click',function(e){ e.preventDefault(); openChat(el.getAttribute('data-chat')); });
+    el.addEventListener('click',function(e){ e.preventDefault(); openChat(el.getAttribute('data-chat'), el.getAttribute('data-chat-send')); });
   });
   document.getElementById('chat-close').addEventListener('click',function(){ chat.classList.remove('open'); });
   document.addEventListener('keydown',function(e){
@@ -1120,5 +1141,50 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
 <!-- Trestelo chat launcher (themed to site colours/fonts via --tr-chat-* vars on the host) -->
 <div data-chat-widget-id="lb_widget_4c8f02606c7170b9c28993c8d693d0ca62bb" data-base-url="https://app.dev.trestelo.com" data-theme="light" data-launcher-position="bottom-right" data-title="Sahayak" data-greeting="Hi! How can we help you today?" style="--tr-chat-primary:#5C1220;--tr-chat-primary-hover:#7A2430;--tr-chat-primary-fg:#FFFDF7;--tr-chat-bg:#FFFFFF;--tr-chat-fg:#2B2118;--tr-chat-muted-fg:#7A6753;--tr-chat-border:#B08A3C;--tr-chat-surface:#FAF5EA;--tr-chat-inbound-bg:#5C1220;--tr-chat-inbound-fg:#FFFFFF;--tr-chat-assistant-bg:#FFFFFF;--tr-chat-assistant-fg:#2B2118;--tr-chat-font:'Public Sans',system-ui,sans-serif"></div>
 <script src="https://app.dev.trestelo.com/widget/chat-widget-embed.js" async defer></script>
+<script>
+(function(){
+  var host=document.querySelector('[data-chat-widget-id]');
+  if(!host) return;
+  function fitPanel(){
+    var sr=host.shadowRoot; if(!sr) return;
+    var panel=sr.querySelector('.tr-chat-panel'); if(!panel) return;
+    var small=window.innerWidth<=480 || window.innerHeight<=500;
+    var vv=window.visualViewport;
+    if(small && vv && panel.classList.contains('tr-chat-panel--open')){
+      panel.style.top=vv.offsetTop+'px';
+      panel.style.height=vv.height+'px';
+    } else {
+      panel.style.top=''; panel.style.height='';
+    }
+  }
+  function injectStyle(){
+    var sr=host.shadowRoot; if(!sr) return false;
+    if(sr.querySelector('#vm-mobile-fit')) return true;
+    if(!sr.querySelector('style')) return false;
+    var st=document.createElement('style'); st.id='vm-mobile-fit';
+    st.textContent='@media (max-width:480px),(max-height:500px){.tr-chat-panel--open{inset:0;width:100vw;height:100dvh;border-radius:0}}.tr-chat-header{padding-top:calc(14px + env(safe-area-inset-top,0px))}.tr-chat-root{bottom:calc(20px + env(safe-area-inset-bottom,0px));right:calc(20px + env(safe-area-inset-right,0px))}.tr-chat-panel{padding-bottom:env(safe-area-inset-bottom,0px)}';
+    sr.appendChild(st);
+    return true;
+  }
+  var started=false;
+  function startObserver(){
+    if(started) return; started=true;
+    var sr=host.shadowRoot; if(!sr) return;
+    new MutationObserver(function(){ injectStyle(); fitPanel(); }).observe(sr,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+    fitPanel();
+  }
+  var tries=0;
+  var iv=setInterval(function(){
+    if(injectStyle()){ startObserver(); clearInterval(iv); }
+    else if(++tries>60){ clearInterval(iv); }
+  },250);
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize',fitPanel);
+    window.visualViewport.addEventListener('scroll',fitPanel);
+  }
+  window.addEventListener('resize',fitPanel);
+  window.addEventListener('orientationchange',function(){ setTimeout(fitPanel,300); });
+})();
+</script>
 </body>
 </html>
