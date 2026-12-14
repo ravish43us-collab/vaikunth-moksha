@@ -10,6 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Vaikunth Moksha","description":"Cremation arrangements for Hindu, Sikh and Jain families across Delhi NCR. Faiths we currently serve: Hindu, Sikh, Jain.","priceRange":"₹25,000 - ₹2,00,000","areaServed":"Delhi NCR","makesOffer":[{"@type":"Offer","name":"Basic","price":"25000","priceCurrency":"INR"},{"@type":"Offer","name":"Standard","price":"40000","priceCurrency":"INR"},{"@type":"Offer","name":"Premium","price":"70000","priceCurrency":"INR"},{"@type":"Offer","name":"Param","price":"200000","priceCurrency":"INR"}]}
+</script>
 <style>
 :root{
   --bg:#fbf6ec; --bg2:#f4ead8; --card:#fffdf7; --ink:#2e2019; --muted:#6f5b4c;
@@ -186,6 +189,7 @@ section[id]{scroll-margin-top:84px}
 .bill td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:14px}
 .bill tr.total td{border-bottom:none;font-size:17px;color:var(--maroon2);font-weight:700}
 .indicative{margin-top:20px;font-size:14px;color:var(--muted);text-align:center;max-width:56em;margin-inline:auto}
+.pkg-price-note{font-size:12.5px;color:var(--muted);line-height:1.5;margin:10px 0 0}
 @media(max-width:860px){.price-notes{grid-template-columns:1fr}}
 
 /* how */
@@ -237,7 +241,9 @@ section[id]{scroll-margin-top:84px}
   border-radius:24px;padding:36px;box-shadow:0 4px 18px rgba(92,26,34,.05)}
 .flight-finder h3{font-size:clamp(27px,3vw,34px);margin-bottom:10px}
 .flight-finder .ff-lead{color:var(--muted);font-size:16px;margin:0 0 26px;max-width:52em}
-.ff-form{display:grid;grid-template-columns:2fr 1.5fr 1.1fr .8fr auto;gap:14px;align-items:end}
+.ff-form{display:grid;grid-template-columns:1.3fr 1fr 1.15fr 1.3fr .7fr auto;gap:14px;align-items:end}
+.ff-error{color:var(--maroon2);font-weight:600;font-size:14.5px;margin:14px 0 0}
+.ff-field input[aria-invalid="true"],.ff-field select[aria-invalid="true"]{border-color:var(--maroon2)}
 .ff-field label{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;
   text-transform:uppercase;color:var(--gold);margin-bottom:8px}
 .ff-field input,.ff-field select{width:100%;border:1.5px solid var(--line);border-radius:14px;
@@ -246,15 +252,21 @@ section[id]{scroll-margin-top:84px}
 .ff-results{margin-top:26px;border-top:1px dashed var(--line);padding-top:24px}
 .ff-results[hidden]{display:none}
 .ff-summary{font-weight:600;margin:0 0 16px}
-.ff-links{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.ff-links .btn{width:100%;text-align:center}
-.ff-links .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.ff-list{display:grid;gap:12px}
+.ff-flight{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--bg)}
+.ff-flight-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;justify-content:space-between}
+.ff-price{font-family:var(--serif);font-size:27px;font-weight:700;color:var(--maroon2);line-height:1.1}
+.ff-cheapest{background:var(--gold);color:#fff8ea;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+.ff-test{background:var(--chip);border:1px solid var(--gold-soft);color:var(--ink);font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px}
+.ff-meta{color:var(--muted);font-size:14.5px;margin:6px 0 0}
+.ff-airport-change{font-weight:700;color:var(--maroon2)}
+.ff-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.ff-actions[hidden]{display:none}
 .ff-note{color:var(--muted);font-size:14px;margin:18px 0 0;max-width:62em}
 @media(max-width:1020px){.ff-form{grid-template-columns:1fr 1fr}.ff-form .btn{grid-column:span 2}}
 @media(max-width:640px){
   .flight-finder{padding:26px 22px}
   .ff-form{grid-template-columns:1fr}.ff-form .btn{grid-column:auto}
-  .ff-links{grid-template-columns:1fr 1fr}
   .nri-ctas .btn{flex:1 1 100%}
 }
 .seva{background:var(--maroon);color:#f7e8d2;text-align:center}
@@ -356,7 +368,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
       <span><b>Vaikunth Moksha</b><small>Delhi NCR · Hindu · Sikh · Jain</small></span>
     </a>
     <nav aria-label="Sections">
-      <a href="#first-two-hours">First 2 hours</a>
+      <a href="#first-2-hours">First 2 hours</a>
       <a href="#packages">Packages</a>
       <a href="#how">How it works</a>
       <a href="#faiths">Faiths</a>
@@ -429,14 +441,14 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
 </section>
 
 <!-- FIRST TWO HOURS -->
-<section class="first2-sec" id="first-two-hours" aria-labelledby="first2-h">
+<section class="first2-sec" id="first-2-hours" aria-labelledby="first2-h">
   <div class="wrap">
     <div class="first2">
       <div class="sec-head">
         <p class="eyebrow">If someone has just passed</p>
         <h2 id="first2-h">The first 2 hours after you call us</h2>
         <p>You have only four things to do. Everything else — hearse, priest, samagri, ground, paperwork — is ours, and here is exactly when it happens.</p>
-        <p class="hindi-line">पहले दो घंटे — आप परिवार के साथ रहिए, बाक़ी हम संभालेंगे।</p>
+        <p class="hindi-line">Aap parivaar ke saath rahiye — baaki sab hum sambhalte hain.</p>
       </div>
       <div class="first2-grid">
         <div>
@@ -481,8 +493,8 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
       <div class="first2-foot">
         <p><b>By the end of two hours,</b> you will know who is handling everything, what it costs, and what happens next. Your only job is to be with your family.</p>
         <div class="first2-ctas">
-          <button class="btn btn-maroon" data-chat="urgent" data-chat-send="Someone has just passed. Please tell me what to do first." type="button">Someone has just passed</button>
-          <button class="btn btn-ghost" data-chat="guide" type="button">Ask our assistant</button>
+          <button class="btn btn-maroon" data-chat="person" type="button">Call a coordinator</button>
+          <button class="btn btn-wa" data-chat="person" type="button">WhatsApp us</button>
         </div>
       </div>
     </div>
@@ -502,6 +514,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
         <h3>Basic</h3>
         <p class="for">A dignified, complete antim sanskar, arranged end to end.</p>
         <p class="price">₹25,000 <small>fixed</small></p>
+        <p class="pkg-price-note">Indicative pricing. Your final itemised estimate is confirmed in writing before anything starts. Municipal / crematorium fees are separate, at actuals, with receipt — Delhi MCD CNG/electric cremation is free. No surge pricing, day or night.</p>
         <ul>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Named coordinator — one point of contact</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Hearse / mortuary van within Delhi NCR</li>
@@ -518,13 +531,14 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
         <h3>Standard</h3>
         <p class="for">Everything in Basic, with time for family to gather and rituals to unfold.</p>
         <p class="price">₹40,000 <small>fixed</small></p>
+        <p class="pkg-price-note">Indicative pricing. Your final itemised estimate is confirmed in writing before anything starts. Municipal / crematorium fees are separate, at actuals, with receipt — Delhi MCD CNG/electric cremation is free. No surge pricing, day or night.</p>
         <ul>
           <li class="plus">Everything in Basic, plus:</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Freezer box for up to 24 hours</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Flowers for the final journey</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tent + chairs at home</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Asthi kalash + day 3/4 asthi sanchay coordination</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Documentation checklist support — certificates, bank &amp; insurance intimation list</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>₹500 Seva on invoice</li>
         </ul>
         <button class="btn btn-maroon" data-chat="price" data-chat-send="Please share the price and inclusions of the Standard package." type="button">Ask about Standard</button>
       </article>
@@ -533,13 +547,16 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
         <h3>Premium</h3>
         <p class="for">Everything in Standard, carried through chautha, tehravin and asthi visarjan.</p>
         <p class="price">₹70,000 <small>fixed</small></p>
+        <p class="pkg-price-note">Indicative pricing. Your final itemised estimate is confirmed in writing before anything starts. Municipal / crematorium fees are separate, at actuals, with receipt — Delhi MCD CNG/electric cremation is free. No surge pricing, day or night.</p>
         <ul>
           <li class="plus">Everything in Standard, plus:</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Private livestream + recording for family abroad</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Dedicated senior coordinator</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tent + chairs at home</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Chautha / uthala / tehravin arrangement support</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Haridwar asthi visarjan coordination</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bhajan / PA arrangement for the prayer meeting</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>₹500 Seva on invoice</li>
         </ul>
         <button class="btn btn-ghost" data-chat="price" data-chat-send="Please share the price and inclusions of the Premium package." type="button">Ask about Premium</button>
       </article>
@@ -548,6 +565,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
         <h3>Param</h3>
         <p class="for">The fullest measure of care, shaped entirely around your family — and seva in their name.</p>
         <p class="price">₹2,00,000 <small>onwards</small></p>
+        <p class="pkg-price-note">Indicative pricing. Your final itemised estimate is confirmed in writing before anything starts. Municipal / crematorium fees are separate, at actuals, with receipt — Delhi MCD CNG/electric cremation is free. No surge pricing, day or night.</p>
         <ul>
           <li class="plus">Fully customised, itemised in writing first:</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Everything in Premium, at the highest level of care</li>
@@ -576,7 +594,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
         </table>
       </div>
     </div>
-    <p class="indicative">Prices shown are indicative while we finalise vendor arrangements. Your coordinator will share a final itemised estimate in writing before anything starts — that written estimate is the price you pay, with no additions later.</p>
+    <p class="indicative">Indicative pricing. Your final itemised estimate is confirmed in writing before anything starts. Municipal / crematorium fees are separate, at actuals, with receipt — Delhi MCD CNG/electric cremation is free. No surge pricing, day or night.</p>
   </div>
 </section>
 
@@ -597,7 +615,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
       <div class="step">
         <p class="when">Cremation day</p>
         <h3>Everything in place</h3>
-        <p>Samagri, flowers, tent and chairs, the ground slot, the priest who knows your community’s rite. Family abroad joins on a private livestream. You are free to simply be present.</p>
+        <p>Samagri, flowers, the ground slot, the priest who knows your community’s rite. Family abroad joins on a private livestream. You are free to simply be present.</p>
       </div>
       <div class="step">
         <p class="when">Days 1–13</p>
@@ -619,14 +637,13 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
     <div class="sec-head center">
       <p class="eyebrow">Faiths we currently serve</p>
       <h2 id="faith-h">Your tradition, done your way</h2>
-      <p>We currently serve Hindu, Sikh and Jain families — and offer guidance for interfaith families and those who want no religious rite. Our priest panel is built community by community, two-deep for every tradition we serve, with fixed dakshina and a clear samagri list, agreed before the day.</p>
+      <p>Faiths we currently serve: Hindu, Sikh, Jain. Our priest panel is built community by community, two-deep for every tradition we serve, with fixed dakshina and a clear samagri list, agreed before the day.</p>
     </div>
     <div class="faiths">
       <div class="faith"><h3>Hindu</h3><p>Baniya, Punjabi and regional variants, and Arya Samaj rites — antim sanskar, asthi sanchay, chautha, tehravin and Haridwar visarjan, as your family follows them.</p></div>
       <div class="faith"><h3>Sikh</h3><p>Antim ardas and bhog with granthi ji, kirtan and langar coordination, and respectful cremation arrangements.</p></div>
       <div class="faith"><h3>Jain</h3><p>Quiet, simple rites in keeping with Jain practice, with samagri and arrangements that honour ahimsa.</p></div>
-      <div class="faith"><h3>Interfaith &amp; personal</h3><p>Guidance for mixed-faith families, or no religious rite at all — a farewell shaped around the person, in the words your family chooses.</p></div>
-      <div class="faith note"><h3>Christian and Muslim families</h3><p>For Christian and Muslim families: we are currently learning these traditions&rsquo; processes diligently with community guidance before offering this service, so we can do it correctly. We will announce when we are ready. Until then, we are happy to guide you to community resources — please message us and a coordinator will help point you in the right direction.</p></div>
+      <div class="faith note"><h3>Other traditions</h3><p>We are learning these traditions' processes diligently with community guidance before offering this service, so we can do it correctly. We will announce when we are ready. Until then, we are happy to guide you to community resources — please message us and a coordinator will help point you in the right direction.</p></div>
     </div>
   </div>
 </section>
@@ -638,7 +655,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
     <div>
       <p class="eyebrow">For NRI families</p>
       <h2 id="nri-h">Far from home should not mean helpless</h2>
-      <p class="lead">When a parent passes in Delhi NCR and you are in North America, Europe, the Middle East, Asia, Australia &amp; Oceania, Africa or South America, the distance is the hardest part. You may be a continent away — <b>we will move continents to make things happen for your family</b>, practically, and with proof at every step.</p>
+      <p class="lead">When a parent passes in Delhi NCR and you are in North America, Europe, the Middle East, Australia/Oceania, Asia, Africa or South America, the distance is the hardest part. We close it — practically, and with proof at every step. You are a continent away. We will move continents to make things happen for your family.</p>
       <ul class="checks">
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Freezer hold for 24–48 hours</b><span>Your loved one is cared for with dignity while you travel home.</span></div></li>
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Private livestream + recording</b><span>Family across time zones witnesses the final rites, privately and respectfully.</span></div></li>
@@ -647,8 +664,8 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>International payment</b><span>Pay from abroad by card or transfer, against an itemised written estimate.</span></div></li>
       </ul>
       <div class="nri-ctas">
-        <button class="btn btn-maroon" data-chat="nri" type="button">Talk to us from abroad</button>
-        <button class="btn btn-ghost" data-chat="flight" type="button">Ask our assistant</button>
+        <button class="btn btn-maroon" data-chat="nri" type="button">Ask the assistant — I live abroad</button>
+        <button class="btn btn-ghost" data-chat="person" type="button">Talk to a person</button>
       </div>
     </div>
     <div class="nri-card">
@@ -665,7 +682,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
     <div class="flight-finder" id="flight-finder">
       <p class="eyebrow">Short-notice flights home</p>
       <h3>Need to fly home at short notice?</h3>
-      <p class="ff-lead">Tell us where you are flying from and the earliest you can leave. We&rsquo;ll build ready-made searches across the major flight sites — Google Flights, Skyscanner, Kayak and Momondo — so you can compare the cheapest short-notice tickets to Delhi in one place, instead of hunting site by site while you grieve.</p>
+      <p class="ff-lead">Tell us where you are flying from and the earliest you can leave. We&rsquo;ll check flights to Delhi (DEL) for you right here and show the cheapest options we find — instead of hunting site by site while you grieve.</p>
       <form class="ff-form" id="ff-form">
         <div class="ff-field">
           <label for="ff-from">Flying from</label>
@@ -695,11 +712,20 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
         </div>
         <div class="ff-field">
           <label for="ff-to">Destination</label>
-          <input id="ff-to" type="text" value="Delhi (DEL)" autocomplete="off" required>
+          <input id="ff-to" type="text" value="DEL" autocomplete="off" required>
         </div>
         <div class="ff-field">
           <label for="ff-date">Earliest departure</label>
           <input id="ff-date" type="date" required>
+        </div>
+        <div class="ff-field">
+          <label for="ff-class">Class</label>
+          <select id="ff-class">
+            <option value="economy" selected>Economy</option>
+            <option value="premium_economy">Premium Economy</option>
+            <option value="business">Business</option>
+            <option value="first">First</option>
+          </select>
         </div>
         <div class="ff-field">
           <label for="ff-pax">Passengers</label>
@@ -707,21 +733,23 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
             <option value="1" selected>1</option><option value="2">2</option>
             <option value="3">3</option><option value="4">4</option>
             <option value="5">5</option><option value="6">6</option>
+            <option value="7">7</option><option value="8">8</option><option value="9">9</option>
           </select>
         </div>
         <button class="btn btn-maroon" type="submit">Search cheapest flights</button>
       </form>
+      <p class="ff-error" id="ff-error" role="alert" hidden></p>
       <div class="ff-results" id="ff-results" hidden>
         <p class="ff-summary" id="ff-summary"></p>
-        <div class="ff-links">
-          <a class="btn btn-ghost" id="ff-google" href="#" target="_blank" rel="noopener">Google Flights ↗</a>
-          <a class="btn btn-ghost" id="ff-skyscanner" href="#" target="_blank" rel="noopener">Skyscanner ↗</a>
-          <a class="btn btn-ghost" id="ff-kayak" href="#" target="_blank" rel="noopener">Kayak ↗</a>
-          <a class="btn btn-ghost" id="ff-momondo" href="#" target="_blank" rel="noopener">Momondo ↗</a>
+        <p class="ff-meta" id="ff-checked"></p>
+        <div class="ff-list" id="ff-list"></div>
+        <div class="ff-actions" id="ff-fallback" hidden>
+          <p class="ff-summary" style="margin:0">We could not check flights just now.</p>
+          <button class="btn btn-maroon" id="ff-retry" type="button">Retry</button>
+          <a class="btn btn-ghost" id="ff-wa" href="#" target="_blank" rel="noopener">WhatsApp fallback — send this search to your coordinator</a>
         </div>
-        <p class="ff-note" id="ff-code-note" hidden>Tip: pick your airport from the suggestions — e.g. “Toronto (YYZ)” — so Skyscanner, Kayak and Momondo can search too. Google Flights works with just the city name.</p>
       </div>
-      <p class="ff-note">An honest word: these searches cover the major flight sites, but no one can guarantee the single cheapest ticket on the entire internet — fares change by the minute, and the lowest price sometimes means a long layover or no checked baggage. Please check baggage, layover time and arrival hour before booking. And tell your coordinator which flight you choose: we will time the freezer hold and the cremation around your arrival, so you are there for the final rites. Not sure which flight to take? <a href="#" data-chat="flight">Ask our assistant</a> — type FLIGHT anytime.</p>
+      <p class="ff-note">Cheapest flights across the airlines and sites we search. Prices change quickly, and availability is confirmed only by the airline or booking site. The lowest price sometimes means a long layover or no checked baggage, so please check baggage, layover time and arrival hour before booking. And tell your coordinator which flight you choose: we will time the freezer hold and the cremation around your arrival, so you are there for the final rites. Not sure which flight to take? <a href="#" data-chat="flight">Ask our assistant</a> — type FLIGHT anytime.</p>
     </div>
   </div>
 </section>
@@ -745,7 +773,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
       <p>Ask our assistant for any guide on WhatsApp — type <b>GUIDE</b>, <b>PRICE</b>, <b>NRI</b> or <b>PANDIT</b> — or read the answers families ask us most.</p>
     </div>
     <div class="guides">
-      <a class="guide" href="#first-two-hours">
+      <a class="guide" href="#first-2-hours">
         <h3>The first two hours</h3>
         <p>What to do, who to call, and what can wait — a calm checklist for the hardest morning, side by side with everything we handle.</p>
         <span class="go">See the checklist <span aria-hidden="true">↑</span></span>
@@ -766,7 +794,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
       </details>
       <details>
         <summary>Are your prices really fixed?</summary>
-        <p>Basic ₹25,000, Standard ₹40,000 and Premium ₹70,000 are fixed for the inclusions listed, within Delhi NCR. Param, at ₹2,00,000 onwards, is customised and quoted item by item. The municipal crematorium fee is shown separately at actuals with its receipt, and anything at actuals — venue, catering, extra freezer days, outstation transport — is quoted in writing before you approve it. Your final itemised estimate is shared before anything starts.</p>
+        <p>Basic ₹25,000, Standard ₹40,000 and Premium ₹70,000 are fixed for the inclusions listed, within Delhi NCR. Param, at ₹2,00,000 onwards, is customised and quoted item by item. The municipal crematorium fee is shown separately at actuals with its receipt, and anything at actuals — venue, catering, extra freezer days, outstation transport — is quoted in writing before you approve it. Your final itemised estimate is shared before anything starts. Indicative pricing. Your final itemised estimate is confirmed in writing before anything starts. Municipal / crematorium fees are separate, at actuals, with receipt — Delhi MCD CNG/electric cremation is free. No surge pricing, day or night.</p>
       </details>
       <details>
         <summary>Is cremation in Delhi really free?</summary>
@@ -778,11 +806,11 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
       </details>
       <details>
         <summary>Do you serve our community’s rituals?</summary>
-        <p>We currently arrange Hindu rites across Baniya, Punjabi, regional and Arya Samaj traditions, and Sikh and Jain farewells, with guidance for interfaith families and those who want no religious rite. Tell us your community and the customs your family follows — the priest, samagri and sequence are matched to them, with dakshina agreed in advance.</p>
+        <p>Faiths we currently serve: Hindu, Sikh, Jain. We arrange Hindu rites across Baniya, Punjabi, regional and Arya Samaj traditions, and Sikh and Jain farewells. Tell us your community and the customs your family follows — the priest, samagri and sequence are matched to them, with dakshina agreed in advance.</p>
       </details>
       <details>
-        <summary>Do you arrange Christian or Muslim funerals?</summary>
-        <p>Not yet — and we would rather be honest than do it halfway. We are currently learning these traditions&rsquo; processes diligently with community guidance before offering this service, so we can do it correctly. We will announce when we are ready. Until then, we are happy to guide you to community resources; message us and a coordinator will help point you in the right direction.</p>
+        <summary>Do you serve other faiths?</summary>
+        <p>Faiths we currently serve: Hindu, Sikh, Jain. We are learning these traditions' processes diligently with community guidance before offering this service, so we can do it correctly. We will announce when we are ready. Until then, we are happy to guide you to community resources; message us and a coordinator will help point you in the right direction.</p>
       </details>
       <details>
         <summary>What is pre-registration? Do I pay in advance?</summary>
@@ -796,6 +824,17 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
   </div>
 </section>
 </main>
+
+<noscript>
+<section aria-label="Pricing and faiths served">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p>Basic ₹25,000 fixed · Standard ₹40,000 fixed · Premium ₹70,000 fixed · Param ₹2,00,000 onwards.</p>
+    <p>Indicative pricing. Your final itemised estimate is confirmed in writing before anything starts. Municipal / crematorium fees are separate, at actuals, with receipt — Delhi MCD CNG/electric cremation is free. No surge pricing, day or night.</p>
+    <p>Faiths we currently serve: Hindu, Sikh, Jain. We are learning these traditions' processes diligently with community guidance before offering this service, so we can do it correctly. We will announce when we are ready.</p>
+  </div>
+</section>
+</noscript>
 
 <!-- FOOTER -->
 <footer id="contact">
@@ -828,7 +867,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
     </div>
     <div class="foot-bottom">
       <span>© 2026 Vaikunth Moksha · Delhi NCR</span>
-      <span>Prices indicative — final itemised estimate shared in writing before anything starts.</span>
+      <span>Indicative pricing. Your final itemised estimate is confirmed in writing before anything starts. Municipal / crematorium fees are separate, at actuals, with receipt — Delhi MCD CNG/electric cremation is free. No surge pricing, day or night.</span>
     </div>
   </div>
 </footer>
@@ -855,6 +894,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
   </div>
 </div>
 <script>
+var FLIGHT_API_BASE = 'https://3431-69-171-138-13.ngrok-free.app'; // ngrok tunnel to local backend — update on restart
 (function(){
   var chat=document.getElementById('chat'), body=document.getElementById('chat-body'),
       form=document.getElementById('chat-form'), input=document.getElementById('chat-input'),
@@ -863,18 +903,18 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
   var T={
     en:{
       greet:"Namaste, I'm the Vaikunth Moksha assistant. I'm sorry you're here — I'll help you get clear answers quickly, and a human coordinator can join anytime.\n\nHow can we help?",
-      price:"Namaste. Our pricing is fixed and open — no hidden charges:\n\n• Basic — ₹25,000 fixed (coordinator, hearse, samagri, pandit, cremation coordination)\n• Standard — ₹40,000 fixed (Basic + freezer box 24 hrs, flowers, tent-chairs, asthi ritual, documentation help)\n• Premium — ₹70,000 fixed (Standard + livestream & recording, senior coordinator, chautha/tehravin support)\n• Param — ₹2,00,000 onwards (fully customised around your family, with a larger Seva contribution in your loved one's name)\n\nThe municipal crematorium fee is shown separately at actuals — in Delhi, MCD CNG/electric cremation is free since June 2026.\n\nPrices are indicative; your final itemised estimate is shared in writing before anything starts. Shall I have a coordinator call you in 5 minutes?",
+      price:"Namaste. Our pricing is fixed and open — no hidden charges:\n\n• Basic — ₹25,000 fixed (coordinator, hearse, samagri, pandit, cremation coordination)\n• Standard — ₹40,000 fixed (Basic + freezer box 24 hrs, flowers, asthi kalash + day-3/4 coordination, documentation checklist, ₹500 Seva on invoice)\n• Premium — ₹70,000 fixed (Standard + livestream & recording, dedicated senior coordinator, tent + chairs at home, chautha/tehravin, Haridwar asthi visarjan, bhajan/PA, ₹500 Seva on invoice)\n• Param — ₹2,00,000 onwards (fully customised around your family, with a larger Seva contribution in your loved one's name)\n\nThe municipal crematorium fee is shown separately at actuals — in Delhi, MCD CNG/electric cremation is free since June 2026.\n\nIndicative pricing. Your final itemised estimate is confirmed in writing before anything starts. Municipal / crematorium fees are separate, at actuals, with receipt — Delhi MCD CNG/electric cremation is free. No surge pricing, day or night. Shall I have a coordinator call you in 5 minutes?",
       urgent:"I'm very sorry for your loss. We will take care of the arrangements — you be with your family.\n\nWhich city is your loved one in?",
       urgent2:"Thank you. And which faith or community's rites should we follow?",
       urgent3:"Noted. A named coordinator will call you within 5 minutes to confirm the hearse, freezer box and priest — and share the itemised estimate in writing before anything starts.\n\nYou don't need to arrange anything else. Is there anything worrying you right now that I can answer?",
       planning:"That's a loving thing to do. Pre-registration records your parents' wishes, rituals, emergency contacts and key documents — calmly, while everyone is well. No large prepayment; at most a small refundable deposit, only if you wish.\n\nWould you like the documents checklist first, or a coordinator to walk you through it?",
-      nri:"We understand — being far away is the hardest part, whether you are in North America, Europe, the Middle East, Asia, Australia & Oceania, Africa or South America. You may be a continent away; we will move continents to make things happen for your family.\n\nFor NRI families we arrange a freezer hold for 24–48 hours while you travel, a private livestream with recording, and a coordinator who updates you on your time zone, with photos and bills on WhatsApp. You can pay internationally against a written itemised estimate. Need to fly home at short notice? Type FLIGHT and I'll help you compare the cheapest tickets across the major flight sites.\n\nWhich city are your parents in?",
+      nri:"We understand — being far away is the hardest part. When a parent passes in Delhi NCR and you are in North America, Europe, the Middle East, Australia/Oceania, Asia, Africa or South America, the distance is the hardest part. We close it — practically, and with proof at every step. You are a continent away. We will move continents to make things happen for your family.\n\nFor NRI families we arrange a freezer hold for 24–48 hours while you travel, a private livestream with recording, and a coordinator who updates you on your time zone, with photos and bills on WhatsApp. You can pay internationally against a written itemised estimate. Need to fly home at short notice? Type FLIGHT and I'll take you to the flight search on this page.\n\nWhich city are your parents in?",
       nri2:"Thank you. We can also pre-register their wishes now, so if that day comes while you're abroad, one message sets everything in motion exactly as they wanted.\n\nShall I arrange a video call at a time that suits your time zone?",
-      flight:"Of course — wherever in the world you are, we'll help you get home. You may be a continent away; we will move continents to make things happen for your family.\n\nOn this page, under “Need to fly home at short notice?”, enter your departure city, earliest date and passengers, and we'll build ready-made searches across Google Flights, Skyscanner, Kayak and Momondo so you can compare the cheapest short-notice tickets to Delhi (DEL) side by side.\n\nAn honest word: no one can guarantee the single cheapest ticket on the entire internet — fares change by the minute. Check baggage, layover time and arrival hour, not just price.\n\nAnd once you book, tell your coordinator your flight: we will time the freezer hold (24–48 hours) and the cremation around your arrival, so you are there for the final rites.",
-      person:"Of course. A human coordinator will call you within 5 minutes — please keep your phone nearby.\n\nWhile you wait, is there anything I can answer? Type PRICE for packages, or GUIDE for the first-two-hours checklist.",
-      guide:"Here is the first-two-hours checklist, gently:\n\n1. Call one family member to be with you — you should not be alone.\n2. Message us: city, faith/community, home or hospital. We dispatch hearse + freezer and book the priest.\n3. Keep ready: your loved one's Aadhaar/ID, and the hospital papers or medical certificate.\n4. Everything else — samagri, flowers, ground timing, paperwork — your coordinator handles. We confirm the cremation slot with the ground and tell you as soon as they do; we never promise a slot before that.\n\nThe full side-by-side checklist — what you do, what we do in 0–15, 15–60 and 60–120 minutes — is on this page under “The first 2 hours after you call us”. Tap below and I'll take you there.\n\nWould you like a coordinator to call you now?",
-      pandit:"Our priest panel covers Hindu (Baniya, Punjabi, regional, Arya Samaj), Sikh and Jain rites, with guidance for interfaith families — matched to your family's customs, with dakshina fixed and agreed in advance.\n\nWhich tradition should we arrange?",
-      notYet:"Thank you for asking, and I'm sorry for your loss. To be honest with you: we don't yet arrange Christian or Muslim funerals. We are currently learning these traditions' processes diligently with community guidance before offering this service, so we can do it correctly — and we will announce when we are ready.\n\nUntil then, we are happy to guide you to community resources. Would you like a coordinator to call you and help point you in the right direction?",
+      flight:"Of course — wherever in the world you are, we'll help you get home. You are a continent away. We will move continents to make things happen for your family.\n\nOn this page, under “Need to fly home at short notice?”, enter where you're flying from, destination (Delhi DEL by default), date, class and passengers, and we'll check flights right here and show the cheapest options we find.\n\nCheapest flights across the airlines and sites we search. Prices change quickly, and availability is confirmed only by the airline or booking site. Check baggage, layover time and arrival hour, not just price.\n\nAnd once you book, tell your coordinator your flight: we will time the freezer hold (24–48 hours) and the cremation around your arrival, so you are there for the final rites.",
+      person:"Of course. A human coordinator will call you within 5 minutes — please keep your phone nearby.\n\nWhile you wait, is there anything I can answer? Type PRICE for packages, or GUIDE for the first 2 hours checklist.",
+      guide:"Here is the first 2 hours checklist, gently:\n\n1. Call one family member to be with you — you should not be alone.\n2. Message us: city, faith/community, home or hospital. We dispatch hearse + freezer and book the priest.\n3. Keep ready: your loved one's Aadhaar/ID, and the hospital papers or medical certificate.\n4. Everything else — samagri, flowers, ground timing, paperwork — your coordinator handles. We confirm the cremation slot with the ground and tell you as soon as they do; we never promise a slot before that.\n\nThe full side-by-side checklist — what you do, what we do in 0–15, 15–60 and 60–120 minutes — is on this page under “The first 2 hours after you call us”. Tap below and I'll take you there.\n\nWould you like a coordinator to call you now?",
+      pandit:"Faiths we currently serve: Hindu, Sikh, Jain. Our priest panel covers Hindu (Baniya, Punjabi, regional, Arya Samaj), Sikh and Jain rites — matched to your family's customs, with dakshina fixed and agreed in advance.\n\nWhich tradition should we arrange?",
+      notYet:"Thank you for asking, and I'm sorry for your loss. Faiths we currently serve: Hindu, Sikh, Jain. We are learning these traditions' processes diligently with community guidance before offering this service, so we can do it correctly. We will announce when we are ready.\n\nUntil then, we don't offer that service, but we are happy to guide you to community resources. Would you like a human coordinator to call you back and help point you in the right direction?",
       fallback:"I want to make sure you get the right help. You can tap an option below, type PRICE, NRI, PANDIT or GUIDE — or talk to a person, anytime.",
       yesCall:"Yes, please call me", moreInfo:"First, more information",
       urgentBtn:"Someone has just passed", planningBtn:"Planning ahead", nriBtn:"I live abroad (NRI)", personBtn:"Talk to a person",
@@ -884,18 +924,18 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
     },
     hi:{
       greet:"Namaste, main Vaikunth Moksha ka assistant hoon. Mujhe afsos hai ki aapko yahan aana pada — main aapko saaf jaankari dunga, aur ek coordinator kabhi bhi jud sakta hai.\n\nHum aapki kya madad kar sakte hain?",
-      price:"Namaste, main Vaikunth Moksha ka assistant hoon. Hamari pricing fixed aur saaf hai — koi hidden charge nahi:\n\n• Basic — ₹25,000 (coordinator, hearse, samagri, pandit, cremation coordination)\n• Standard — ₹40,000 (Basic + freezer box 24 hrs, phool, tent-kursi, asthi ritual, documentation help)\n• Premium — ₹70,000 (Standard + livestream recording, senior coordinator, chautha/tehravin support)\n• Param — ₹2,00,000 onwards (poori tarah customised, aapke parivaar ki zaroorat ke hisaab se)\n\nSarkari crematorium fee alag se, actuals par dikhayi jaati hai. Delhi mein MCD CNG/electric cremation June 2026 se free hai.\n\nKya main aapke liye ek coordinator se 5 minute mein call karwaun?",
+      price:"Namaste, main Vaikunth Moksha ka assistant hoon. Hamari pricing fixed aur saaf hai — koi hidden charge nahi:\n\n• Basic — ₹25,000 fixed (coordinator, hearse, samagri, pandit, cremation coordination)\n• Standard — ₹40,000 fixed (Basic + freezer box 24 hrs, phool, asthi kalash + day-3/4 coordination, documentation checklist, ₹500 Seva on invoice)\n• Premium — ₹70,000 fixed (Standard + livestream recording, dedicated senior coordinator, tent + chairs at home, chautha/tehravin, Haridwar asthi visarjan, bhajan/PA, ₹500 Seva on invoice)\n• Param — ₹2,00,000 onwards (poori tarah customised, aapke parivaar ki zaroorat ke hisaab se)\n\nSarkari crematorium fee alag se, actuals par dikhayi jaati hai. Delhi mein MCD CNG/electric cremation June 2026 se free hai.\n\nIndicative pricing. Your final itemised estimate is confirmed in writing before anything starts. Municipal / crematorium fees are separate, at actuals, with receipt — Delhi MCD CNG/electric cremation is free. No surge pricing, day or night. Kya main aapke liye ek coordinator se 5 minute mein call karwaun?",
       urgent:"Aapke dukh mein hum saath hain. Saari vyavastha hum sambhalenge — aap parivaar ke saath rahiye.\n\nAapke priyajan kis sheher mein hain?",
       urgent2:"Dhanyavaad. Aur kis dharm / samudaay ki riti ke anusaar vyavastha karein?",
       urgent3:"Samajh gaya. Ek named coordinator 5 minute mein aapko call karke hearse, freezer box aur pandit confirm karega — aur kuch bhi shuru hone se pehle itemised estimate likhit mein bhejega.\n\nAapko aur kuch arrange karne ki zaroorat nahi hai.",
       planning:"Yeh bahut hi pyaar bhara kadam hai. Pre-registration mein mata-pita ki ichhaayein, riti-riwaaz, emergency contacts aur documents pehle se darj ho jaate hain. Koi badi advance payment nahi — sirf chhota sa refundable deposit, woh bhi aap chahein toh.\n\nPehle documents checklist bhejun, ya coordinator se baat karwaun?",
-      nri:"Hum samajhte hain — door hona sabse mushkil hai. NRI parivaaron ke liye hum 24–48 ghante freezer hold, private livestream + recording, aur aapke time zone par updates dene wala coordinator arrange karte hain. Payment aap videsh se bhi kar sakte hain.\n\nAapke mata-pita kis sheher mein hain?",
+      nri:"Hum samajhte hain — door hona sabse mushkil hai. NRI parivaaron ke liye hum 24–48 ghante freezer hold, private livestream + recording, aur aapke time zone par updates dene wala coordinator arrange karte hain. Payment aap videsh se bhi kar sakte hain. Chhote notice par ghar lautna hai? FLIGHT likhiye — main aapko is page ke flight search tak le jaunga.\n\nAapke mata-pita kis sheher mein hain?",
       nri2:"Dhanyavaad. Hum unki ichhaayein abhi pre-register bhi kar sakte hain, taaki woh din aaye toh ek message se sab unki marzi ke anusaar ho.\n\nKya main aapke time zone ke hisaab se video call arrange karun?",
-      flight:"Bilkul — aap duniya mein kahin bhi hon, hum aapko ghar laane mein madad karenge.\n\nIsi page par “Need to fly home at short notice?” ke neeche apna sheher, sabse jaldi ki date aur passengers daaliye — hum Google Flights, Skyscanner, Kayak aur Momondo par Delhi (DEL) ke liye ready-made searches bana denge, taaki aap sabse saste short-notice tickets compare kar saken.\n\nEk imaandaar baat: poori internet par sabse sasta ticket koi guarantee nahi kar sakta — fares har minute badalte hain. Sirf price nahi, baggage, layover aur pahunchne ka samay bhi dekhiye.\n\nFlight book ho jaaye toh coordinator ko bata dijiye: freezer hold (24–48 ghante) aur cremation hum aapke pahunchne ke hisaab se rakhenge, taaki aap antim sanskar mein shamil ho saken.",
+      flight:"Bilkul — aap duniya mein kahin bhi hon, hum aapko ghar laane mein madad karenge.\n\nIsi page par “Need to fly home at short notice?” ke neeche apna sheher, manzil (default Delhi DEL), date, class aur passengers daaliye — hum yahin flights check karke sabse saste options dikhayenge jo humein milte hain.\n\nDhyaan dein: hum jin airlines aur sites ko search karte hain, unmein sabse sasti flights dikhayi jaati hain. Keematein jaldi badalti hain, aur availability sirf airline ya booking site hi confirm karti hai. Sirf price nahi, baggage, layover aur pahunchne ka samay bhi dekhiye.\n\nFlight book ho jaaye toh coordinator ko bata dijiye: freezer hold (24–48 ghante) aur cremation hum aapke pahunchne ke hisaab se rakhenge, taaki aap antim sanskar mein shamil ho saken.",
       person:"Bilkul. Ek coordinator 5 minute mein aapko call karega — kripya phone paas rakhiye.\n\nTab tak, kya main kuch aur bata sakta hoon? Packages ke liye PRICE likhiye.",
       guide:"Pehle do ghante ki checklist, aaram se:\n\n1. Kisi parivaar wale ko paas bulaiye — akele mat rahiye.\n2. Humein message kijiye: sheher, dharm/samudaay, ghar ya hospital. Hearse, freezer aur pandit hum bhejte hain.\n3. Paas rakhiye: priyajan ka ID, aur hospital ke papers ya medical certificate.\n4. Baaki sab — samagri, phool, ground ki timing, kagzaat — coordinator sambhalega. Slot hum ground se confirm karke hi batate hain, pehle vaada nahi karte.\n\nPoori checklist — aap kya karein, hum 0–15, 15–60 aur 60–120 minute mein kya karte hain — isi page par “The first 2 hours after you call us” mein hai. Neeche tap kijiye, main wahan le chalta hoon.\n\nKya coordinator abhi call kare?",
-      pandit:"Hamare pandit/priest panel mein Hindu (Baniya, Punjabi, regional, Arya Samaj), Sikh aur Jain paramparayein shamil hain, aur interfaith parivaaron ke liye guidance bhi — dakshina pehle se fixed.\n\nKis parampara ke anusaar vyavastha karein?",
-      notYet:"Poochhne ke liye dhanyavaad, aur aapke dukh mein hum saath hain. Sach ye hai ki hum abhi Christian ya Muslim antim sanskar ki vyavastha nahi karte. Hum in paramparaon ki prakriya ko samudaay ke margdarshan ke saath dhyaan se seekh rahe hain, taaki jab ye seva shuru karein toh sahi tareeke se karein — aur jab taiyaar honge, toh ghoshna karenge.\n\nTab tak, hum aapko samudaay ke sansadhanon tak margdarshan dene mein khush honge. Kya ek coordinator aapko call karke sahi disha mein madad kare?",
+      pandit:"Faiths we currently serve: Hindu, Sikh, Jain. Hamare pandit/priest panel mein Hindu (Baniya, Punjabi, regional, Arya Samaj), Sikh aur Jain paramparayein shamil hain — dakshina pehle se fixed.\n\nKis parampara ke anusaar vyavastha karein?",
+      notYet:"Poochhne ke liye dhanyavaad, aur aapke dukh mein hum saath hain. Faiths we currently serve: Hindu, Sikh, Jain. We are learning these traditions' processes diligently with community guidance before offering this service, so we can do it correctly. We will announce when we are ready.\n\nTab tak hum ye seva offer nahi karte, lekin aapko samudaay ke sansadhanon tak margdarshan dene mein khush honge. Kya ek human coordinator aapko call karke sahi disha mein madad kare?",
       fallback:"Main chahta hoon aapko sahi madad mile. Neeche option chunein, ya PRICE, NRI, PANDIT, GUIDE likhein — ya seedha kisi insaan se baat karein.",
       yesCall:"Haan, call karwayein", moreInfo:"Pehle aur jaankari chahiye",
       urgentBtn:"Kisi ka nidhan ho gaya hai", planningBtn:"Aage ki planning", nriBtn:"Main videsh mein hoon (NRI)", personBtn:"Kisi insaan se baat karein",
@@ -951,7 +991,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
     }
     else if(action==='urgent2'){
       msg(t.urgent2);
-      quick(['Hindu','Sikh','Jain','Interfaith'].map(function(c){
+      quick(['Hindu','Sikh','Jain'].map(function(c){
         return {label:c,action:'urgent3'};
       }).concat([{label:t.personBtn,action:'person',person:true}]));
     }
@@ -974,8 +1014,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
     }
     else if(action==='flight'){
       msg(t.flight);
-      quick([{label:t.flightFinderBtn,action:'flightfinder'},{label:t.nriBtn,action:'nri'},
-             {label:t.personBtn,action:'person',person:true}]);
+      setTimeout(function(){ flow('flightfinder'); },900);
     }
     else if(action==='flightfinder'){
       chat.classList.remove('open');
@@ -989,12 +1028,12 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
              {label:t.moreInfo,action:'menu'},{label:t.personBtn,action:'person',person:true}]); }
     else if(action==='guidesection'){
       chat.classList.remove('open');
-      var f2=document.getElementById('first-two-hours');
+      var f2=document.getElementById('first-2-hours');
       if(f2) f2.scrollIntoView({behavior:'smooth',block:'start'});
     }
     else if(action==='pandit'){
       msg(t.pandit);
-      quick(['Hindu','Sikh','Jain','Interfaith'].map(function(c){
+      quick(['Hindu','Sikh','Jain'].map(function(c){
         return {label:c,action:'urgent3'};
       }).concat([{label:t.personBtn,action:'person',person:true}]));
     }
@@ -1076,66 +1115,143 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 110
     setTimeout(function(){ flow(action); },400);
   });
 
-  /* short-notice flight finder */
+  /* short-notice flight finder — on-page search via FLIGHT_API_BASE */
   var ffForm=document.getElementById('ff-form');
   if(ffForm){
     var ffFrom=document.getElementById('ff-from'), ffTo=document.getElementById('ff-to'),
-        ffDate=document.getElementById('ff-date'), ffPax=document.getElementById('ff-pax'),
+        ffDate=document.getElementById('ff-date'), ffClass=document.getElementById('ff-class'),
+        ffPax=document.getElementById('ff-pax'),
         ffResults=document.getElementById('ff-results'), ffSummary=document.getElementById('ff-summary'),
-        ffCodeNote=document.getElementById('ff-code-note');
+        ffChecked=document.getElementById('ff-checked'), ffList=document.getElementById('ff-list'),
+        ffFallback=document.getElementById('ff-fallback'), ffError=document.getElementById('ff-error'),
+        ffWa=document.getElementById('ff-wa'), ffRetry=document.getElementById('ff-retry');
     var today=new Date(), iso=today.getFullYear()+'-'+
       String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
     ffDate.min=iso; if(!ffDate.value) ffDate.value=iso;
     function airportCode(v){
-      var m=v.match(/\(([A-Za-z]{3})\)/); if(m) return m[1].toUpperCase();
-      v=v.trim(); return /^[A-Za-z]{3}$/.test(v) ? v.toUpperCase() : '';
+      var m=(v||'').match(/\(([A-Za-z]{3})\)/); if(m) return m[1].toUpperCase();
+      v=(v||'').trim(); return /^[A-Za-z]{3}$/.test(v) ? v.toUpperCase() : '';
     }
-    function buildFlightLinks(){
-      var from=ffFrom.value.trim(), to=ffTo.value.trim()||'Delhi (DEL)',
-          date=ffDate.value||iso, pax=ffPax.value||'1';
-      if(!from) return false;
-      var fromCode=airportCode(from), toCode=airportCode(to)||'DEL',
-          yymmdd=date.slice(2).replace(/-/g,'');
-      var q='One-way flights from '+from+' to '+to+' on '+date+
-            ' for '+pax+(pax==='1'?' passenger':' passengers');
-      document.getElementById('ff-google').href=
-        'https://www.google.com/travel/flights?q='+encodeURIComponent(q);
-      var coded=!!fromCode;
-      var links={
-        'ff-skyscanner': coded ?
-          'https://www.skyscanner.com/transport/flights/'+fromCode.toLowerCase()+'/'+
-          toCode.toLowerCase()+'/'+yymmdd+'/?adults='+pax+'&adultsv2='+pax+
-          '&cabinclass=economy&rtn=0' : '#',
-        'ff-kayak': coded ?
-          'https://www.kayak.com/flights/'+fromCode+'-'+toCode+'/'+date+
-          (pax==='1'?'':'/'+pax+'adults')+'?sort=price_a' : '#',
-        'ff-momondo': coded ?
-          'https://www.momondo.com/flight-search/'+fromCode+'-'+toCode+'/'+date+
-          '?sort=price_a&adults='+pax : '#'
-      };
-      Object.keys(links).forEach(function(id){
-        var a=document.getElementById(id);
-        a.href=links[id];
-        if(coded) a.removeAttribute('aria-disabled');
-        else a.setAttribute('aria-disabled','true');
-      });
-      ffCodeNote.hidden=coded;
-      var nice=new Date(date+'T00:00:00').toLocaleDateString(undefined,
+    function showError(text){ ffError.textContent=text||''; ffError.hidden=!text; }
+    function setInvalid(el,bad){
+      if(bad) el.setAttribute('aria-invalid','true'); else el.removeAttribute('aria-invalid');
+    }
+    function validateSearch(){
+      var fromCode=airportCode(ffFrom.value), toCode=airportCode(ffTo.value||'DEL');
+      var date=ffDate.value, cls=ffClass.value, pax=parseInt(ffPax.value,10);
+      setInvalid(ffFrom,!fromCode); setInvalid(ffTo,!toCode);
+      setInvalid(ffDate,!date||date<iso); setInvalid(ffPax,!(pax>=1&&pax<=9));
+      if(!fromCode){ showError('Please enter where you are flying from — pick an airport code like Toronto (YYZ) or type YYZ.'); ffFrom.focus(); return null; }
+      if(!toCode){ showError('Please enter a destination airport code — Delhi is DEL.'); ffTo.focus(); return null; }
+      if(!date||date<iso){ showError('Please choose a departure date that is not in the past.'); ffDate.focus(); return null; }
+      if(['economy','premium_economy','business','first'].indexOf(cls)<0){ showError('Please choose a cabin class.'); return null; }
+      if(!(pax>=1&&pax<=9)){ showError('Passengers must be between 1 and 9.'); return null; }
+      showError('');
+      return {from:fromCode,to:toCode,date:date,cls:cls,pax:String(pax)};
+    }
+    function fmtTime(isoStr){
+      if(!isoStr) return '';
+      var d=new Date(isoStr); if(isNaN(d)) return String(isoStr);
+      return d.toLocaleString(undefined,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+    }
+    function fmtDuration(dur){
+      if(!dur) return '';
+      var m=String(dur).match(/^P(?:(\d+)D)?T(?:(\d+)H)?(?:(\d+)M)?$/);
+      if(!m) return String(dur);
+      var parts=[];
+      if(m[1]) parts.push(m[1]+'d');
+      if(m[2]) parts.push(m[2]+'h');
+      if(m[3]) parts.push(m[3]+'m');
+      return parts.length?parts.join(' '):String(dur);
+    }
+    function waLink(s){
+      var text='Please check flights for me: '+s.from+' \u2192 '+s.to+' on '+s.date+', '+s.cls+', '+
+        s.pax+(s.pax==='1'?' passenger':' passengers')+'. I searched on the Vaikunth Moksha website.';
+      ffWa.href='https://api.whatsapp.com/send?text='+encodeURIComponent(text);
+    }
+    function showFallback(s){
+      ffResults.hidden=false; ffList.innerHTML='';
+      ffSummary.textContent=''; ffChecked.textContent='';
+      ffFallback.hidden=false; if(s) waLink(s);
+    }
+    function renderFlights(data,s){
+      var flights=(data&&data.flights||[]).slice(0,5);
+      if(!flights.length){ showFallback(s); return; }
+      ffFallback.hidden=true;
+      var nice=new Date(s.date+'T00:00:00').toLocaleDateString(undefined,
         {weekday:'short',day:'numeric',month:'short',year:'numeric'});
-      ffSummary.textContent='Cheapest one-way searches: '+from+' → '+to+' · departing '+
-        nice+' · '+pax+(pax==='1'?' passenger':' passengers')+
-        '. Compare all four — the same seat is often priced differently on each site.';
+      ffSummary.textContent='Cheapest one-way flights: '+s.from+' \u2192 '+s.to+' · departing '+
+        nice+' · '+s.pax+(s.pax==='1'?' passenger':' passengers');
+      var checkedAt=(data.checked_at&&!isNaN(new Date(data.checked_at)))?new Date(data.checked_at):new Date();
+      ffChecked.textContent='prices checked at '+checkedAt.toLocaleString(undefined,
+        {day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+      var isTest=data.test===true||data.mode==='test';
+      ffList.innerHTML='';
+      flights.forEach(function(f,i){
+        var card=document.createElement('article'); card.className='ff-flight';
+        var top=document.createElement('div'); top.className='ff-flight-top';
+        var price=document.createElement('span'); price.className='ff-price';
+        price.textContent=((f.currency||'')+' '+(f.price!=null?f.price:(f.total_amount||''))).trim();
+        top.appendChild(price);
+        if(i===0){
+          var cheap=document.createElement('span'); cheap.className='ff-cheapest';
+          cheap.textContent='Cheapest'; top.appendChild(cheap);
+        }
+        if(isTest){
+          var testBadge=document.createElement('span'); testBadge.className='ff-test';
+          testBadge.textContent='Test data — sandbox prices'; top.appendChild(testBadge);
+        }
+        card.appendChild(top);
+        var stops=f.stops||[];
+        var lines=[];
+        lines.push(f.airline||'Airline');
+        var times=fmtTime(f.departure_time)+' \u2192 '+fmtTime(f.arrival_time);
+        lines.push(times+(f.duration?' · '+fmtDuration(f.duration):''));
+        if(stops.length){
+          lines.push('Stops: '+stops.map(function(x){
+            return (x.city||x.airport||'Layover')+(x.duration?' ('+fmtDuration(x.duration)+')':'');
+          }).join(', '));
+        } else {
+          lines.push('Non-stop');
+        }
+        if(f.airport_change) lines.push('Airport change during layover — please check');
+        lines.push('Baggage: '+(f.baggage||'check with airline'));
+        lines.forEach(function(line,j){
+          var meta=document.createElement('p'); meta.className='ff-meta';
+          if(f.airport_change&&line.indexOf('Airport change')===0) meta.className='ff-meta ff-airport-change';
+          meta.textContent=line; card.appendChild(meta);
+        });
+        ffList.appendChild(card);
+      });
       ffResults.hidden=false;
+    }
+    function searchFlights(){
+      var s=validateSearch(); if(!s) return false;
+      ffResults.hidden=false; ffFallback.hidden=true;
+      ffList.innerHTML=''; ffChecked.textContent='';
+      ffSummary.textContent='Checking flights…';
+      var url=FLIGHT_API_BASE.replace(/\/+$/,'')+'/api/flights?from='+encodeURIComponent(s.from)+
+        '&to='+encodeURIComponent(s.to)+'&date='+encodeURIComponent(s.date)+
+        '&class='+encodeURIComponent(s.cls)+'&passengers='+encodeURIComponent(s.pax);
+      fetch(url).then(function(r){
+        if(!r.ok) throw new Error('flight check failed');
+        return r.json();
+      }).then(function(data){
+        if(data&&data.error) throw new Error('flight check failed');
+        renderFlights(data,s);
+      }).catch(function(){ showFallback(s); });
       return true;
     }
     ffForm.addEventListener('submit',function(e){
       e.preventDefault();
-      if(buildFlightLinks()) ffResults.scrollIntoView({behavior:'smooth',block:'nearest'});
+      if(searchFlights()) ffResults.scrollIntoView({behavior:'smooth',block:'nearest'});
     });
-    [ffFrom,ffTo,ffDate,ffPax].forEach(function(el){
-      el.addEventListener('change',function(){ if(!ffResults.hidden) buildFlightLinks(); });
+    if(ffRetry) ffRetry.addEventListener('click',function(){ searchFlights(); });
+    [ffFrom,ffTo,ffDate,ffClass,ffPax].forEach(function(el){
+      el.addEventListener('change',function(){ showError(''); setInvalid(el,false); });
     });
   }
+
 })();
 </script>
 <!-- Trestelo chat launcher (themed to site colours/fonts via --tr-chat-* vars on the host) -->
