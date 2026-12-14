@@ -1233,7 +1233,7 @@ var FLIGHT_API_BASE = 'https://3431-69-171-138-13.ngrok-free.app'; // ngrok tunn
       var url=FLIGHT_API_BASE.replace(/\/+$/,'')+'/api/flights?from='+encodeURIComponent(s.from)+
         '&to='+encodeURIComponent(s.to)+'&date='+encodeURIComponent(s.date)+
         '&class='+encodeURIComponent(s.cls)+'&passengers='+encodeURIComponent(s.pax);
-      fetch(url).then(function(r){
+      fetch(url,{headers:{'ngrok-skip-browser-warning':'1'}}).then(function(r){
         if(!r.ok) throw new Error('flight check failed');
         return r.json();
       }).then(function(data){
