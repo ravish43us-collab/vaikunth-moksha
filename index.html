@@ -1137,7 +1137,20 @@ var FLIGHT_API_BASE = 'https://3431-69-171-138-13.ngrok-free.app'; // ngrok tunn
     if(replyTimer) clearTimeout(replyTimer);
     replyTimer=setTimeout(function(){ replyTimer=null; hideTyping(); flow(action); },4500);
   }
+  function localizedQuestion(text,intent){
+    var hasDeva=/[\u0900-\u097F]/.test(text);
+    if((lang==='hi'&&hasDeva)||(lang==='en'&&!hasDeva)) return text;
+    var trimmed=text.trim();
+    var mapped=(lang==='hi'?LABEL_MAPS.enToHi:LABEL_MAPS.hiToEn)[trimmed];
+    if(mapped) return mapped;
+    if(intent){
+      var canon=(lang==='hi'?LABEL_MAPS.canonEnToHi:LABEL_MAPS.canonHiToEn)[intent];
+      if(canon) return canon;
+    }
+    return text;
+  }
   function msg(text,who,key,intent){
+    if(who==='me'&&intent) text=localizedQuestion(text,intent);
     var d=document.createElement('div'); d.className='msg '+(who||'bot'); d.textContent=text;
     if(key) d.setAttribute('data-i18n-key',key);
     if(intent) d.setAttribute('data-intent',intent);
