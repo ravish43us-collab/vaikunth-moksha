@@ -1,0 +1,7 @@
+# Local-only Python flight backend (has its own .env secrets) — never deploy it.
+# The public site is the static index.html + assets/ at the repo root.
+flight-backend
+.git
+.DS_Store
+.env*
+.vercel
