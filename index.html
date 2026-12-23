@@ -237,36 +237,7 @@ section[id]{scroll-margin-top:84px}
 .nri-card .zones span{border:1px solid rgba(232,213,168,.45);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600}
 @media(max-width:860px){.split{grid-template-columns:1fr;gap:34px}}
 .nri-ctas{display:flex;flex-wrap:wrap;gap:12px}
-.flight-finder{margin-top:52px;background:var(--card);border:1.5px solid var(--gold-soft);
-  border-radius:24px;padding:36px;box-shadow:0 4px 18px rgba(92,26,34,.05)}
-.flight-finder h3{font-size:clamp(27px,3vw,34px);margin-bottom:10px}
-.flight-finder .ff-lead{color:var(--muted);font-size:16px;margin:0 0 26px;max-width:52em}
-.ff-form{display:grid;grid-template-columns:1.3fr 1fr 1.15fr 1.3fr .7fr auto;gap:14px;align-items:end}
-.ff-error{color:var(--maroon2);font-weight:600;font-size:14.5px;margin:14px 0 0}
-.ff-field input[aria-invalid="true"],.ff-field select[aria-invalid="true"]{border-color:var(--maroon2)}
-.ff-field label{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;
-  text-transform:uppercase;color:var(--gold);margin-bottom:8px}
-.ff-field input,.ff-field select{width:100%;border:1.5px solid var(--line);border-radius:14px;
-  padding:13px 15px;font-size:16px;font-family:inherit;background:var(--bg);color:var(--ink);min-height:52px}
-.ff-field input:focus,.ff-field select:focus{border-color:var(--gold);outline:none}
-.ff-results{margin-top:26px;border-top:1px dashed var(--line);padding-top:24px}
-.ff-results[hidden]{display:none}
-.ff-summary{font-weight:600;margin:0 0 16px}
-.ff-list{display:grid;gap:12px}
-.ff-flight{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--bg)}
-.ff-flight-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;justify-content:space-between}
-.ff-price{font-family:var(--serif);font-size:27px;font-weight:700;color:var(--maroon2);line-height:1.1}
-.ff-cheapest{background:var(--gold);color:#fff8ea;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 11px;border-radius:999px}
-.ff-test{background:var(--chip);border:1px solid var(--gold-soft);color:var(--ink);font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px}
-.ff-meta{color:var(--muted);font-size:14.5px;margin:6px 0 0}
-.ff-airport-change{font-weight:700;color:var(--maroon2)}
-.ff-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.ff-actions[hidden]{display:none}
-.ff-note{color:var(--muted);font-size:14px;margin:18px 0 0;max-width:62em}
-@media(max-width:1020px){.ff-form{grid-template-columns:1fr 1fr}.ff-form .btn{grid-column:span 2}}
 @media(max-width:640px){
-  .flight-finder{padding:26px 22px}
-  .ff-form{grid-template-columns:1fr}.ff-form .btn{grid-column:auto}
   .nri-ctas .btn{flex:1 1 100%}
 }
 .seva{background:var(--maroon);color:#f7e8d2;text-align:center}
@@ -692,78 +663,6 @@ html.vm-hindi .chat-body,html.vm-hindi .chat-foot input,html.vm-hindi .fab{font-
     </div>
     </div>
 
-    <div class="flight-finder" id="flight-finder">
-      <p class="eyebrow">Short-notice flights home</p>
-      <h3>Need to fly home at short notice?</h3>
-      <p class="ff-lead">Tell us where you are flying from and the earliest you can leave. We&rsquo;ll check flights to Delhi (DEL) for you right here and show the cheapest options we find — instead of hunting site by site while you grieve.</p>
-      <form class="ff-form" id="ff-form">
-        <div class="ff-field">
-          <label for="ff-from">Flying from</label>
-          <input id="ff-from" type="text" list="ff-airports" placeholder="e.g. Toronto (YYZ)" autocomplete="off" required>
-          <datalist id="ff-airports">
-            <option value="Toronto (YYZ)"></option><option value="Vancouver (YVR)"></option>
-            <option value="Calgary (YYC)"></option><option value="Montreal (YUL)"></option>
-            <option value="New York (JFK)"></option><option value="Newark (EWR)"></option>
-            <option value="Chicago (ORD)"></option><option value="San Francisco (SFO)"></option>
-            <option value="Los Angeles (LAX)"></option><option value="Seattle (SEA)"></option>
-            <option value="Dallas (DFW)"></option><option value="Houston (IAH)"></option>
-            <option value="Atlanta (ATL)"></option><option value="Washington DC (IAD)"></option>
-            <option value="London (LHR)"></option><option value="Birmingham (BHX)"></option>
-            <option value="Manchester (MAN)"></option><option value="Frankfurt (FRA)"></option>
-            <option value="Amsterdam (AMS)"></option><option value="Paris (CDG)"></option>
-            <option value="Zurich (ZRH)"></option><option value="Dubai (DXB)"></option>
-            <option value="Abu Dhabi (AUH)"></option><option value="Doha (DOH)"></option>
-            <option value="Riyadh (RUH)"></option><option value="Kuwait City (KWI)"></option>
-            <option value="Muscat (MCT)"></option><option value="Singapore (SIN)"></option>
-            <option value="Kuala Lumpur (KUL)"></option><option value="Bangkok (BKK)"></option>
-            <option value="Hong Kong (HKG)"></option><option value="Sydney (SYD)"></option>
-            <option value="Melbourne (MEL)"></option><option value="Brisbane (BNE)"></option>
-            <option value="Perth (PER)"></option><option value="Auckland (AKL)"></option>
-            <option value="Nairobi (NBO)"></option><option value="Johannesburg (JNB)"></option>
-            <option value="São Paulo (GRU)"></option>
-          </datalist>
-        </div>
-        <div class="ff-field">
-          <label for="ff-to">Destination</label>
-          <input id="ff-to" type="text" value="DEL" autocomplete="off" required>
-        </div>
-        <div class="ff-field">
-          <label for="ff-date">Earliest departure</label>
-          <input id="ff-date" type="date" required>
-        </div>
-        <div class="ff-field">
-          <label for="ff-class">Class</label>
-          <select id="ff-class">
-            <option value="economy" selected>Economy</option>
-            <option value="premium_economy">Premium Economy</option>
-            <option value="business">Business</option>
-            <option value="first">First</option>
-          </select>
-        </div>
-        <div class="ff-field">
-          <label for="ff-pax">Passengers</label>
-          <select id="ff-pax">
-            <option value="1" selected>1</option><option value="2">2</option>
-            <option value="3">3</option><option value="4">4</option>
-            <option value="5">5</option><option value="6">6</option>
-            <option value="7">7</option><option value="8">8</option><option value="9">9</option>
-          </select>
-        </div>
-        <button class="btn btn-maroon" type="submit">Search cheapest flights</button>
-      </form>
-      <p class="ff-error" id="ff-error" role="alert" hidden></p>
-      <div class="ff-results" id="ff-results" hidden>
-        <p class="ff-summary" id="ff-summary"></p>
-        <p class="ff-meta" id="ff-checked"></p>
-        <div class="ff-list" id="ff-list"></div>
-        <div class="ff-actions" id="ff-fallback" hidden>
-          <p class="ff-summary" style="margin:0">We could not check flights just now.</p>
-          <button class="btn btn-maroon" id="ff-retry" type="button">Retry</button>
-          <a class="btn btn-ghost" id="ff-wa" href="#" target="_blank" rel="noopener">WhatsApp fallback — send this search to your coordinator</a>
-        </div>
-      </div>
-      <p class="ff-note">Cheapest flights across the airlines and sites we search. Prices change quickly, and availability is confirmed only by the airline or booking site. The lowest price sometimes means a long layover or no checked baggage, so please check baggage, layover time and arrival hour before booking. And tell your coordinator which flight you choose: we will time the freezer hold and the cremation around your arrival, so you are there for the final rites. Not sure which flight to take? <a href="#" data-chat="flight">Ask our assistant</a> — type FLIGHT anytime.</p>
-    </div>
   </div>
 </section>
 
@@ -908,7 +807,6 @@ html.vm-hindi .chat-body,html.vm-hindi .chat-foot input,html.vm-hindi .fab{font-
 </div>
 <script>
 var USE_OWN_ASSISTANT = true;
-var FLIGHT_API_BASE = 'https://3431-69-171-138-13.ngrok-free.app'; // ngrok tunnel to local backend — update on restart
 (function(){
   var chat=document.getElementById('chat'), body=document.getElementById('chat-body'),
       form=document.getElementById('chat-form'), input=document.getElementById('chat-input'),
@@ -1537,142 +1435,6 @@ var FLIGHT_API_BASE = 'https://3431-69-171-138-13.ngrok-free.app'; // ngrok tunn
     scheduleReply(act);
   });
 
-  /* short-notice flight finder — on-page search via FLIGHT_API_BASE */
-  var ffForm=document.getElementById('ff-form');
-  if(ffForm){
-    var ffFrom=document.getElementById('ff-from'), ffTo=document.getElementById('ff-to'),
-        ffDate=document.getElementById('ff-date'), ffClass=document.getElementById('ff-class'),
-        ffPax=document.getElementById('ff-pax'),
-        ffResults=document.getElementById('ff-results'), ffSummary=document.getElementById('ff-summary'),
-        ffChecked=document.getElementById('ff-checked'), ffList=document.getElementById('ff-list'),
-        ffFallback=document.getElementById('ff-fallback'), ffError=document.getElementById('ff-error'),
-        ffWa=document.getElementById('ff-wa'), ffRetry=document.getElementById('ff-retry');
-    var today=new Date(), iso=today.getFullYear()+'-'+
-      String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
-    ffDate.min=iso; if(!ffDate.value) ffDate.value=iso;
-    function airportCode(v){
-      var m=(v||'').match(/\(([A-Za-z]{3})\)/); if(m) return m[1].toUpperCase();
-      v=(v||'').trim(); return /^[A-Za-z]{3}$/.test(v) ? v.toUpperCase() : '';
-    }
-    function showError(text){ ffError.textContent=text||''; ffError.hidden=!text; }
-    function setInvalid(el,bad){
-      if(bad) el.setAttribute('aria-invalid','true'); else el.removeAttribute('aria-invalid');
-    }
-    function validateSearch(){
-      var fromCode=airportCode(ffFrom.value), toCode=airportCode(ffTo.value||'DEL');
-      var date=ffDate.value, cls=ffClass.value, pax=parseInt(ffPax.value,10);
-      setInvalid(ffFrom,!fromCode); setInvalid(ffTo,!toCode);
-      setInvalid(ffDate,!date||date<iso); setInvalid(ffPax,!(pax>=1&&pax<=9));
-      if(!fromCode){ showError('Please enter where you are flying from — pick an airport code like Toronto (YYZ) or type YYZ.'); ffFrom.focus(); return null; }
-      if(!toCode){ showError('Please enter a destination airport code — Delhi is DEL.'); ffTo.focus(); return null; }
-      if(!date||date<iso){ showError('Please choose a departure date that is not in the past.'); ffDate.focus(); return null; }
-      if(['economy','premium_economy','business','first'].indexOf(cls)<0){ showError('Please choose a cabin class.'); return null; }
-      if(!(pax>=1&&pax<=9)){ showError('Passengers must be between 1 and 9.'); return null; }
-      showError('');
-      return {from:fromCode,to:toCode,date:date,cls:cls,pax:String(pax)};
-    }
-    function fmtTime(isoStr){
-      if(!isoStr) return '';
-      var d=new Date(isoStr); if(isNaN(d)) return String(isoStr);
-      return d.toLocaleString(undefined,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
-    }
-    function fmtDuration(dur){
-      if(!dur) return '';
-      var m=String(dur).match(/^P(?:(\d+)D)?T(?:(\d+)H)?(?:(\d+)M)?$/);
-      if(!m) return String(dur);
-      var parts=[];
-      if(m[1]) parts.push(m[1]+'d');
-      if(m[2]) parts.push(m[2]+'h');
-      if(m[3]) parts.push(m[3]+'m');
-      return parts.length?parts.join(' '):String(dur);
-    }
-    function waLink(s){
-      var text='Please check flights for me: '+s.from+' \u2192 '+s.to+' on '+s.date+', '+s.cls+', '+
-        s.pax+(s.pax==='1'?' passenger':' passengers')+'. I searched on the Vaikunth Moksha website.';
-      ffWa.href='https://api.whatsapp.com/send?text='+encodeURIComponent(text);
-    }
-    function showFallback(s){
-      ffResults.hidden=false; ffList.innerHTML='';
-      ffSummary.textContent=''; ffChecked.textContent='';
-      ffFallback.hidden=false; if(s) waLink(s);
-    }
-    function renderFlights(data,s){
-      var flights=(data&&data.flights||[]).slice(0,5);
-      if(!flights.length){ showFallback(s); return; }
-      ffFallback.hidden=true;
-      var nice=new Date(s.date+'T00:00:00').toLocaleDateString(undefined,
-        {weekday:'short',day:'numeric',month:'short',year:'numeric'});
-      ffSummary.textContent='Cheapest one-way flights: '+s.from+' \u2192 '+s.to+' · departing '+
-        nice+' · '+s.pax+(s.pax==='1'?' passenger':' passengers');
-      var checkedAt=(data.checked_at&&!isNaN(new Date(data.checked_at)))?new Date(data.checked_at):new Date();
-      ffChecked.textContent='prices checked at '+checkedAt.toLocaleString(undefined,
-        {day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
-      var isTest=data.test===true||data.mode==='test';
-      ffList.innerHTML='';
-      flights.forEach(function(f,i){
-        var card=document.createElement('article'); card.className='ff-flight';
-        var top=document.createElement('div'); top.className='ff-flight-top';
-        var price=document.createElement('span'); price.className='ff-price';
-        price.textContent=((f.currency||'')+' '+(f.price!=null?f.price:(f.total_amount||''))).trim();
-        top.appendChild(price);
-        if(i===0){
-          var cheap=document.createElement('span'); cheap.className='ff-cheapest';
-          cheap.textContent='Cheapest'; top.appendChild(cheap);
-        }
-        if(isTest){
-          var testBadge=document.createElement('span'); testBadge.className='ff-test';
-          testBadge.textContent='Test data — sandbox prices'; top.appendChild(testBadge);
-        }
-        card.appendChild(top);
-        var stops=f.stops||[];
-        var lines=[];
-        lines.push(f.airline||'Airline');
-        var times=fmtTime(f.departure_time)+' \u2192 '+fmtTime(f.arrival_time);
-        lines.push(times+(f.duration?' · '+fmtDuration(f.duration):''));
-        if(stops.length){
-          lines.push('Stops: '+stops.map(function(x){
-            return (x.city||x.airport||'Layover')+(x.duration?' ('+fmtDuration(x.duration)+')':'');
-          }).join(', '));
-        } else {
-          lines.push('Non-stop');
-        }
-        if(f.airport_change) lines.push('Airport change during layover — please check');
-        lines.push('Baggage: '+(f.baggage||'check with airline'));
-        lines.forEach(function(line,j){
-          var meta=document.createElement('p'); meta.className='ff-meta';
-          if(f.airport_change&&line.indexOf('Airport change')===0) meta.className='ff-meta ff-airport-change';
-          meta.textContent=line; card.appendChild(meta);
-        });
-        ffList.appendChild(card);
-      });
-      ffResults.hidden=false;
-    }
-    function searchFlights(){
-      var s=validateSearch(); if(!s) return false;
-      ffResults.hidden=false; ffFallback.hidden=true;
-      ffList.innerHTML=''; ffChecked.textContent='';
-      ffSummary.textContent='Checking flights…';
-      var url=FLIGHT_API_BASE.replace(/\/+$/,'')+'/api/flights?from='+encodeURIComponent(s.from)+
-        '&to='+encodeURIComponent(s.to)+'&date='+encodeURIComponent(s.date)+
-        '&class='+encodeURIComponent(s.cls)+'&passengers='+encodeURIComponent(s.pax);
-      fetch(url,{headers:{'ngrok-skip-browser-warning':'1'}}).then(function(r){
-        if(!r.ok) throw new Error('flight check failed');
-        return r.json();
-      }).then(function(data){
-        if(data&&data.error) throw new Error('flight check failed');
-        renderFlights(data,s);
-      }).catch(function(){ showFallback(s); });
-      return true;
-    }
-    ffForm.addEventListener('submit',function(e){
-      e.preventDefault();
-      if(searchFlights()) ffResults.scrollIntoView({behavior:'smooth',block:'nearest'});
-    });
-    if(ffRetry) ffRetry.addEventListener('click',function(){ searchFlights(); });
-    [ffFrom,ffTo,ffDate,ffClass,ffPax].forEach(function(el){
-      el.addEventListener('change',function(){ showError(''); setInvalid(el,false); });
-    });
-  }
 
 })();
 </script>
