@@ -807,16 +807,18 @@ html.vm-hindi .chat-body,html.vm-hindi .chat-foot input,html.vm-hindi .fab{font-
 </div>
 <script>
 var USE_OWN_ASSISTANT = true;
+var VM_WHATSAPP_NUMBER = ''; // Published WACRM/WhatsApp number, digits only (e.g. 9198XXXXXXXX). Empty = Talk-to-a-person chips use the in-assistant person flow. Set this to route them to wa.me with the chip question pre-filled.
 (function(){
   var chat=document.getElementById('chat'), body=document.getElementById('chat-body'),
       form=document.getElementById('chat-form'), input=document.getElementById('chat-input'),
       langBtn=document.getElementById('lang-btn'), started=false, lang='en',
       currentSection='home', lastOpener='open', lastSendText=null, fab=null, fabLabel=null,
-      typingEl=null, replyTimer=null;
+      typingEl=null, replyTimer=null, lastAction=null;
 
   var T={
     en:{
       greet:"Namaste, I'm the Vaikunth Moksha assistant. Please take your time — you don't have to face this alone.\n\nHow can we help?",
+      identity:"Yes, this is Vaikunth Moksha (VMoksha). We arrange antim sanskar and final rites across Delhi NCR — cremation, priest, hearse, freezer box, flowers, livestream and paperwork — with fixed, published pricing and a named coordinator.\n\nHow can we help?",
       price:"Namaste. Here it is, plainly — our pricing is fixed and open, with no hidden charges:\n\n• Basic — ₹25,000 fixed (coordinator, hearse, samagri, pandit, cremation coordination)\n• Standard — ₹40,000 fixed (Basic + freezer box 24 hrs, flowers, asthi kalash + day-3/4 coordination, documentation checklist, ₹500 Seva on invoice)\n• Premium — ₹70,000 fixed (Standard + livestream & recording, dedicated senior coordinator, tent + chairs at home, chautha/tehravin, Haridwar asthi visarjan, bhajan/PA, ₹500 Seva on invoice)\n• Param — ₹2,00,000 onwards (fully customised around your family, with a larger Seva contribution in your loved one's name)\n\nThe municipal crematorium fee is shown separately at actuals — in Delhi, MCD CNG/electric cremation is free since June 2026.\n\nIndicative pricing. Your final itemised estimate is confirmed in writing before anything starts. Municipal / crematorium fees are separate, at actuals, with receipt — Delhi MCD CNG/electric cremation is free. No surge pricing, day or night. Shall I have a coordinator call you in 30 minutes?",
       urgent:"I'm very sorry for your loss. Please don't worry about arranging anything yourself right now. We will take care of the arrangements — you be with your family.\n\nWhich city is your loved one in?",
       urgent2:"Thank you for telling us — please share only what you're comfortable sharing. And which faith or community's rites should we follow?",
@@ -875,8 +877,11 @@ var USE_OWN_ASSISTANT = true;
         nri:[{label:"Can you hold the freezer box while I travel?",action:"freezer"},{label:"Is there a livestream?",action:"livestream"},{label:"How do I find flights home?",action:"flight"},{label:"Can I pay from abroad?",action:"pay"},{label:"How do I pre-register my parents?",action:"planning"}],
         sevafaqs:[{label:"How does Seva help another family?",action:"seva"},{label:"What paperwork is needed?",action:"documents"},{label:"Is cremation in Delhi really free?",action:"municipal"},{label:"Someone has just passed — what happens first?",action:"guide"},{label:"Where are you located?",action:"address"},{label:"What is your phone number?",action:"contact"}]
       },
+      firstChips:{
+        main:[{label:"Someone has just passed",question:"What happens in the first 2 hours after we call?",action:"guide",labelKey:"urgentBtn"},{label:"Packages & prices",question:"What are your package prices and what is included?",action:"price"},{label:"Standard vs Premium",question:"What is the difference between Standard and Premium?",action:"diff"},{label:"I live abroad (NRI)",question:"I live abroad. How do you help NRI families?",action:"nri",labelKey:"nriBtn"},{label:"Talk to a person",action:"person",person:true,labelKey:"personBtn"}]
+      },
       follows:{
-        price:[{label:"Standard vs Premium?",action:"diff"},{label:"Are municipal fees extra?",action:"municipal"},{label:"How do I start?",action:"start"},{label:"Do you offer any discount?",action:"discount"}],
+        price:[{label:"Is tent + chairs included?",action:"tent"},{label:"Are municipal fees extra?",action:"municipal"},{label:"Can I add a livestream to Standard?",action:"livestream"},{label:"Standard vs Premium?",action:"diff"}],
         pkgBasic:[{label:"Is tent + chairs included?",action:"tent"},{label:"Are municipal fees extra?",action:"municipal"},{label:"How do I start?",action:"start"}],
         pkgStandard:[{label:"Can I add a livestream to Standard?",action:"livestream"},{label:"Is tent + chairs included?",action:"tent"},{label:"How do I start?",action:"start"}],
         pkgPremium:[{label:"What about chautha / tehravin?",action:"chautha"},{label:"What about asthi visarjan?",action:"asthi"},{label:"Are municipal fees extra?",action:"municipal"}],
@@ -915,6 +920,7 @@ var USE_OWN_ASSISTANT = true;
     },
     hi:{
       greet:"नमस्ते, मैं वैकुंठ मोक्ष का सहायक हूँ। कृपया आराम से समय लीजिए — आपको यह अकेले नहीं झेलना है।\n\nहम आपकी क्या मदद कर सकते हैं?",
+      identity:"हाँ, यह वैकुंठ मोक्ष (VMoksha) है। हम दिल्ली एनसीआर में अंतिम संस्कार और अंतिम रीतियों की व्यवस्था करते हैं — दाह-संस्कार, पंडित, शव वाहन, फ्रीज़र बॉक्स, फूल, लाइवस्ट्रीम और कागज़ात — तय, प्रकाशित कीमतों और एक नामित समन्वयक के साथ।\n\nहम आपकी क्या मदद कर सकते हैं?",
       price:"नमस्ते, मैं वैकुंठ मोक्ष का सहायक हूँ। यह रही साफ़ जानकारी — हमारी कीमतें तय और साफ़ हैं — कोई छिपा शुल्क नहीं:\n\n• बेसिक — ₹25,000 तय (समन्वयक, शव वाहन, सामग्री, पंडित, दाह-संस्कार समन्वय)\n• स्टैंडर्ड — ₹40,000 तय (बेसिक + 24 घंटे फ्रीज़र बॉक्स, फूल, अस्थि कलश + दिन 3/4 समन्वय, दस्तावेज़ सूची, चालान पर ₹500 सेवा)\n• प्रीमियम — ₹70,000 तय (स्टैंडर्ड + लाइवस्ट्रीम रिकॉर्डिंग, समर्पित वरिष्ठ समन्वयक, घर पर टेंट + कुर्सियाँ, चौथा/तेरहवीं, हरिद्वार अस्थि विसर्जन, भजन/PA, चालान पर ₹500 सेवा)\n• परम — ₹2,00,000 से शुरू (पूरी तरह आपके परिवार की ज़रूरत के अनुसार)\n\nसरकारी दाह-गृह शुल्क अलग से, वास्तविक राशि पर दिखाया जाता है। दिल्ली में एमसीडी CNG/इलेक्ट्रिक दाह-संस्कार जून 2026 से मुफ़्त है।\n\nसंकेतात्मक मूल्य — कोई भी काम शुरू होने से पहले आपकी अंतिम मद-वार अनुमान राशि लिखित में पुष्ट की जाएगी। नगर निगम/दाह-गृह शुल्क अलग है, वास्तविक राशि पर, रसीद के साथ — दिल्ली एमसीडी CNG/इलेक्ट्रिक दाह-संस्कार मुफ़्त है। दिन या रात, कोई अतिरिक्त मूल्य नहीं। क्या मैं आपके लिए 30 मिनट में समन्वयक से कॉल करवाऊँ?",
       urgent:"आपके दुख में हम साथ हैं। कृपया अभी किसी व्यवस्था की चिंता न करें। सारी व्यवस्था हम संभालेंगे — आप परिवार के साथ रहिए।\n\nआपके प्रियजन किस शहर में हैं?",
       urgent2:"धन्यवाद — कृपया केवल वही बताइए जो आप बताना चाहें। और किस धर्म / समुदाय की रीति के अनुसार व्यवस्था करें?",
@@ -973,8 +979,11 @@ var USE_OWN_ASSISTANT = true;
         nri:[{label:"क्या आप मेरी यात्रा के दौरान फ्रीज़र बॉक्स रख सकते हैं?",action:"freezer"},{label:"क्या लाइवस्ट्रीम उपलब्ध है?",action:"livestream"},{label:"मैं घर की उड़ान कैसे खोजूँ?",action:"flight"},{label:"क्या विदेश से भुगतान हो सकता है?",action:"pay"},{label:"मैं अपने माता-पिता का प्री-रजिस्ट्रेशन कैसे करूँ?",action:"planning"}],
         sevafaqs:[{label:"सेवा दूसरे परिवार की कैसे मदद करती है?",action:"seva"},{label:"किन कागज़ातों की ज़रूरत है?",action:"documents"},{label:"क्या दिल्ली में दाह-संस्कार सच में मुफ़्त है?",action:"municipal"},{label:"किसी का निधन हो गया है — सबसे पहले क्या होता है?",action:"guide"},{label:"आप कहाँ स्थित हैं?",action:"address"},{label:"आपका फोन नंबर क्या है?",action:"contact"}]
       },
+      firstChips:{
+        main:[{label:"किसी का निधन हो गया है",question:"हमारे कॉल करने के बाद पहले 2 घंटों में क्या होता है?",action:"guide",labelKey:"urgentBtn"},{label:"पैकेज और कीमतें",question:"आपकी पैकेज कीमतें क्या हैं और उनमें क्या शामिल है?",action:"price"},{label:"स्टैंडर्ड बनाम प्रीमियम",question:"स्टैंडर्ड और प्रीमियम में क्या अंतर है?",action:"diff"},{label:"मैं विदेश में हूँ (NRI)",question:"मैं विदेश में हूँ। आप एनआरआई परिवारों की कैसे मदद करते हैं?",action:"nri",labelKey:"nriBtn"},{label:"किसी इंसान से बात करें",action:"person",person:true,labelKey:"personBtn"}]
+      },
       follows:{
-        price:[{label:"स्टैंडर्ड बनाम प्रीमियम?",action:"diff"},{label:"क्या नगर निगम शुल्क अलग से हैं?",action:"municipal"},{label:"मैं शुरुआत कैसे करूँ?",action:"start"},{label:"क्या आप कोई छूट देते हैं?",action:"discount"}],
+        price:[{label:"क्या टेंट + कुर्सियाँ शामिल हैं?",action:"tent"},{label:"क्या नगर निगम शुल्क अलग से हैं?",action:"municipal"},{label:"क्या स्टैंडर्ड में लाइवस्ट्रीम जोड़ी जा सकती है?",action:"livestream"},{label:"स्टैंडर्ड बनाम प्रीमियम?",action:"diff"}],
         pkgBasic:[{label:"क्या टेंट + कुर्सियाँ शामिल हैं?",action:"tent"},{label:"क्या नगर निगम शुल्क अलग से हैं?",action:"municipal"},{label:"मैं शुरुआत कैसे करूँ?",action:"start"}],
         pkgStandard:[{label:"क्या स्टैंडर्ड में लाइवस्ट्रीम जोड़ी जा सकती है?",action:"livestream"},{label:"क्या टेंट + कुर्सियाँ शामिल हैं?",action:"tent"},{label:"मैं शुरुआत कैसे करूँ?",action:"start"}],
         pkgPremium:[{label:"चौथा / तेरहवीं के बारे में क्या है?",action:"chautha"},{label:"अस्थि विसर्जन के बारे में क्या है?",action:"asthi"},{label:"क्या नगर निगम शुल्क अलग से हैं?",action:"municipal"}],
@@ -1031,6 +1040,7 @@ var USE_OWN_ASSISTANT = true;
     if(typingEl){ typingEl.remove(); typingEl=null; }
   }
   function scheduleReply(action){
+    lastAction=action;
     showTyping();
     if(replyTimer) clearTimeout(replyTimer);
     replyTimer=setTimeout(function(){ replyTimer=null; hideTyping(); flow(action); },4500);
@@ -1065,7 +1075,7 @@ var USE_OWN_ASSISTANT = true;
       if(it.labelKey) b.setAttribute('data-label-key',it.labelKey);
       if(it.value) b.setAttribute('data-chip-value',it.value);
       if(it.person) b.className='person';
-      b.addEventListener('click',function(){ q.remove(); msg(it.label,'me',null,it.action); scheduleReply(it.action); });
+      b.addEventListener('click',function(){ q.remove(); msg(it.question||it.label,'me',null,it.action); if(it.action==='person'&&VM_WHATSAPP_NUMBER){ var opened=null; try{ opened=window.open('https://wa.me/'+VM_WHATSAPP_NUMBER+'?text='+encodeURIComponent(it.question||it.label),'_blank'); }catch(err){ opened=null; } if(opened) return; } scheduleReply(it.action); });
       q.appendChild(b);
     });
     body.appendChild(q);
@@ -1083,7 +1093,7 @@ var USE_OWN_ASSISTANT = true;
   }
   var LABEL_MAPS=(function(){
     var enToHi={},hiToEn={};
-    ['starters','follows'].forEach(function(group){
+    ['starters','follows','firstChips'].forEach(function(group){
       Object.keys(T.en[group]||{}).forEach(function(k){
         var enArr=T.en[group][k]||[], hiArr=T.hi[group][k]||[];
         enArr.forEach(function(it,i){ if(hiArr[i]){ enToHi[it.label]=hiArr[i].label; hiToEn[hiArr[i].label]=it.label; } });
@@ -1095,7 +1105,7 @@ var USE_OWN_ASSISTANT = true;
     [['Delhi','दिल्ली'],['Gurugram','गुरुग्राम'],['Noida','नोएडा'],['Ghaziabad / Faridabad','गाज़ियाबाद / फरीदाबाद'],['Hindu','हिंदू'],['Sikh','सिख'],['Jain','जैन']].forEach(function(p){ enToHi[p[0]]=p[1]; hiToEn[p[1]]=p[0]; });
     [['Please share the price and inclusions of the Basic package.','कृपया बेसिक पैकेज की कीमत और शामिल मदें बताइए।'],['Please share the price and inclusions of the Standard package.','कृपया स्टैंडर्ड पैकेज की कीमत और शामिल मदें बताइए।'],['Please share the price and inclusions of the Premium package.','कृपया प्रीमियम पैकेज की कीमत और शामिल मदें बताइए।'],['Please share the price and inclusions of the Param package.','कृपया परम पैकेज की कीमत और शामिल मदें बताइए।']].forEach(function(p){ enToHi[p[0]]=p[1]; hiToEn[p[1]]=p[0]; });
     var canonEnToHi={},canonHiToEn={};
-    ['starters','follows'].forEach(function(group){
+    ['starters','follows','firstChips'].forEach(function(group){
       Object.keys(T.en[group]||{}).forEach(function(k){
         var enArr=T.en[group][k]||[],hiArr=T.hi[group][k]||[];
         enArr.forEach(function(it,i){ if(hiArr[i]&&!(it.action in canonEnToHi)){ canonEnToHi[it.action]=hiArr[i].label; canonHiToEn[it.action]=it.label; } });
@@ -1136,21 +1146,14 @@ var USE_OWN_ASSISTANT = true;
     });
   }
   function mainMenu(){
-    var t=T[lang];
-    quick([
-      {label:t.urgentBtn,action:'urgent',labelKey:'urgentBtn'},
-      {label:t.planningBtn,action:'planning',labelKey:'planningBtn'},
-      {label:t.nriBtn,action:'nri',labelKey:'nriBtn'},
-      {label:t.flightBtn,action:'flight',labelKey:'flightBtn'},
-      {label:t.priceBtn,action:'price',labelKey:'priceBtn'},
-      {label:t.personBtn,action:'person',person:true,labelKey:'personBtn'}
-    ]);
+    firstChips();
   }
   function callOffer(key){ followUps(key||'generic'); }
   function followUps(key){
     var t=T[lang];
-    var items=(t.follows&&t.follows[key])||(t.follows&&t.follows.generic)||[];
-    quick(items.concat([{label:t.personBtn,action:'person',person:true,labelKey:'personBtn'}]));
+    var items=((t.follows&&t.follows[key])||(t.follows&&t.follows.generic)||[]).filter(function(it){ return it.action!==lastAction && it.action!==key; });
+    if(lastAction!=='person') items=items.concat([{label:t.personBtn,action:'person',person:true,labelKey:'personBtn'}]);
+    quick(items);
   }
   function sectionFromViewport(){
     var probe=window.innerHeight*0.4, found=null;
@@ -1170,8 +1173,14 @@ var USE_OWN_ASSISTANT = true;
   }
   function starterChips(){
     var t=T[lang]; var key=starterContext();
-    var items=(t.starters&&t.starters[key])||t.starters.home;
-    quick(items.concat([{label:t.personBtn,action:'person',person:true,labelKey:'personBtn'}]));
+    var items=(((t.starters&&t.starters[key])||t.starters.home)||[]).filter(function(it){ return it.action!==lastAction; });
+    if(lastAction!=='person') items=items.concat([{label:t.personBtn,action:'person',person:true,labelKey:'personBtn'}]);
+    quick(items);
+  }
+  function firstChips(){
+    var t=T[lang];
+    var items=(((t.firstChips&&t.firstChips.main)||[])).filter(function(it){ return it.action!==lastAction; });
+    quick(items);
   }
   function fitOwnChat(){
     if(!USE_OWN_ASSISTANT) return;
@@ -1234,12 +1243,14 @@ var USE_OWN_ASSISTANT = true;
     if(/someone has just passed|just passed|passed away|passed|died|death|nidhan|urgent|hospital|निधन|अस्पताल/.test(s)) return 'urgent';
     if(/plans? change|change.*plans?|योजनाएँ? बदल|प्लान बदल|yojana badal|badal jaye|badal.*plan/.test(s)) return 'changes';
     if(/planning|\bplan\b|plan ahead|parents|mother|father|mata|pita|aage ki planning|माता|पिता|योजना/.test(s)) return 'planning';
+    if(/vmoksha|vaikunth|who is this|who are you|what is this|are you a bot|your name|aap kaun|yeh kaun|ye kaun|kaun ho aap|यह कौन|आप कौन|कौन है|वैकुंठ मोक्ष|वीमोक्ष/.test(s)) return 'identity';
     if(/^\s*(namaste|hello|hi|namaskar)\b|^\s*(नमस्ते|नमस्कार)/.test(s)) return 'menu';
     return 'fallback';
   }
   function flow(action){
     var t=T[lang];
-    if(action==='menu'){ msg(t.greet,'bot','greet'); starterChips(); }
+    if(action==='menu'){ msg(t.greet,'bot','greet'); firstChips(); }
+    else if(action==='identity'){ msg(t.identity,'bot','identity'); firstChips(); }
     else if(action==='price'){ msg(t.price,'bot','price'); followUps('price'); }
     else if(['pkgBasic','pkgStandard','pkgPremium','pkgParam','areas','freezer','livestream','asthi','chautha','tent','municipal','documents','seva','start','diff','days','slot','speed','whoBooks','pay','services','address','contact','ground','discount','hours','why','social','duration','changes'].indexOf(action)>=0){ msg(t[action],'bot',action); followUps(action); }
     else if(action==='urgent'){
@@ -1334,11 +1345,11 @@ var USE_OWN_ASSISTANT = true;
     } else if(!started){
       started=true; msg(T[lang].greet,'bot','greet');
       if(action && action!=='open'){ scheduleReply(action); }
-      else starterChips();
+      else firstChips();
     } else if(action && action!=='open'){
       scheduleReply(action);
     } else {
-      starterChips();
+      firstChips();
     }
     setTimeout(function(){ if(window.innerWidth>640) input.focus(); },80);
   }
@@ -1420,7 +1431,7 @@ var USE_OWN_ASSISTANT = true;
       fitOwnChat();
       var atBottom=body.scrollHeight-body.scrollTop-body.clientHeight<60;
       translateHistory();
-      if(!body.querySelector('.msg')){ started=true; msg(T[lang].greet,'bot','greet'); starterChips(); }
+      if(!body.querySelector('.msg')){ started=true; msg(T[lang].greet,'bot','greet'); firstChips(); }
       else if(atBottom){ body.scrollTop=body.scrollHeight; }
     } else {
       if(!chat.classList.contains('open')) openChat('open');
